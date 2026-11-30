@@ -82,7 +82,9 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-table { min-width: 0; }
 .ds-tr { display: grid; align-items: stretch; }
 .ds-tr > .tds-table-cell, .ds-tr > .tds-table-header-cell { width: auto; min-width: 0; }
-.ds-ep .ds-tr { grid-template-columns: 44px minmax(180px, 2fr) minmax(150px, 1.2fr) minmax(110px, 1fr) 124px 124px 104px; }
+/* Sütunlar Table code layer'ındaki gibi: en küçük genişlik kadar fr, dar ekranda tablo yatayda kayar. */
+.ds-ep .ds-tr { grid-template-columns: 36px minmax(198px, 198fr) minmax(181px, 181fr) minmax(122px, 122fr) minmax(143px, 143fr) minmax(137px, 137fr) minmax(144px, 144fr) minmax(121px, 121fr); }
+.ds-ep .ds-table { min-width: 1082px; }
 .ds-pm .ds-tr { grid-template-columns: 44px minmax(200px, 1.4fr) minmax(220px, 1.8fr) 140px; }
 .ds-region { background: var(--bg-base); }
 .ds-region > .tds-table-cell { background: transparent; }
@@ -96,6 +98,8 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-cty-name { display: flex; flex-direction: column; font: var(--text-sm-medium); color: var(--text-primary); }
 .ds-cty-name small { font: var(--text-xs-regular); color: var(--text-tertiary); }
 .ds-dirty { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--feedback-warning-dot); margin-right: var(--spacing-1); vertical-align: middle; }
+.ds-avail { display: flex; flex-direction: column; gap: var(--spacing-0-5); }
+.ds-prem { font: var(--text-xs-regular); color: var(--text-tertiary); }
 .ds-pubinfo { font: var(--text-xs-regular); color: var(--text-secondary); }
 .ds-card-foot { display: flex; align-items: center; gap: var(--spacing-3); padding: var(--spacing-3) var(--spacing-5); border-top: 1px solid var(--border-default); font: var(--text-xs-regular); color: var(--text-tertiary); }
 .ds-card-foot .sp { flex: 1; }
@@ -212,3 +216,32 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-cal-pop { position: absolute; z-index: 70; }
 .ds-cal-pop .tds-calendar { box-shadow: var(--shadow-lg); }
 .ds-field [data-pmdate] { cursor: pointer; }
+
+/* Sekme içi tasarım seçeneği (Version 1 / Version 2) */
+.ds-ver { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-3); margin-bottom: var(--spacing-4); font: var(--text-xs-medium); color: var(--text-tertiary); }
+
+/* Başlığın sağında düğmeler (Episodes, Trailers, Countries) */
+.ds-head-row { display: flex; align-items: flex-start; gap: var(--spacing-4); }
+.ds-head-row .ds-actions { flex: none; }
+
+/* Country Based: Master / Languages ve dil satırı */
+.ds-cb-modes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }
+.ds-cb-lang { display: flex; align-items: flex-start; gap: var(--spacing-5); }
+.ds-cb-stat { display: flex; align-items: center; min-height: 36px; }
+/* Version 2 listesi: tek ülke seçilir, onay kutusu yok */
+.ds-tree-one { width: 100%; border: 0; background: transparent; cursor: pointer; text-align: left; }
+.ds-tree-one:hover { background: var(--bg-interactive-hover); }
+.ds-tree-item.ds-tree-one { padding-left: var(--spacing-2); }
+.ds-tree-sub .ds-tree-item.ds-tree-one { padding-left: var(--spacing-3); }
+.ds-tree-sub { margin: var(--spacing-1) 0 var(--spacing-2) var(--spacing-2); padding-left: var(--spacing-1); border-left: 1px solid var(--border-default); }
+.ds-tree-group.ds-tree-one { padding: 0 var(--spacing-2); }
+.ds-tree-group.ds-tree-one .meta { margin-left: auto; }
+.ds-tree-label { padding: var(--spacing-2) var(--spacing-2) var(--spacing-1); font: var(--text-xs-medium); color: var(--text-tertiary); text-transform: uppercase; }
+.ds-tree-sep { height: 1px; margin: var(--spacing-2) 0; background: var(--border-default); }
+
+/* Publish Management: filtre sekmeleri ve dar arama aynı satırda; tarih penceresi */
+.ds-pm-tools { display: flex; align-items: center; gap: var(--spacing-3); width: 100%; }
+.ds-pm-tools .sp { flex: 1; }
+.ds-pm-search { width: 200px; flex: none; }
+.ds-pm-box { width: min(820px, calc(100vw - 32px)); }
+.ds-pm-box .tds-card { box-shadow: var(--shadow-xl); }

@@ -2,7 +2,9 @@
 // Alan 3 satıra kadar büyür, sonra kayar (spec). Live: odakta Focused, tekrar eden değerde Error.
 export default function css(spec, v) {
   const states = Object.fromEntries(spec.table('States').map((r) => [v.slug(r.state), r]));
-  const look = (r) => `background: ${v.color(v.first(r.fill))}; box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))};`;
+  // Focus ring (spec → States → Ring): Focused'ta `border/ring`, odaktaki Error'da `border/ring-danger`; 3 px, bulanıklık yok.
+  const ring = (r) => { const t = v.first(r.ring || ''); return t ? `, 0 0 0 ${v.num(String(r.ring).replace(/`[^`]*`/g, ''))}px ${v.color(t)}` : ''; };
+  const look = (r, withRing) => `background: ${v.color(v.first(r.fill))}; box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))}${withRing ? ring(r) : ''};`;
   const width = v.num(/Width is (\d+) by default/.exec(spec.raw)[1]);
   const typing = v.num(/at least (\d+) px wide/.exec(spec.raw)[1]);
   let out = `.tds-tag-input { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; box-sizing: border-box; width: ${width}px; max-width: 100%; overflow-y: auto; cursor: text; ${look(states.default)} transition: var(--tds-transition); }
@@ -25,7 +27,9 @@ export default function css(spec, v) {
   }
   for (const [k, r] of Object.entries(states)) {
     const sel = k === 'focused' ? `.tds-tag-input[data-state="focused"], .tds-tag-input:not([data-state]):not([data-invalid]):focus-within` : `.tds-tag-input[data-state="${k}"]`;
-    out += `${sel} { ${look(r)} }
+    if (k === 'error' && ring(r)) out += `.tds-tag-input[data-state="error"]:focus-within, .tds-tag-input:not([data-state])[data-invalid]:focus-within { ${look(r, true)} }
+`;
+    out += `${sel} { ${look(r, k === 'focused')} }
 `;
   }
   return out;

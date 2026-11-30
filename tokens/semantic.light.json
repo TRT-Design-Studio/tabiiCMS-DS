@@ -419,6 +419,47 @@
           ]
         }
       }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "{color.neutral.300}",
+      "$extensions": {
+        "com.figma": {
+          "variableId": "VariableID:2240:40",
+          "name": "border/ring",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "ring-danger": {
+      "$type": "color",
+      "$value": "{color.red.200}",
+      "$extensions": {
+        "com.figma": {
+          "variableId": "VariableID:2240:41",
+          "name": "border/ring-danger",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "field-focus": {
+      "$type": "color",
+      "$value": "{color.neutral.400}",
+      "$extensions": {
+        "com.figma": {
+          "variableId": "VariableID:2248:40",
+          "name": "border/field-focus",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
     }
   },
   "action": {

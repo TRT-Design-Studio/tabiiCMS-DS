@@ -198,6 +198,9 @@
   --color-avatar-pink-bg: #fce7f3;
   --color-avatar-pink-text: #be185d;
   --color-bg-inverse-overlay: rgb(23 23 23 / 0.6);
+  --color-border-ring: var(--color-neutral-300);
+  --color-border-ring-danger: var(--color-red-200);
+  --color-border-field-focus: var(--color-neutral-400);
 }
 
 .dark {
@@ -268,6 +271,9 @@
   --color-avatar-pink-bg: #831843;
   --color-avatar-pink-text: #fbcfe8;
   --color-bg-inverse-overlay: rgb(250 250 250 / 0.6);
+  --color-border-ring: var(--color-neutral-700);
+  --color-border-ring-danger: var(--color-red-900);
+  --color-border-field-focus: var(--color-neutral-500);
 }
 
 /* Semantic renk class'ları: Figma'daki grup adı class'ın önekidir (bg-, text-, border-). */
@@ -537,4 +543,16 @@
 
 @utility bg-inverse-overlay {
   background-color: var(--color-bg-inverse-overlay);
+}
+
+@utility border-ring {
+  border-color: var(--color-border-ring);
+}
+
+@utility border-ring-danger {
+  border-color: var(--color-border-ring-danger);
+}
+
+@utility border-field-focus {
+  border-color: var(--color-border-field-focus);
 }

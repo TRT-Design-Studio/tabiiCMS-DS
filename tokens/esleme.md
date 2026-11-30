@@ -75,6 +75,9 @@
 | `avatar/pink/bg` | `bg-avatar-pink` | `--color-avatar-pink-bg` | #fce7f3 | #831843 |
 | `avatar/pink/text` | `text-avatar-pink` | `--color-avatar-pink-text` | #be185d | #fbcfe8 |
 | `bg/inverse-overlay` | `bg-inverse-overlay` | `--color-bg-inverse-overlay` | #171717 %60 | #fafafa %60 |
+| `border/ring` | `border-ring` | `--color-border-ring` | neutral/300 | neutral/700 |
+| `border/ring-danger` | `border-ring-danger` | `--color-border-ring-danger` | red/200 | red/900 |
+| `border/field-focus` | `border-field-focus` | `--color-border-field-focus` | neutral/400 | neutral/500 |
 
 Hover, focus gibi durumlar Tailwind önekleriyle yazılır: `hover:bg-action-primary-hover`, `dark:` gerekmez (renkler moda göre kendiliğinden değişir).
 

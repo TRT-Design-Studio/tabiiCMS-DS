@@ -152,6 +152,39 @@ Show'a bağlı videoların listesi. Üstte **Create Video** ve **Bulk Import**; 
 
 Hangi ülkede hangi tarihlerde yayında olacağı. Arama, Sort, **Clear Date**, **Date Selection**, Save. "Date&Time Settings will apply to all selected countries." Ülkeler gruplarda (All Countries, Published Countries, kıtalar, SVOD Countries), her grupta "0/55 Countries Selected for Date&Time Settings". Her ülke satırında saat dilimi (UTC +03:00), Start Date, Air Date, End Date ve Date Selection.
 
+**Ayrıntılı inceleme** (staging, bir dizide, 2026-11-27; bir ülkeye tarih girilip kaydedildi):
+
+- **Gruplar:**
+  - **Published Countries:** Şu an tarihi olan ülkeler (örnekte 52). Hepsinin satırında Start, Air ve End yazar.
+  - **Kıtalar:** Sadece tarihi olmayan ülkeleri listeler. Bir ülke Published'a geçince kıtasından çıkıyor: Europe 21 ülke gösteriyor.
+  - **SVOD Countries:** Ayrı bir grup (1 ülke).
+  - **All Countries:** Hepsini seçer.
+- **Arama:** Gruplar kaybolur, yerine tek bir "Search results for …" grubu gelir.
+- **Sort seçenekleri:** Publish Date Earliest / Latest, End Date Earliest / Latest, A-Z, Z-A, Published Countries, To Be Published, Will Be Unpublished. Son üçü sıralamadan çok filtre gibi çalışıyor.
+- **Seçim:**
+  - Grup adına tıklamak da grubun onay kutusunu işaretliyor; açmak için sadece ok çalışıyor.
+  - Üstteki **Date Selection** ancak en az bir ülke seçilince açılıyor.
+  - Satırdaki **Date Selection** sadece o ülke için açılıyor ve ülkeyi otomatik seçiyor.
+- **Tarih penceresi** (Date Selection):
+  - Başlıkta seçili ülke adı ("Selected Country Information") yazar.
+  - Alanlar Start Date → End Date ve Air Date. Takvim, saat ve dakika seçiliyor; varsayılan saat şu anki saat.
+  - Start seçilince **Air Date otomatik aynı değeri alıyor.**
+  - **Continue** End Date boşken de geçiyor. Hata ancak kayıtta çıkıyor ("Validation Error"); hangi alanın eksik olduğu söylenmiyor. End Date aslında zorunlu.
+  - Continue tarihi sadece satıra yazar; kayıt değildir.
+- **Kayıt:**
+  - Save "**Date Selection Final Check**" penceresi açıyor. Değişen ülkeleri tablo olarak gösteriyor: Country, Publish Date&Time, Air Date&Time, End Date&Time, **Coming Soon** (ülke başına onay kutusu).
+  - Kayıt başarılı olunca sayfa **Show Dashboard'a dönüyor**; kullanıcı sekmeden atılıyor.
+- **Sonuç:**
+  - Listede "52 Countries: Published · 1 Countries: To Be Published" yazdı.
+  - Başlangıcı ileri tarihli ülke **Published grubuna girmiyor**, kıtasında tarihleriyle kalıyor.
+  - Kayıttan sonra Show'un CMS durumu **Draft** görünüyordu. Kayıttan önce ne olduğu bilinmiyor, doğrulanmalı.
+- **Sorunlar:**
+  - Aynı ülke duruma göre farklı grupta (Published mı, kıtası mı).
+  - Toplu tarih için ayrı bir pencere ve iki aşamalı onay var (Continue ve Final Check).
+  - Hata mesajı alanı göstermiyor.
+  - "Coming Soon"un ne yaptığı ekranda açıklanmıyor.
+  - Kayıttan sonra sayfadan atılıyor.
+
 Movie'de Publish Management'tan **More Information** ile License kaydına gidiliyor (Figma'da "Publish Management - More Information" ekranları License Dashboard'u gösteriyor).
 
 ## Kaynaklar arası farklar

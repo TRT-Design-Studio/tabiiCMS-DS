@@ -2,9 +2,9 @@
 component: Input
 figma_page: "↪︎ Input"
 figma_node: "281:730"
-version: 1.0.0
+version: 1.1.0
 status: stable
-updated: 2026-11-10
+updated: 2026-11-30
 ---
 
 # Input
@@ -56,15 +56,17 @@ In Figma only the Default and Filled variants carry icon colors; the other state
 
 ## States
 
-| State | Background | Border | Value text |
-|---|---|---|---|
-| Default | `bg/surface` | `border/default` | `text/tertiary` (placeholder) |
-| Focused | `bg/surface` | `border/selected` | `text/primary` |
-| Filled | `bg/surface` | `border/default` | `text/primary` |
-| Error | `bg/surface` | `border/danger` | `text/primary` |
-| Success | `bg/surface` | `border/success` | `text/primary` |
-| Disabled | `bg/disabled` | `border/default` | `text/primary`, 50% opacity |
-| Read-only | `bg/base` | `border/default` | `text/primary` |
+| State | Background | Border | Value text | Ring |
+|---|---|---|---|---|
+| Default | `bg/surface` | `border/default` | `text/tertiary` (placeholder) | — |
+| Focused | `bg/surface` | `border/field-focus` | `text/primary` | `border/ring` 3 px outside |
+| Filled | `bg/surface` | `border/default` | `text/primary` | — |
+| Error | `bg/surface` | `border/danger` | `text/primary` | `border/ring-danger` 3 px outside, only while focused |
+| Success | `bg/surface` | `border/success` | `text/primary` | — |
+| Disabled | `bg/disabled` | `border/default` | `text/primary`, 50% opacity | — |
+| Read-only | `bg/base` | `border/default` | `text/primary` | — |
+
+**Focus border and ring:** The focused border is `border/field-focus` (neutral/400, Dark neutral/500), not `border/selected`; `border/selected` stays for selected items (Radio, Tabs, Section Nav). The ring is 3 px outside the border, no blur. In Figma it is a Drop shadow effect on the Focused variant (X 0, Y 0, Blur 0, Spread 3, color `border/ring`). In code: `box-shadow: 0 0 0 3px`. A field in the Error state shows `border/ring-danger` only while it has focus; Figma has no separate variant for it. Same pattern as shadcn/ui Input (`focus-visible:ring-3`).
 
 ## Slots
 

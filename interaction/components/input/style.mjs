@@ -31,10 +31,14 @@ export default function css(spec, v) {
   }
   out += `.tds-input .tds-icon[data-part="status-icon"] { font-size: ${v.num(part['status icon'].size)}px; color: ${v.color(v.first(part['status icon'].filled))}; }
 `;
+  // Focus ring (spec → States → Ring): Focused'ta `border/ring`, odaktaki Error'da `border/ring-danger`; 3 px, bulanıklık yok.
+  const ring = (r) => { const t = v.first(r.ring || ''); return t ? `, 0 0 0 ${v.num(String(r.ring).replace(/`[^`]*`/g, ''))}px ${v.color(t)}` : ''; };
   // State'ler. Live'da (data-state yok) odak Focused görünümünü verir.
   for (const [k, r] of Object.entries(states)) {
     const sel = k === 'focused' ? `.tds-input[data-state="focused"], .tds-input:not([data-state]):focus-within` : `.tds-input[data-state="${k}"]`;
-    out += `${sel} { background: ${v.color(v.first(r.background))}; box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))}; }
+    out += `${sel} { background: ${v.color(v.first(r.background))}; box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))}${k === 'focused' ? ring(r) : ''}; }
+`;
+    if (k === 'error' && ring(r)) out += `.tds-input[data-state="error"]:focus-within { box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))}${ring(r)}; }
 `;
     if (/opacity/i.test(r['value text'])) out += `.tds-input[data-state="${k}"] > * { opacity: var(--opacity-${v.num(r['value text'].split(',')[1])}); }
 `;

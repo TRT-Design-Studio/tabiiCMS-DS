@@ -2,9 +2,9 @@
 component: Rich Text Editor
 figma_page: "↪︎ Rich Text Editor - bakılacak"
 figma_node: "742:11550"
-version: 1.0.0
+version: 1.1.0
 status: draft
-updated: 2026-11-11
+updated: 2026-11-30
 ---
 
 # Rich Text Editor
@@ -33,13 +33,15 @@ Long Description editor. Border follows Textarea states. Toolbar is exposed; Con
 
 ## States
 
-| State | Background | Border | Text | Opacity |
-|---|---|---|---|---|
-| Empty | `bg/surface` | `border/default` | `text/primary` |  |
-| Focused | `bg/surface` | `border/selected` | `text/primary` |  |
-| Limit Warning | `bg/surface` | `border/default` | `text/primary` |  |
-| Limit Exceeded | `bg/surface` | `border/danger` | `text/primary` |  |
-| Read-only | `bg/base` | `border/default` | `text/primary` |  |
+| State | Background | Border | Text | Opacity | Ring |
+|---|---|---|---|---|---|
+| Empty | `bg/surface` | `border/default` | `text/primary` |  | — |
+| Focused | `bg/surface` | `border/field-focus` | `text/primary` |  | `border/ring` 3 px outside |
+| Limit Warning | `bg/surface` | `border/default` | `text/primary` |  | — |
+| Limit Exceeded | `bg/surface` | `border/danger` | `text/primary` |  | `border/ring-danger` 3 px outside, only while focused |
+| Read-only | `bg/base` | `border/default` | `text/primary` |  | — |
+
+**Focus border and ring:** The focused border is `border/field-focus` (neutral/400, Dark neutral/500), not `border/selected`; `border/selected` stays for selected items (Radio, Tabs, Section Nav). The ring is 3 px outside the border, no blur. In Figma it is a Drop shadow effect on the Focused variant (X 0, Y 0, Blur 0, Spread 3, color `border/ring`). In code: `box-shadow: 0 0 0 3px`. A field in the Error state shows `border/ring-danger` only while it has focus; Figma has no separate variant for it. Same pattern as shadcn/ui Input (`focus-visible:ring-3`).
 
 ## Parts
 

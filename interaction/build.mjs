@@ -74,6 +74,8 @@ for (const page of pages) {
     css += `\n/* ${name}: components/${name}/spec.md */\n` + style.default(spec, v);
     js += `\n// ${name}\n` + rd('components', name, 'component.js');
   }
+  // Sayfaya özel stil (ör. demo ekranlarının iskeleti): pages/<sayfa>/page.css varsa en sona eklenir.
+  if (existsSync(join(here, 'pages', page, 'page.css'))) css += `\n/* page: pages/${page}/page.css */\n` + rd('pages', page, 'page.css');
   js = `window.TDS_SPEC = ${JSON.stringify(specData)};\n` + js;
   js += `\n// page\n` + rd('pages', page, 'page.js');
   // İkonlar SVG olarak gömülür (Phosphor, Figma Icons sayfasıyla aynı geometri). Sadece bu sayfada geçenler.

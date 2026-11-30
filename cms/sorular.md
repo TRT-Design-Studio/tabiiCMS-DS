@@ -51,3 +51,10 @@ Yeni soru en alta, sıradaki numarayla eklenir. Sorular ekiple toplu olarak konu
 20. **Publish Management tarihleri bölümlere de iner mi?** Show'un tarihleri videolara uygulanıyor mu, yoksa her videonun kendi Publish Management'ı mı geçerli?
    - ✅ (Mücahit, 2026-11-23): Show'da belirlenen tarih bütün bölümlere uygulanır; bölümün kendi Publish Management'ında ayrıca tarih ayarlanabilir. Bölümlerin de kendi Master, Languages, Country Based Changes ve Publish Management sekmeleri var.
 
+
+## Publish Management (2026-11-27 staging incelemesinden)
+
+21. **"Coming Soon" ne yapar?** Kayıttaki "Final Check" penceresinde her ülke için bir Coming Soon kutusu var. İşaretlenince ülke tabii'de "yakında" olarak mı görünüyor?
+22. **SVOD Countries grubu nedir?** Kıtalardan ayrı tek ülkelik bir grup; abonelikli yayına mı özel?
+23. **Publish Management kaydı Show'u Draft'a çeker mi?** Tarih kaydından sonra Show Draft görünüyordu; önceki durumu bilinmiyor.
+24. **Air Date ne işe yarar?** Start'la otomatik aynı geliyor; farklı olduğu durum hangisi (ör. önce erişim, sonra resmî gösterim)?

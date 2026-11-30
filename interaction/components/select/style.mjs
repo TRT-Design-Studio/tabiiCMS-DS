@@ -3,7 +3,9 @@
 export default function css(spec, v) {
   const part = Object.fromEntries(spec.table('Parts').map((r) => [r.part.toLowerCase(), r]));
   const states = Object.fromEntries(spec.table('States').map((r) => [v.slug(r.state), r]));
-  const look = (r) => `background: ${v.color(v.first(r.background))}; box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))};`;
+  // Focus ring (spec → States → Ring): Focused'ta `border/ring`, odaktaki Error'da `border/ring-danger`; 3 px, bulanıklık yok.
+  const ring = (r) => { const t = v.first(r.ring || ''); return t ? `, 0 0 0 ${v.num(String(r.ring).replace(/`[^`]*`/g, ''))}px ${v.color(t)}` : ''; };
+  const look = (r, withRing) => `background: ${v.color(v.first(r.background))}; box-shadow: inset 0 0 0 1px ${v.color(v.first(r.border))}${withRing ? ring(r) : ''};`;
   const text = (r) => `color: ${v.color(v.first(r['value text']))};`;
   const chev = (r) => `color: ${v.color(v.first(r.chevron))};`;
   let out = `.tds-select { display: flex; align-items: center; box-sizing: border-box; width: 320px; max-width: 100%; margin: 0; border: 0; text-align: left; cursor: pointer; font: inherit; ${look(states.default)} transition: var(--tds-transition); }
@@ -31,7 +33,9 @@ export default function css(spec, v) {
   for (const [k, r] of Object.entries(states)) {
     const sel = k === 'focused' ? `.tds-select[data-state="focused"], .tds-select:not([data-state])[aria-expanded="true"], .tds-select:not([data-state]):focus-visible` : `.tds-select[data-state="${k}"]`;
     const each = (suffix) => sel.split(', ').map((x) => x + suffix).join(', ');
-    out += `${sel} { ${look(r)} }
+    if (k === 'error' && ring(r)) out += `.tds-select[data-state="error"]:focus-visible, .tds-select[data-state="error"][aria-expanded="true"] { ${look(r, true)} }
+`;
+    out += `${sel} { ${look(r, k === 'focused')} }
 ${each(' .tds-select-value')} { ${text(r)} }
 ${each(' .tds-icon[data-part="chevron"]')} { ${chev(r)} }
 `;

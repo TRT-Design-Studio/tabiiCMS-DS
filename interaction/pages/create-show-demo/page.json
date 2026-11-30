@@ -1,0 +1,5 @@
+{
+  "title": "Create Show demo",
+  "figmaPage": "Playground → Interactive",
+  "components": ["tabs", "section-nav-item", "card", "card-header", "form-field", "input", "select", "textarea", "tag-input", "tag", "status", "checkbox", "button", "icon-button", "menu", "table-cell", "table-header-cell", "pagination", "avatar", "tooltip", "calendar"]
+}

@@ -3500,6 +3500,65 @@
           "codeSyntax": {
             "WEB": "var(--color-bg-inverse-overlay)"
           }
+        },
+        {
+          "id": "VariableID:2240:40",
+          "name": "border/ring",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "values": {
+            "Light Mode": {
+              "alias": "Colors/neutral/300"
+            },
+            "Dark Mode": {
+              "alias": "Colors/neutral/700"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-border-ring)"
+          }
+        },
+        {
+          "id": "VariableID:2240:41",
+          "name": "border/ring-danger",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "values": {
+            "Light Mode": {
+              "alias": "Colors/red/200"
+            },
+            "Dark Mode": {
+              "alias": "Colors/red/900"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-border-ring-danger)"
+          }
+        },
+        {
+          "id": "VariableID:2248:40",
+          "name": "border/field-focus",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "values": {
+            "Light Mode": {
+              "alias": "Colors/neutral/400"
+            },
+            "Dark Mode": {
+              "alias": "Colors/neutral/500"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-border-field-focus)"
+          }
         }
       ]
     }

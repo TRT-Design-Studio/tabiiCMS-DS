@@ -6,8 +6,11 @@
 |---|---|
 | `page.json` | Sayfa adı ve kullandığı komponentler. İç içe olanlar yazılmaz, `meta.json` ile kendiliğinden eklenir |
 | `page.js` | Sidebar'daki komponentler (ad, ikon) ve her birinin kontrolleri (select, anahtar, yazı) |
+| `page.css` | İsteğe bağlı. Sayfaya özel stil (ör. demo ekranının iskeleti); build en sona ekler |
 
 **Ne zaman dokunurum?** Bir komponente yeni bir property eklendiğinde kontrolü buraya eklemek için.
+
+**Demo:** [create-show-demo](create-show-demo/README.md) bir komponent sayfası değil; Create Show ekranlarının çalışan prototipi. Aynı build ile üretilir.
 
 **İstisna:** `page.json` içinde `raw` alanı olan sayfa spec'ten üretilmez; o klasördeki elle yazılmış kod tek dosyada birleştirilir. Şu an sadece [sidebar](sidebar/README.md).
 

@@ -11,6 +11,7 @@
 | [staging-notlari.md](staging-notlari.md) | Test ortamı | En güncel, ama canlıya çıkmamış özellikler de içerir (ör. Game) |
 | [figma-ekran-envanteri.md](figma-ekran-envanteri.md) | Figma'daki ekran görüntüleri (Flows sayfası, 258 ekran) | Yüksek ama tarihli: yeni tipler eksik |
 | [bilgi-mimarisi.md](bilgi-mimarisi.md) | Elle hazırlanmış bilgi mimarisi (xmind) | Orta: insan yapımı, hatalı olabilir |
+| [urun-gereksinimleri.md](urun-gereksinimleri.md) | Yeni CMS ürün gereksinimleri belgesinin (PRD) tasarımı etkileyen maddeleri | Yüksek, ama bugünü değil olması isteneni anlatır; aşağıdaki çelişki sırasına girmez |
 
 ## Kaynaklar çelişirse
 

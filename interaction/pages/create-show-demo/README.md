@@ -11,18 +11,20 @@ Bayraklar, küçük görseller ve yazı tipi internetten yüklenir; internet yok
 
 **Ne çalışıyor?**
 
-- Yeni Show: önce sadece Master açık. Title boşken Save hata verir. İlk kayıttan sonra diğer sekmeler açılır, Show Draft olur.
-- Sağ panel: Publish / Unpublish, CMS ve tabii durumu, Comments. Yayındaki bir Show'da bir alan değişince Show Draft'a döner.
-- Master: bölüm gezintisi, sayaçlar, genel ilerleme, bütün alan tipleri (yazı, seçim, etiket, onay kutusu).
-- Languages: dil seçimi, dil başına alanlar, Master değeri gri, dil durumu menüsü; düzenlenen dil Draft olur.
-- Country Based: ülke arama, Edited filtresi, kıtalar, çoklu seçim, "Editing" seçimi (Master veya bir dil), farklı değerlerde "Mixed".
-- Episodes ve Trailers: arama, sezon filtresi, sayfalama, satır seçimi, toplu işlemler, satır menüsü (Publish, Unpublish, Delete), Content ID kopyalama.
-- Publish Management: bütün ülkeler seçili gelir, üstteki kartla tarih girme ve silme, "Mixed" tarihler, kıtalar, zamanlama filtresi.
+- Yeni Show: önce sadece Master açık. Title boşken Save hata verir. İlk kayıttan sonra diğer sekmeler açılır. Başlık her zaman "Create Show" kalır.
+- Durum: CMS durumu baştan Draft'tır, kayıttan sonra da Draft kalır. Sağ paneldeki durum düğmesi o anki durumu yazar ve menü açar; kayıttan önce pasiftir. Draft'ta menüde Publish ve Delete, Published'da Unpublish, Unpublished'da Publish ve Delete var.
+- Salt okunur: Published veya Unpublished içerikte bütün alanlar kilitlidir, üstte uyarı çıkar ve Save düğmesi Edit olur. Edit'e basınca içerik Draft'a düşer.
+- Sekme içi tasarım seçenekleri: Master ve Country Based'in sağ üstündeki **Layout option** ile Version 1 / Version 2 arasında geçilir.
+- Master: Version 1'de bütün kartlar alt alta, soldaki gezintide Media & Visual Assets da var (Primary Information'ın altında). Version 2'de soldan seçilen bölümün kartı tek başına görünür (Primary Information görsellerle birlikte).
+- Languages: Turkish seçili açılır; kart başlığı dil adı olmadan "Primary Information". Dil durumu menüsü; düzenlenen dil Draft olur.
+- Country Based: Master / Languages sekmeleri. Languages'ta Master dili (Türkçe) yoktur; dil seçimi ve o dilin bu ülkedeki durumu yan yanadır. Version 1: çoklu seçim, en üstte görünen bütün ülkeleri (Edited'da düzenlenenleri) seçen onay kutusu, farklı değerlerde "Mixed". Version 2: tek ülke seçilir, sadece o ülke düzenlenir.
+- Episodes ve Trailers: Bulk Import ve Create new episode / trailer düğmeleri kart başlığının sağında. Örnek veri: 14 bölüm, 6 fragman (yeni Show ilk kayıtta da alır). Tablo Figma'daki Table code layer'ı (`interaction/pages/table`) ile aynı: Published In ikonları, Last Updated, satır seçimi Checkbox hücresiyle. Arama, sezon filtresi, sayfalama, toplu işlemler, satır menüsü, Content ID kopyalama.
+- Publish Management: ilk girişte sadece bütün ülkelere tarih verilen kart var; Apply tarih girilene kadar pasif. Apply'dan sonra kart kaybolur, Countries tablosu gelir: filtre sekmeleri (All, Published, Unpublished, No dates) ve yanında dar arama. Seçim yokken Remove dates ve Date Selection pasif; Date Selection seçilen ülkeler için tarih penceresi açar. Takvimde gün seçtikten sonra dışarı tıklamak da tarihi kaydeder. Country, Available ve Status sütunları sıralanabilir (her kıtanın içinde); Premiere yayın başlangıcından farklıysa Available'da ikinci satırda görünür.
 - Save ve Cancel: Cancel son kayda döner.
 - Sidebar: `interaction/reference/sidebar` ile aynı; tutamacı sürükleyince, üst çubuktaki düğmeyle veya ⌘B / Ctrl+B ile Rail'e daralır, içerik genişler.
-- Sağ alttaki **Demo** düğmesi: örnek Show'u (Kış Masalı) yükler, yeni Show başlatır, tabii onayını taklit eder.
+- Sağ alttaki **Demo** düğmesi: örnek Show'u (Kış Masalı, yayında) yükler, yeni Show başlatır, tabii onayını taklit eder.
 
-**Bilerek çalışmayanlar:** görsel yükleme (Upload komponenti bitmedi), Add episode / Add trailer, Bulk Import, Preview, bölüm düzenleme ve menüdeki diğer sayfalar. Bunlara basınca bir bildirim çıkar.
+**Bilerek çalışmayanlar:** görsel yükleme (Upload komponenti bitmedi), Create new episode / trailer, Bulk Import, Preview, bölüm düzenleme ve menüdeki diğer sayfalar. Bunlara basınca bir bildirim çıkar.
 
 **Öneri olan yerler:** Master'daki Classification, Access & Rules, Credits ve SEO bölümleri Figma'da çizili değil; alanları staging'deki Series alanlarından gruplandı. Seçeneklerdeki değerler (lisans, kategori, yaş sınırı…) örnek veridir.
 

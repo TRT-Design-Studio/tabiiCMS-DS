@@ -26,6 +26,9 @@ export default function css(spec, v) {
 .tds-upload-cancel { position: absolute; top: ${pad}; right: ${pad}; }
 .tds-upload-media > .tds-image { width: 100%; height: 100%; border-radius: 0; }
 .tds-upload-media[data-filled] > .tds-image { background: none; }
+.tds-upload-media[data-filled][data-area] > .tds-image { background: var(--bg-subtle); }
+.tds-upload-media[data-box="wide"] > .tds-image { height: auto; }
+.tds-upload-media[data-box="tall"] > .tds-image { width: auto; }
 .tds-upload-media[data-filled] > .tds-image > img { object-fit: contain; }
 .tds-upload-media[data-fit="fill"] > .tds-image > img { object-fit: cover; }
 .tds-upload-overlay { background: var(--bg-overlay); z-index: 1; }

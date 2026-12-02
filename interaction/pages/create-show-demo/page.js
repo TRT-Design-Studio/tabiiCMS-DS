@@ -144,7 +144,7 @@
     d.pm.AL = { s: dayShift(4, 0), e: '', noEnd: true, a: dayShift(4, 0), soon: false };
     d.pm.EG = { s: dayShift(-300, 0), e: dayShift(-20, 0), noEnd: false, a: dayShift(-300, 0), soon: false };
     d.pm.RU = null; d.pm.CN = null; d.pm.KE = null;
-    d.media = { 'm:0': { ...TDS.get('upload').sample }, 'm:1': { ...TDS.get('upload').sample } };
+    d.media = { 'm:0': TDS.get('upload').sample('16:9'), 'm:1': TDS.get('upload').sample('3:1') };
     d.cbStat = { TR: { EN: 'Published', AR: 'Published' }, DE: { EN: 'Draft' } };
     demoLists(d, 'Kış Masalı');
     d.comments = [{ who: 'Ayşe Çavdar', when: Date.now() - 3 * 36e5, text: 'English texts are ready for review.' }];
@@ -324,7 +324,7 @@
     return cardHead(s.title, `${n.done}/${n.total} complete`, badge, `data-r="head-${s.id}"`);
   };
   const trailerOpts = () => (D.trailers.length ? D.trailers.map((t) => t.name).join(', ') : 'No trailers yet');
-  const MEDIA = [['Main Image with Logo', 1], ['Cover Image'], ['Mobil Cover Image']];
+  const MEDIA = [['Main Image with Logo', 1, '16:9'], ['Cover Image', 0, '3:1'], ['Mobil Cover Image', 0, '4:3']];
   // Görseller D.media'da durur. Anahtar: "m:0" (Master), "l:EN:0" (dil), "c:Master:TR:0" (ülke). Ülkelerde birden çok ülke seçiliyse
   // aynı görsel hepsine yazılır; farklıysa alan boş görünür.
   const mediaKeys = (scope, i) => (scope === 'm' ? [`m:${i}`] : scope === 'l' ? [`l:${ui.lang}:${i}`] : cbTargets().map((c) => `c:${cbModeKey()}:${c}:${i}`));
@@ -346,7 +346,7 @@
       const [scope, i] = slot.dataset.upslot.split(':'); const keys = mediaKeys(scope, i); const id = keys.join(); const img = mediaImg(keys);
       const old = UPS.get(id);
       if (!RO() && old && (U.state(old).base === 'uploading' || (U.state(old).img || {}).url === (img || {}).url)) { slot.replaceWith(old); U.resync(old); return; }
-      const t = document.createElement('div'); t.innerHTML = R('upload', { State: RO() && !img ? 'Disabled' : 'Live' }); const el = t.firstElementChild;
+      const t = document.createElement('div'); t.innerHTML = R('upload', { State: RO() && !img ? 'Disabled' : 'Live', Ratio: MEDIA[i][2] }); const el = t.firstElementChild;
       el.dataset.keep = ''; el.setAttribute('aria-label', MEDIA[i][0]);
       slot.replaceWith(el);
       if (img) U.show(el, { ...img });

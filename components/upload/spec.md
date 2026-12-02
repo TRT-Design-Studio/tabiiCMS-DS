@@ -67,7 +67,8 @@ Overlay on Uploaded Hover and Uploaded Drag Over: `bg/overlay`. The percent whil
 - In code the field fills the width of its place, at most 512 px, and keeps 16:9. 240 px is only the size in Figma.
 - While a file is dragged over the field, its type is checked. A wrong type shows Error before the drop; leaving the field brings the previous state back.
 - A wrong file over an uploaded image shows the error on the overlay (code only, no Figma variant). The image stays.
-- The Ratio badge shows 16:9 until there is an image, then the ratio of the image. Another ratio turns the badge to Warning and shows Fit / Fill.
+- The Ratio badge always shows the ratio the field needs (16:9, 3:1, 4:3…), never the ratio of the image. An image with another ratio turns the badge to Warning and shows Fit / Fill. The text stays the same; a tooltip names the ratio of the image.
+- The field itself stays 16:9. The needed area sits inside it: Fit shows the whole image in that area, Fill covers it.
 
 ## Motion
 

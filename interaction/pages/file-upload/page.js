@@ -8,6 +8,7 @@ TDS.playground('#app', {
       name: 'upload', label: 'Upload',
       controls: [
         { key: 'State', type: 'select', options: ['Live', ...UP_STATES, 'Uploading', 'Uploaded', 'Uploaded Hover', 'Uploaded Drag Over'], default: 'Live' },
+        { key: 'Ratio', type: 'select', options: ['16:9', '3:1', '4:3', '1:1', '9:16'], default: '16:9', label: 'Ratio (required)' },
         { key: 'Title', type: 'text', default: 'Drop files here or', when: (s) => ['Live', 'Default', 'Hover', 'Disabled'].includes(s.State) },
         { key: 'Error Message', type: 'text', default: 'This file format is not supported', when: (s) => ['Live', 'Error'].includes(s.State) },
         { key: 'Progress', type: 'text', default: '50%', when: (s) => s.State === 'Uploading' },

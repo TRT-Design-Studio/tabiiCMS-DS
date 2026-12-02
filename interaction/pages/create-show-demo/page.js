@@ -584,7 +584,7 @@
         const avail = w ? `<span class="ds-avail"><span class="tds-table-cell-value">${fmt(w.s)} → ${w.noEnd ? 'no end' : fmt(w.e)}</span>${prem}</span>` : '<span class="tds-table-cell-value ds-muted">No dates</span>';
         return `<div class="ds-tr" role="row">`
           + R('table-cell', { Type: 'Slot', slot: ck(on ? 'True' : 'False', `data-pmsel="${c.code}"`, `Select ${c.name}`) })
-          + R('table-cell', { Type: 'Slot', slot: `<span class="ds-cty">${ui.pmDirty.has(c.code) ? '<span class="ds-dirty" title="Unsaved change"></span>' : ''}${TDS.flag(c.code, 20)}<span class="ds-cty-name">${E(c.name)}<small>UTC ${c.tz}</small></span></span>` })
+          + R('table-cell', { Type: 'Slot', slot: `<span class="ds-cty">${TDS.flag(c.code, 20)}<span class="ds-cty-name">${E(c.name)}<small>UTC ${c.tz}</small></span></span>` })
           + R('table-cell', { Type: 'Slot', slot: avail })
           + R('table-cell', { Type: 'Slot', slot: status(t[0], t[1]) })
           + '</div>';

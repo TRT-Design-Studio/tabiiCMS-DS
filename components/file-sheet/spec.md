@@ -1,17 +1,15 @@
 ---
 component: File Sheet
-figma_page: "↪︎ File Upload - bakılacak"
+figma_page: "↪︎ File Upload"
 figma_node: "1411:450"
 version: 1.1.0
-status: draft
+status: stable
 updated: 2026-12-02
 ---
 
 # File Sheet
 
 Small file illustration for upload surfaces. Type: Image / Video / Audio / Archive / Code / Document / Other · State: Default / Active (drag over, green) · The icon follows Type and State; it is not exposed.
-
-> Auto-generated from Figma on 2026-11-11. Not yet documented with `dokuman: <sayfa>`; values are read from the default variant of each row.
 
 ## Variants
 

@@ -1,9 +1,9 @@
 ---
 component: Upload Illustration
-figma_page: "↪︎ File Upload - bakılacak"
+figma_page: "↪︎ File Upload"
 figma_node: "2367:1672"
 version: 1.0.0
-status: draft
+status: stable
 updated: 2026-12-02
 ---
 

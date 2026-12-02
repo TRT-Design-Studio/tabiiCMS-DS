@@ -1,17 +1,15 @@
 ---
-component: Upload/Badge
-figma_page: "↪︎ File Upload - bakılacak"
+component: Upload Badge
+figma_page: "↪︎ File Upload"
 figma_node: "1389:127"
 version: 1.0.1
-status: draft
+status: stable
 updated: 2026-12-02
 ---
 
-# Upload/Badge
+# Upload Badge
 
-Upload alanı üzerindeki kaynak, oran ve durum rozetleri.
-
-> Auto-generated from Figma on 2026-11-11. Not yet documented with `dokuman: <sayfa>`; values are read from the default variant of each row.
+Small badge on Upload: the ratio of the image or the asset it came from.
 
 ## Variants
 

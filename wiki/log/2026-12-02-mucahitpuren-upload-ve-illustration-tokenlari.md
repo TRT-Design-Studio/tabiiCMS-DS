@@ -23,4 +23,9 @@ konu: Upload komponenti ve illustration token'ları
 
 - Create Show demosu: Master, Languages ve Country Based'deki görsel alanları yeni Upload komponenti. Yan yana en çok iki alan, üçüncüsü alta düşer. Görseller demonun verisinde durur: sekme değişince süren yükleme kesilmez, Cancel son kayda döner, salt okunur içerikte alanlar kilitlidir. Media kartındaki sayaç ve durum gerçek.
 
-**Kalanlar:** File Upload sayfası `dokuman: <sayfa>` ile dokümante edilmedi, code layer Figma'ya yapıştırılmadı. Diğer sayfaların code layer'ları da yeni token'lar için yeniden yapıştırılabilir (görünüm değişmedi, acelesi yok).
+- Figma'da `↪︎ File Upload` sayfası dokümante edildi (Overview, Changelog, Interaction, Examples, Component Sets, Anatomy & Specs, Properties) ve adındaki "bakılacak" kaldırıldı. Setler Component Sets frame'ine taşındı; FinalChoice ve serbest örnek soldaki "Parked · Reference" bölümünde.
+- Rozet komponentinin ana kopyası silinen denemelerin içindeydi. Aynı kimlikle geri takıldı ve adı "Upload Badge" oldu (adlarda eğik çizgi yok).
+- Interaction frame'ine Tooltip sayfasının code layer'ı kopyalandı; kodu Mücahit yapıştıracak.
+- `upload-media-placeholder` spec'i silindi: komponentin ana kopyası Figma'da artık yok, Upload onun yerine Image kullanıyor.
+
+**Kalanlar:** `interaction/layers/file-upload/index.html` Interaction'daki code layer'a yapıştırılacak. Diğer sayfaların code layer'ları da yeni token'lar için yeniden yapıştırılabilir (görünüm değişmedi, acelesi yok).

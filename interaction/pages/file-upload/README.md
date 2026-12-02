@@ -1,6 +1,6 @@
 # file-upload playground
 
-**Bu klasör ne?** Figma'daki "↪︎ File Upload - bakılacak" sayfasının code layer'ı. Çıktı: [layers/file-upload/index.html](../../layers/file-upload/index.html).
+**Bu klasör ne?** Figma'daki "↪︎ File Upload" sayfasının code layer'ı. Çıktı: [layers/file-upload/index.html](../../layers/file-upload/index.html).
 
 - `page.json`: kullanılan komponentler.
 - `page.js`: sekmeler: Upload, Upload Illustration, Upload Loop, File Sheet, Upload Badge.

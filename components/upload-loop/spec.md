@@ -1,9 +1,9 @@
 ---
 component: Upload Loop
-figma_page: "↪︎ File Upload - bakılacak"
+figma_page: "↪︎ File Upload"
 figma_node: "2367:2958"
 version: 1.0.0
-status: draft
+status: stable
 updated: 2026-12-02
 ---
 

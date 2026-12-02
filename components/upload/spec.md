@@ -1,15 +1,15 @@
 ---
 component: Upload
-figma_page: "↪︎ File Upload - bakılacak"
+figma_page: "↪︎ File Upload"
 figma_node: "284:976"
 version: 2.0.0
-status: draft
+status: stable
 updated: 2026-12-02
 ---
 
 # Upload
 
-One upload field for images, always 16:9. Files come from AssetHQ, from the Upload button or by drag and drop. Not yet documented with `dokuman: <sayfa>`.
+One upload field for images, always 16:9. Files come from AssetHQ, from the Upload button or by drag and drop.
 
 ## Variants
 

@@ -1,4 +1,4 @@
-// Upload/Badge. Oran, kaynak ve durum rozeti.
+// Upload Badge. Oran, kaynak ve durum rozeti.
 TDS.register('upload-badge', {
   defaults: { Tone: 'Neutral', Label: '16:9', Icon: 'FrameCorners', 'Show icon': true },
   render(p) {

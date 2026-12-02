@@ -1422,7 +1422,10 @@ TDS.register('tooltip', {
   const isFile = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
   const zone = (e) => (e.target.closest ? e.target.closest('.tds-upload[data-live]') : null);
 
-  const release = (img) => { if (img && img.url.startsWith('blob:')) URL.revokeObjectURL(img.url); };
+  // data-keep: sayfa görselin adresini kendi saklıyor (ör. demoda Cancel eski görsele döner), adres silinmez.
+  const release = (el, img) => { if (img && img.url.startsWith('blob:') && !('keep' in el.dataset)) URL.revokeObjectURL(img.url); };
+  // Sayfa değişikliği el üzerindeki "tds-upload-change" olayından öğrenir: detail.img (silinince null).
+  const changed = (el) => el.dispatchEvent(new CustomEvent('tds-upload-change', { bubbles: true, detail: { img: S(el).img } }));
   const reject = (el) => {
     const u = S(el); clearTimeout(u.timer);
     say(el, $(el, '[data-title="error"]').textContent);
@@ -1431,7 +1434,7 @@ TDS.register('tooltip', {
     u.drag = 'bad'; sync(el); u.timer = setTimeout(() => { u.drag = null; sync(el); }, 1800);
   };
   const show = (el, img) => {
-    const u = S(el); if (u.img !== img) release(u.img); u.img = img; u.base = 'uploaded';
+    const u = S(el); if (u.img !== img) release(el, u.img); u.img = img; u.base = 'uploaded';
     const r = img.w && img.h ? img.w / img.h : 16 / 9;
     const near = RATIOS.find((x) => { const [a, b] = x.split(':'); return Math.abs(a / b / r - 1) < 0.02; });
     const match = near === '16:9';
@@ -1443,12 +1446,12 @@ TDS.register('tooltip', {
     say(el, 'Image uploaded'); sync(el);
   };
   const clear = (el) => {
-    const u = S(el); release(u.img); u.img = null; u.base = 'default';
+    const u = S(el); release(el, u.img); u.img = null; u.base = 'default';
     const badge = $(el, '.tds-upload-ratio .tds-upload-badge'); badge.dataset.tone = 'neutral'; $(badge, '[data-label]').textContent = '16:9';
     sync(el);
-    setTimeout(() => { if (!u.img && el.isConnected) { const m = $(el, '.tds-upload-media'); delete m.dataset.filled; m.innerHTML = TDS.render('image', {}); } }, 400);
+    setTimeout(() => { if (!u.img) { const m = $(el, '.tds-upload-media'); delete m.dataset.filled; m.innerHTML = TDS.render('image', {}); } }, 400);
   };
-  const stop = (el) => { const u = S(el); cancelAnimationFrame(u.raf); release(u.next); u.next = null; u.base = u.img ? 'uploaded' : 'default'; say(el, 'Upload canceled'); sync(el); };
+  const stop = (el) => { const u = S(el); cancelAnimationFrame(u.raf); release(el, u.next); u.next = null; u.base = u.img ? 'uploaded' : 'default'; say(el, 'Upload canceled'); sync(el); };
   const start = (el, url, name, hq) => {
     const u = S(el); clearTimeout(u.timer);
     const img = { url, name, hq }; u.next = img; u.drag = null; u.base = 'uploading';
@@ -1457,16 +1460,18 @@ TDS.register('tooltip', {
     const ms = UPLOAD_MS[0] + Math.random() * (UPLOAD_MS[1] - UPLOAD_MS[0]); const t0 = performance.now();
     const bar = $(el, '.tds-progress-bar'); const pc = $(el, '.tds-upload-status > b');
     const tick = (t) => {
-      if (!el.isConnected) { release(img); return; }
       const k = Math.max(0, Math.min(1, (t - t0) / ms)); const n = Math.round(k * 100);
       bar.firstElementChild.style.width = `${k * 100}%`; bar.setAttribute('aria-valuenow', n); pc.textContent = `${n}%`;
       if (k < 1) { u.raf = requestAnimationFrame(tick); return; }
       u.next = null;
-      if (broken) { release(img); u.base = u.img ? 'uploaded' : 'default'; reject(el); } else show(el, img);
+      if (broken) { release(el, img); u.base = u.img ? 'uploaded' : 'default'; reject(el); } else { show(el, img); changed(el); }
     };
     tick(t0); say(el, `Uploading ${name}`); sync(el);
   };
   const take = (el, files) => { const f = [...files]; if (!f.length || !f.every((x) => allowed(x.type))) { reject(el); return; } start(el, URL.createObjectURL(f[0]), f[0].name); };
+
+  // Sayfaların kullandığı kapı: hazır görseli yerleştirmek, taşınan alanın hover'ını düzeltmek ve örnek görsel.
+  Object.assign(TDS.get('upload'), { sample: { url: SAMPLE, name: 'AssetHQ #48213', w: 1920, h: 1080, hq: true }, show, state: S, resync: (el) => { S(el).hover = el.matches(':hover'); sync(el); } });
 
   document.addEventListener('dragover', (e) => {
     if (!isFile(e)) return;
@@ -1495,7 +1500,7 @@ TDS.register('tooltip', {
     if (b.dataset.up === 'browse') $(el, 'input[type="file"]').click();
     else if (b.dataset.up === 'assethq') start(el, SAMPLE, 'AssetHQ #48213', true);
     else if (b.dataset.up === 'cancel') stop(el);
-    else if (b.dataset.up === 'delete') clear(el);
+    else if (b.dataset.up === 'delete') { clear(el); changed(el); }
     else if (b.dataset.up === 'view' && u.img) window.open(u.img.url, '_blank', 'noopener');
   });
 })();

@@ -21,4 +21,6 @@ konu: Upload komponenti ve illustration token'ları
 - Alan kodda responsive: bulunduğu yerin genişliğini doldurur, en fazla 512 px, oran 16:9. 240 px sadece Figma boyu.
 - Davranış: dosya türü daha sürüklerken kontrol ediliyor (PNG, JPG, WebP, GIF, SVG, AVIF). Yanlış türde bırakmadan Error, dosyalar ikonun arkasına kayıyor. Yükleme taklit, 3–4 saniye. Oran rozeti Drag Over, Error ve Uploading'de yok (Mücahit Figma'da kapattı). Yüklü görselin üstünde yanlış dosya için Figma varyantı yok; kodda hata karartmanın üstünde gösteriliyor.
 
-**Kalanlar:** File Upload sayfası `dokuman: <sayfa>` ile dokümante edilmedi, code layer Figma'ya yapıştırılmadı. Diğer sayfaların code layer'ları da yeni token'lar için yeniden yapıştırılabilir (görünüm değişmedi, acelesi yok). Show demosunda Upload alanları ikili dizilecek (üçüncüsü alta düşer).
+- Create Show demosu: Master, Languages ve Country Based'deki görsel alanları yeni Upload komponenti. Yan yana en çok iki alan, üçüncüsü alta düşer. Görseller demonun verisinde durur: sekme değişince süren yükleme kesilmez, Cancel son kayda döner, salt okunur içerikte alanlar kilitlidir. Media kartındaki sayaç ve durum gerçek.
+
+**Kalanlar:** File Upload sayfası `dokuman: <sayfa>` ile dokümante edilmedi, code layer Figma'ya yapıştırılmadı. Diğer sayfaların code layer'ları da yeni token'lar için yeniden yapıştırılabilir (görünüm değişmedi, acelesi yok).

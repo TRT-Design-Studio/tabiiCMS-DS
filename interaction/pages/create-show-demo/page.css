@@ -46,11 +46,8 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-hint { font: var(--text-xs-regular); color: var(--text-tertiary); }
 [id^="sec-"] { scroll-margin-top: 80px; }
 
-/* Upload yer tutucu (Upload komponenti henüz yok) */
-.ds-uploads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3); }
-.ds-upload { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-1); min-height: 132px; padding: var(--spacing-4); border: 1px dashed var(--border-strong); border-radius: var(--rounded-lg); text-align: center; font: var(--text-xs-regular); color: var(--text-tertiary); }
-.ds-upload b { font: var(--text-xs-medium); color: var(--text-secondary); }
-.ds-upload-actions { display: flex; gap: var(--spacing-2); margin-top: var(--spacing-2); }
+/* Upload alanları yan yana en çok iki tane; üçüncüsü alta düşer. İkisi 240 px'ten dar kalacaksa tek sütun. */
+.ds-uploads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - var(--spacing-5)) / 2)), 1fr)); gap: var(--spacing-5); }
 
 /* Dil ve ülke listeleri */
 .ds-row-btn { display: flex; flex-direction: column; gap: var(--spacing-2); width: 100%; padding: var(--spacing-3) var(--spacing-4); border: 1px solid var(--border-default); border-radius: var(--rounded-lg); background: var(--bg-surface); cursor: pointer; text-align: left; transition: var(--tds-transition); }
@@ -150,7 +147,7 @@ body { overflow: auto; background: var(--bg-surface); }
   .ds-sb { display: none; }
   .ds-form { grid-template-columns: minmax(0, 1fr); }
   .ds-panel { position: static; max-height: none; }
-  .ds-grid2, .ds-uploads, .ds-dates { grid-template-columns: minmax(0, 1fr); }
+  .ds-grid2, .ds-dates { grid-template-columns: minmax(0, 1fr); }
   .ds-ph { flex-direction: column; gap: var(--spacing-4); }
   .ds-ph-title { font: var(--text-2xl-bold); }
   .ds-content { padding: var(--spacing-4); }

@@ -48,6 +48,6 @@ No states.
 
 | Component | Where |
 |---|---|
-| Upload | Value 50 under the file name while a file uploads |
+| Upload | On the bottom edge while a file uploads |
 
 Playground uses: Overall Progress at the bottom of the Create Show section navigation (Value 75, 222 px wide).

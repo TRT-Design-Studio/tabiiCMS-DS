@@ -1,0 +1,24 @@
+---
+tarih: 2026-12-02
+kullanici: mucahitpuren
+konu: Upload komponenti ve illustration token'ları
+---
+
+# Upload komponenti ve illustration token'ları
+
+- Figma'daki Upload seti, FinalChoice referanslarından yerinde yeniden kuruldu. Tek boy var (240×135, 16:9 kilitli) ve 9 durumu var: Default, Hover, Drag Over, Error, Disabled, Uploading, Uploaded, Uploaded Hover, Uploaded Drag Over.
+- Oran rozeti (FrameCorners ikonlu) Uploading dışında her durumda sağ üstte. Uploading'de yerine iptal için X geliyor, Progress Bar alt kenara yapışıyor, yazı "Uploading 50%".
+- Drag Over ve File Sheet'in Active hâli yeşil. Disabled, Input ile aynı zemin ve kenarlığı kullanıyor. AssetHQ rozeti Info.
+- Media alanı Image komponenti (Ratio property'si). Fit / Fill, Segmented Tabs'in %75 ölçeklisi. Overlay Actions bir slot.
+- Yeni alt parçalar: Upload Illustration, Upload Loop. Playground ve Progress Bar sayfasındaki Upload örnekleri yeni sete geçirildi.
+- Upload Loop'un kuralı: genişlik, alanın yarısı, en fazla 200 px. Figma'da instance ölçeklenince klasörler küçülüyor ama dosyaların hareket yolu küçülmüyor; bu yüzden ana komponent 120 px. Kuralı kod uygulayacak.
+- Figma `Themes` koleksiyonuna `illustration` grubu eklendi (10 token): gri ve tabii klasörünün arka ve ön yüzlerinde degradenin iki ucu (`from`, `to`) ve üst kenardaki parlaklık (`highlight`). Değerler hex; Light eski renkler, Dark değerlerini biz seçtik.
+- `highlight` token'larının kapsamına dolgu da eklendi. Sadece efekt kapsamı olunca token üreticisi duruyor (`border/ring` ile aynı yöntem).
+- `tokens/` güncellendi. Önce repodaki ham verinin Figma ile aynı olduğu özet (hash) karşılaştırmasıyla doğrulandı, sonra 10 yeni token eklendi ve dosyalar üreticiyle üretildi.
+- Figma Colors sayfası v1.7.0: Illustration tablosu, Changelog, Overview sürümü ve tarihi. Semantic renk sayısı 80.
+
+- File Upload'ın code layer'ı üretildi: `interaction/pages/file-upload`, çıktı `interaction/layers/file-upload/index.html`. Yeni komponentler: upload, upload-illustration, upload-loop, file-sheet, upload-badge, image, progress-bar. Upload spec'i v2.0.0; Upload Illustration ve Upload Loop spec'leri yeni. Bütün sayfalar yeni token'larla yeniden üretildi.
+- Alan kodda responsive: bulunduğu yerin genişliğini doldurur, en fazla 512 px, oran 16:9. 240 px sadece Figma boyu.
+- Davranış: dosya türü daha sürüklerken kontrol ediliyor (PNG, JPG, WebP, GIF, SVG, AVIF). Yanlış türde bırakmadan Error, dosyalar ikonun arkasına kayıyor. Yükleme taklit, 3–4 saniye. Oran rozeti Drag Over, Error ve Uploading'de yok (Mücahit Figma'da kapattı). Yüklü görselin üstünde yanlış dosya için Figma varyantı yok; kodda hata karartmanın üstünde gösteriliyor.
+
+**Kalanlar:** File Upload sayfası `dokuman: <sayfa>` ile dokümante edilmedi, code layer Figma'ya yapıştırılmadı. Diğer sayfaların code layer'ları da yeni token'lar için yeniden yapıştırılabilir (görünüm değişmedi, acelesi yok). Show demosunda Upload alanları ikili dizilecek (üçüncüsü alta düşer).

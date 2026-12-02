@@ -2,9 +2,9 @@
 component: Upload/Badge
 figma_page: "↪︎ File Upload - bakılacak"
 figma_node: "1389:127"
-version: 1.0.0
+version: 1.0.1
 status: draft
-updated: 2026-11-11
+updated: 2026-12-02
 ---
 
 # Upload/Badge
@@ -54,4 +54,6 @@ From the default variant. Hidden parts are turned on by a property.
 
 ## Used in
 
-Not nested in other components.
+| Component | Where |
+|---|---|
+| Upload | Ratio (FrameCorners, top right) and Source (Folders, Info, top left) |

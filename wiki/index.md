@@ -93,6 +93,8 @@ _Henüz yok._
 - [Top Bar](../components/top-bar/spec.md) · draft
 - [Trend](../components/trend/spec.md) · stable
 - [Upload/Badge](../components/upload-badge/spec.md) · draft
+- [Upload Illustration](../components/upload-illustration/spec.md) · draft
+- [Upload Loop](../components/upload-loop/spec.md) · draft
 - [Upload/Media placeholder](../components/upload-media-placeholder/spec.md) · draft
 - [Upload](../components/upload/spec.md) · draft
 - [User Card](../components/user-card/spec.md) · stable

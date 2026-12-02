@@ -1132,5 +1132,225 @@
         }
       }
     }
+  },
+  "illustration": {
+    "folder": {
+      "back-from": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.4196,
+            0.4196
+          ],
+          "hex": "#6b6b6b"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2253",
+            "name": "illustration/folder/back-from",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "back-to": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3216,
+            0.3216,
+            0.3216
+          ],
+          "hex": "#525252"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2254",
+            "name": "illustration/folder/back-to",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "front-from": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5882,
+            0.5882,
+            0.5882
+          ],
+          "hex": "#969696"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2255",
+            "name": "illustration/folder/front-from",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "front-to": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.4314,
+            0.4314
+          ],
+          "hex": "#6e6e6e"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2256",
+            "name": "illustration/folder/front-to",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.25,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2257",
+            "name": "illustration/folder/highlight",
+            "scopes": [
+              "SHAPE_FILL",
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "folder-brand": {
+      "back-from": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.5412,
+            0.3176
+          ],
+          "hex": "#008a51"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2258",
+            "name": "illustration/folder-brand/back-from",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "back-to": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.3608,
+            0.2118
+          ],
+          "hex": "#005c36"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2259",
+            "name": "illustration/folder-brand/back-to",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "front-from": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.7216,
+            0.4549
+          ],
+          "hex": "#00b874"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2260",
+            "name": "illustration/folder-brand/front-from",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "front-to": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.498,
+            0.298
+          ],
+          "hex": "#007f4c"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2261",
+            "name": "illustration/folder-brand/front-to",
+            "scopes": [
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            1,
+            0.6
+          ],
+          "alpha": 0.5,
+          "hex": "#00ff99"
+        },
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:2385:2262",
+            "name": "illustration/folder-brand/highlight",
+            "scopes": [
+              "SHAPE_FILL",
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,5 @@
+{
+  "title": "File Upload",
+  "figmaPage": "↪︎ File Upload - bakılacak",
+  "components": ["upload", "upload-illustration", "upload-loop", "file-sheet", "upload-badge"]
+}

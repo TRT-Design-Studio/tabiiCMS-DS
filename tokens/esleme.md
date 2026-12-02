@@ -78,6 +78,16 @@
 | `border/ring` | `border-ring` | `--color-border-ring` | neutral/300 | neutral/700 |
 | `border/ring-danger` | `border-ring-danger` | `--color-border-ring-danger` | red/200 | red/900 |
 | `border/field-focus` | `border-field-focus` | `--color-border-field-focus` | neutral/400 | neutral/500 |
+| `illustration/folder/back-from` | `bg-illustration-folder-back-from` | `--color-illustration-folder-back-from` | #a1a1a1 | #6b6b6b |
+| `illustration/folder/back-to` | `bg-illustration-folder-back-to` | `--color-illustration-folder-back-to` | #8a8a8a | #525252 |
+| `illustration/folder/front-from` | `bg-illustration-folder-front-from` | `--color-illustration-folder-front-from` | #dcdcdc | #969696 |
+| `illustration/folder/front-to` | `bg-illustration-folder-front-to` | `--color-illustration-folder-front-to` | #b4b4b4 | #6e6e6e |
+| `illustration/folder/highlight` | `bg-illustration-folder-highlight` | `--color-illustration-folder-highlight` | #ffffff %60 | #ffffff %25 |
+| `illustration/folder-brand/back-from` | `bg-illustration-folder-brand-back-from` | `--color-illustration-folder-brand-back-from` | #00a862 | #008a51 |
+| `illustration/folder-brand/back-to` | `bg-illustration-folder-brand-back-to` | `--color-illustration-folder-brand-back-to` | #007a47 | #005c36 |
+| `illustration/folder-brand/front-from` | `bg-illustration-folder-brand-front-from` | `--color-illustration-folder-brand-front-from` | #00d686 | #00b874 |
+| `illustration/folder-brand/front-to` | `bg-illustration-folder-brand-front-to` | `--color-illustration-folder-brand-front-to` | #00a060 | #007f4c |
+| `illustration/folder-brand/highlight` | `bg-illustration-folder-brand-highlight` | `--color-illustration-folder-brand-highlight` | #00ff99 | #00ff99 %50 |
 
 Hover, focus gibi durumlar Tailwind önekleriyle yazılır: `hover:bg-action-primary-hover`, `dark:` gerekmez (renkler moda göre kendiliğinden değişir).
 

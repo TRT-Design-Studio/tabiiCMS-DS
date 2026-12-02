@@ -3250,12 +3250,11 @@ TDS.register('calendar', {
   // İlk giriş (hiçbir ülkede tarih yok): sadece bütün ülkelere tarih verilen kart. Apply'dan sonra sadece Countries tablosu;
   // tablodan seçilen ülkelere Apply bir pencerede tarih sorar, Remove dates tarihlerini siler.
   const pmSetup = () => !COUNTRIES.some((c) => D.pm[c.code]);
+  // Tarih verilmiş her ülke Scheduled (tarih geçmişte ya da ilerde olsa da). Tarihi olmayan ülke Unscheduled.
   const timing = (code) => {
-    const w = D.pm[code]; const now = nowLocal();
-    if (!w || !w.s) return ['No dates', 'Warning', 'nod'];
-    if (w.s > now) return [`Starts ${fmt(w.s).slice(0, 5)}`, 'Info', 'unpub'];
-    if (!w.noEnd && w.e && w.e < now) return ['Ended', 'Neutral', 'unpub'];
-    return ['Published', 'Success', 'pub'];
+    const w = D.pm[code];
+    if (!w || !w.s) return ['Unscheduled', 'Neutral', 'unsch'];
+    return ['Scheduled', 'Info', 'sch'];
   };
   const pmFillForm = () => {
     const S = COUNTRIES.filter((c) => ui.pmSel.has(c.code)).map((c) => D.pm[c.code] || {});
@@ -3280,7 +3279,7 @@ TDS.register('calendar', {
       + `</div><div class="ds-actions" style="margin-top:var(--spacing-4)"><span class="sp"></span>${modal ? btn('Cancel', 'Secondary', 'Small', 'data-act="pmcancel"') : ''}${btn('Apply', modal ? 'Primary' : 'Secondary', 'Small', 'data-act="pmapply"', { State: can ? 'Live' : 'Disabled' })}</div>`;
     return card(cardHead(title, sub), body, { attrs: 'data-r="pmcard"' });
   };
-  const STATUS_ORDER = { pub: 0, unpub: 1, nod: 2 };
+  const STATUS_ORDER = { sch: 0, unsch: 1 };
   const pmSorted = (list) => {
     const { k, dir } = ui.pmSort; if (!k || dir === 'None') return list;
     const start = (c) => (D.pm[c.code] && D.pm[c.code].s) || '9999'; // tarihsizler sona
@@ -3310,7 +3309,7 @@ TDS.register('calendar', {
         const w = D.pm[c.code]; const t = timing(c.code); const on = ui.pmSel.has(c.code);
         // Premiere, yayın başlangıcından farklıysa ikinci satırda görünür.
         const prem = w && w.a && w.a !== w.s ? `<small class="ds-prem">Premiere ${fmt(w.a)}</small>` : '';
-        const avail = w ? `<span class="ds-avail"><span class="tds-table-cell-value">${fmt(w.s)} → ${w.noEnd ? 'no end' : fmt(w.e)}</span>${prem}</span>` : '<span class="tds-table-cell-value ds-muted">Not available here</span>';
+        const avail = w ? `<span class="ds-avail"><span class="tds-table-cell-value">${fmt(w.s)} → ${w.noEnd ? 'no end' : fmt(w.e)}</span>${prem}</span>` : '<span class="tds-table-cell-value ds-muted">No dates</span>';
         return `<div class="ds-tr" role="row">`
           + R('table-cell', { Type: 'Slot', slot: ck(on ? 'True' : 'False', `data-pmsel="${c.code}"`, `Select ${c.name}`) })
           + R('table-cell', { Type: 'Slot', slot: `<span class="ds-cty">${TDS.flag(c.code, 20)}<span class="ds-cty-name">${E(c.name)}<small>UTC ${c.tz}</small></span></span>` })
@@ -3319,15 +3318,15 @@ TDS.register('calendar', {
           + '</div>';
       }).join('');
     }
-    const chips = [['all', `All · ${COUNTRIES.length}`], ['pub', `Published · ${cnt('pub')}`], ['unpub', `Unpublished · ${cnt('unpub')}`], ['nod', `No dates · ${cnt('nod')}`]];
+    const chips = [['all', `All · ${COUNTRIES.length}`], ['sch', `Scheduled · ${cnt('sch')}`], ['unsch', `Unscheduled · ${cnt('unsch')}`]];
     const toolbar = `<div class="ds-pm-tools"><div data-tabs="pmfilter">${R('tabs', { Type: 'Segmented', Motion: 'Slide', Labels: chips.map((c) => c[1]).join(', '), Selected: chips.findIndex((c) => c[0] === ui.pmFilter) + 1, label: 'Filter by status' })}</div><span class="sp"></span>`
       + `<div class="ds-pm-search">${R('input', { Size: 'Small', 'Leading Icon': true, 'Leading Icon Swap': 'MagnifyingGlass', placeholder: 'Search country', value: ui.pmSearch, width: '100%', label: 'Search country', attrs: 'data-pmsearch' })}</div></div>`;
     // Seçim yokken iki düğme de pasif.
     const lock = { State: n && !RO() ? 'Live' : 'Disabled' };
-    const actions = btn('Remove dates', 'Ghost', 'Small', 'data-act="pmclear"', lock) + btn('Date Selection', 'Secondary', 'Small', 'data-act="pmopen"', { ...lock, 'Icon Left': true, iconLeft: 'CalendarBlank' });
+    const actions = btn('Clear dates', 'Ghost', 'Small', 'data-act="pmclear"', lock) + btn('Date Selection', 'Secondary', 'Small', 'data-act="pmopen"', { ...lock, 'Icon Left': true, iconLeft: 'CalendarBlank' });
     const dd = ui.pmDirty.size;
-    const foot = `<div class="ds-card-foot">${dd ? `<span class="ds-dirty"></span>${dd} countr${dd === 1 ? 'y has' : 'ies have'} unsaved changes · press Save to keep them` : `Published in ${cnt('pub')} · unpublished in ${cnt('unpub')} · no dates in ${cnt('nod')}`}</div>`;
-    const sub = n ? `${n} countr${n === 1 ? 'y' : 'ies'} selected` : 'Select countries to set or remove their dates.';
+    const foot = `<div class="ds-card-foot">${dd ? `<span class="ds-dirty"></span>${dd} countr${dd === 1 ? 'y has' : 'ies have'} unsaved changes · press Save to keep them` : `Scheduled in ${cnt('sch')} · unscheduled in ${cnt('unsch')}`}</div>`;
+    const sub = n ? `${n} countr${n === 1 ? 'y' : 'ies'} selected` : 'Select countries to set or clear their dates.';
     return `<div class="ds-pm">${card(cardHeadA('Countries', sub, actions, toolbar), `<div class="ds-tablewrap"><div class="ds-table" role="grid" aria-label="Countries">${head}${rows || '<div class="ds-empty">No countries match.</div>'}</div></div>`, { flush: true, foot })}</div>`;
   };
   const publish = () => {
@@ -3530,7 +3529,7 @@ TDS.register('calendar', {
       if (box && box.dataset.tabs.startsWith('ver-')) { const k = box.dataset.tabs.slice(4); ui.ver[k] = i; if (k === 'master' && i === 2 && ui.section === 'media') ui.section = 'primary'; setTimeout(render); return; }
       if (box && box.dataset.tabs === 'cbtab') { ui.cbTab = i === 1 ? 'master' : 'lang'; setTimeout(render); return; }
       if (box && box.dataset.tabs === 'cbfilter') { ui.cbFilter = i === 1 ? 'all' : 'edited'; setTimeout(render); return; }
-      if (box && box.dataset.tabs === 'pmfilter') { ui.pmFilter = ['all', 'pub', 'unpub', 'nod'][i - 1]; setTimeout(render); return; }
+      if (box && box.dataset.tabs === 'pmfilter') { ui.pmFilter = ['all', 'sch', 'unsch'][i - 1]; setTimeout(render); return; }
     }
     if (tab && tab.disabled && tab.closest('[data-tabs="main"]')) { toast('Save the show first. The other tabs open after the first save.'); return; }
     if (RO() && t.closest('[data-check], [data-pmcheck]')) return;
@@ -3593,7 +3592,7 @@ TDS.register('calendar', {
       ui.pmModal = false; ui.pmSel = new Set(); touch(); pmFillForm(); render(); toast(`Dates applied to ${n} countr${n === 1 ? 'y' : 'ies'}. Press Save to keep them.`);
     } else if (a === 'pmclear') {
       const n = ui.pmSel.size; if (!n) return;
-      confirmBox(`Remove dates of ${n} countr${n === 1 ? 'y' : 'ies'}?`, "The show won't be available there until new dates are set.", 'Remove dates', () => { ui.pmSel.forEach((c) => { D.pm[c] = null; ui.pmDirty.add(c); }); ui.pmSel = new Set(); touch(); render(); toast('Dates removed. Press Save to keep the change.'); }, true);
+      confirmBox(`Clear dates of ${n} countr${n === 1 ? 'y' : 'ies'}?`, 'They become Unscheduled until new dates are set.', 'Clear dates', () => { ui.pmSel.forEach((c) => { D.pm[c] = null; ui.pmDirty.add(c); }); ui.pmSel = new Set(); touch(); render(); toast('Dates cleared. Press Save to keep the change.'); }, true);
     }
     else if (a === 'demo') { ui.demoOpen = !ui.demoOpen; render(); }
     else if (a === 'sample') { D = sample(); SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; ui.demoOpen = false; render(); toast('Sample show loaded: Kış Masalı.'); }

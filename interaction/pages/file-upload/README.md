@@ -3,7 +3,7 @@
 **Bu klasör ne?** Figma'daki "↪︎ File Upload" sayfasının code layer'ı. Çıktı: [layers/file-upload/index.html](../../layers/file-upload/index.html).
 
 - `page.json`: kullanılan komponentler.
-- `page.js`: sekmeler: Upload, Upload Illustration, Upload Loop, File Sheet, Upload Badge.
+- `page.js`: sekmeler: Upload, Upload Illustration, Upload Loop, File Sheet.
 
 **Nasıl denerim?** `index.html` dosyasını tarayıcıda aç. State "Live" iken masaüstünden bir dosya sürükle:
 

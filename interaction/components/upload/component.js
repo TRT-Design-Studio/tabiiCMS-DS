@@ -9,6 +9,7 @@
   const sample = (ratio = '16:9') => { const h = Math.round(1920 / num(ratio)); return { url: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="${h}" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><rect width="1920" height="1080" fill="#9bb8c9"/><circle cx="1440" cy="300" r="120" fill="#f4e3b5"/><path d="M0 820 520 360 900 760 1240 480 1920 900V1080H0Z" fill="#4f6f7f"/><path d="M0 940 700 700 1300 900 1920 780V1080H0Z" fill="#2f4853"/></svg>`), name: 'AssetHQ #48213', w: 1920, h, hq: true }; };
   const ILL = { default: 'Default', hover: 'Hover', 'drag-over': 'Drag Over', error: 'Error', disabled: 'Disabled', 'uploaded-drag-over': 'Drag Over', 'uploaded-drag-error': 'Error' };
   const $ = (el, s) => el.querySelector(s);
+  const badge = (Tone, Label, Leading) => TDS.render('status', { Tone, Label, Leading, Size: 'Small', 'Show dot': false, 'Show icon': true });
   let shown = null; // sahnede son görünen zorlanmış state: yeni state'e oradan geçilir
 
   const paint = (el, s) => {
@@ -34,8 +35,8 @@
         + `<div class="tds-upload-layer tds-upload-overlay"><div class="tds-upload-overlay-actions">${b('View', 'Eye', 'view')}<span data-tds-tooltip="Crop isn't part of this test">${b('Crop', 'Crop', 'crop')}</span>${TDS.render('icon-button', { Variant: 'Secondary', Size: 'XSmall', Icon: 'Trash', label: 'Delete image' }).replace('<button', '<button data-up="delete"')}</div></div>`
         + `<div class="tds-upload-layer tds-upload-empty">${TDS.render('upload-illustration', { State: ILL[from] || 'Default' })}<div class="tds-upload-titles"><span data-title="default">${TDS.esc(p.Title)}</span><span data-title="drag-over">Release to upload</span><span data-title="error">${TDS.esc(p['Error Message'])}</span><span data-title="replace">Release to replace</span></div>${actions}</div>`
         + `<div class="tds-upload-layer tds-upload-uploading"><span class="tds-upload-loop-box">${TDS.render('upload-loop', {})}</span><span class="tds-upload-status"><span>Uploading</span><b>${TDS.esc(p.Progress)}</b></span><span class="tds-upload-cancel">${TDS.render('icon-button', { Variant: 'Ghost', Size: 'XSmall', Icon: 'X', label: 'Cancel upload' }).replace('<button', '<button data-up="cancel"')}</span>${TDS.render('progress-bar', { Value: parseInt(p.Progress, 10), label: 'Upload progress' })}</div>`
-        + `<span class="tds-upload-source"${p['Show Source'] ? ' data-on' : ''}>${TDS.render('upload-badge', { Tone: 'Info', Label: 'AssetHQ · #48213', Icon: 'Folders' })}</span>`
-        + `<span class="tds-upload-ratio">${TDS.render('upload-badge', { Tone: off ? 'Warning' : 'Neutral', Label: p.Ratio })}</span>`
+        + `<span class="tds-upload-source"${p['Show Source'] ? ' data-on' : ''}>${badge('Info', 'AssetHQ · #48213', 'Folders')}</span>`
+        + `<span class="tds-upload-ratio">${badge(off ? 'Warning' : 'Neutral', p.Ratio, 'FrameCorners')}</span>`
         + `<span class="tds-upload-fit"${p['Show Fit / Fill'] ? ' data-on' : ''}>${TDS.render('tabs', { Type: 'Segmented', Labels: 'Fit, Fill', Selected: 1, label: 'Image fit' })}</span>`
         + `<svg class="tds-upload-border" aria-hidden="true"><rect/></svg><input type="file" accept="${Object.keys(ACCEPT).join(',')}" tabindex="-1" aria-label="Choose an image"><span class="pg-sr" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></div>`;
       if (!live && from !== next) setTimeout(() => requestAnimationFrame(() => { const el = document.querySelector('.tds-upload[data-next]'); if (el) { void el.offsetWidth; paint(el, el.dataset.next); } }));
@@ -81,14 +82,14 @@
     const media = $(el, '.tds-upload-media'); media.dataset.filled = ''; media.dataset.fit = 'fit';
     media.innerHTML = TDS.render('image', { Ratio: need, src: img.url, alt: img.name });
     media.dataset.box = num(need) >= 16 / 9 ? 'wide' : 'tall'; media.toggleAttribute('data-area', need !== '16:9'); // istenen alan, 16:9 çerçevenin içinde
-    const badge = $(el, '.tds-upload-ratio .tds-upload-badge'); badge.dataset.tone = match ? 'neutral' : 'warning'; if (match) badge.removeAttribute('data-tds-tooltip'); else badge.dataset.tdsTooltip = `This image is ${has}`;
+    const badge = $(el, '.tds-upload-ratio .tds-status'); badge.dataset.tone = match ? 'neutral' : 'warning'; if (match) badge.removeAttribute('data-tds-tooltip'); else badge.dataset.tdsTooltip = `This image is ${has}`;
     $(el, '.tds-upload-source').toggleAttribute('data-on', !!img.hq);
     const fit = $(el, '.tds-upload-fit'); fit.toggleAttribute('data-on', !match); fit.innerHTML = TDS.render('tabs', { Type: 'Segmented', Labels: 'Fit, Fill', Selected: 1, label: 'Image fit' });
     say(el, match ? 'Image uploaded' : `Image uploaded. It is ${has}; this field needs ${need}`); sync(el);
   };
   const clear = (el) => {
     const u = S(el); release(el, u.img); u.img = null; u.base = 'default';
-    const badge = $(el, '.tds-upload-ratio .tds-upload-badge'); badge.dataset.tone = 'neutral'; badge.removeAttribute('data-tds-tooltip');
+    const badge = $(el, '.tds-upload-ratio .tds-status'); badge.dataset.tone = 'neutral'; badge.removeAttribute('data-tds-tooltip');
     sync(el);
     setTimeout(() => { if (!u.img) { const m = $(el, '.tds-upload-media'); delete m.dataset.filled; delete m.dataset.box; delete m.dataset.area; m.innerHTML = TDS.render('image', {}); } }, 400);
   };

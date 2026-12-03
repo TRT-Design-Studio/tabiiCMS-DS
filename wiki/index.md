@@ -92,7 +92,6 @@ _Henüz yok._
 - [Tooltip](../components/tooltip/spec.md) · stable
 - [Top Bar](../components/top-bar/spec.md) · draft
 - [Trend](../components/trend/spec.md) · stable
-- [Upload Badge](../components/upload-badge/spec.md) · stable
 - [Upload Illustration](../components/upload-illustration/spec.md) · stable
 - [Upload Loop](../components/upload-loop/spec.md) · stable
 - [Upload](../components/upload/spec.md) · stable

@@ -30,7 +30,7 @@ One upload field for images, always 16:9. Files come from AssetHQ, from the Uplo
 | Show Fit / Fill | Boolean | false |
 | Overlay Actions | Slot | View, Crop, Delete |
 
-Exposed: Ratio and Source badges, Media (Image: Ratio), Fit / Fill (Tabs), Progress Bar, the two buttons.
+Exposed: Ratio and Source (Status, Small, no dot, with the FrameCorners and Folders icon), Media (Image: Ratio), Fit / Fill (Tabs), Progress Bar, the two buttons.
 
 ## Sizes
 
@@ -39,7 +39,7 @@ Exposed: Ratio and Source badges, Media (Image: Ratio), Fit / Fill (Tabs), Progr
 | Container | 240 × 135 (16:9, locked), max 512 wide | 0 · `Spacing/2` (8) | `Spacing/2` (8) | `rounded-xl` (12) | `text-sm/medium` |
 | Illustration | 128 × 48 | — | — | — | — |
 | Actions | 28 | — | `Spacing/2` (8) | — | — |
-| Badges | 26 | `Spacing/2` (8) | — | — | — |
+| Badges | 20 | `Spacing/2` (8) | — | — | — |
 | Upload Loop | 50% of the container, max 200 | — | — | — | — |
 | Status | 20 | — | `Spacing/1` (4) | — | `text-sm/regular` `text-sm/medium` |
 | Fit / Fill | 75% of Tabs | `Spacing/2` (8) | — | — | — |

@@ -1,6 +1,5 @@
 // File Upload sayfasının playground'u. Live: gerçek sürükle bırak; diğer state'ler Figma'daki varyantlar.
 const UP_STATES = ['Default', 'Hover', 'Drag Over', 'Error', 'Disabled'];
-const ICONS = { key: 'Icon', type: 'select', options: ['FrameCorners', 'Folders', 'Check', 'Warning'], default: 'FrameCorners', iconOptions: true };
 TDS.playground('#app', {
   title: 'File Upload',
   components: [
@@ -23,12 +22,6 @@ TDS.playground('#app', {
     { name: 'file-sheet', label: 'File Sheet', controls: [
       { key: 'Type', type: 'select', options: ['Image', 'Video', 'Audio', 'Archive', 'Code', 'Document', 'Other'], default: 'Image' },
       { key: 'State', type: 'select', options: ['Default', 'Active'], default: 'Default' },
-    ] },
-    { name: 'upload-badge', label: 'Upload Badge', controls: [
-      { key: 'Tone', type: 'select', options: ['Neutral', 'Success', 'Warning', 'Danger', 'Info'], default: 'Neutral' },
-      { key: 'Label', type: 'text', default: '16:9' },
-      { key: 'Show icon', type: 'bool', default: true },
-      ICONS,
     ] },
   ],
 });

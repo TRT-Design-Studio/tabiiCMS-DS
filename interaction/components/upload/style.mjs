@@ -33,6 +33,8 @@ export default function css(spec, v) {
 .tds-upload-media[data-fit="fill"] > .tds-image > img { object-fit: cover; }
 .tds-upload-overlay { background: var(--bg-overlay); z-index: 1; }
 .tds-upload-ratio, .tds-upload-source, .tds-upload-fit { position: absolute; z-index: 2; opacity: 0; visibility: hidden; transition: ${t('opacity', 'visibility')}; }
+.tds-upload-ratio > .tds-status { transition: var(--tds-transition); }
+.tds-upload-ratio, .tds-upload-source { display: flex; }
 .tds-upload-ratio { top: ${pad}; right: ${pad}; }
 .tds-upload-source { top: ${pad}; left: ${pad}; }
 .tds-upload-fit { bottom: ${pad}; right: ${pad}; transform: scale(${v.num(size['fit-fill'].size) / 100}); transform-origin: 100% 100%; }

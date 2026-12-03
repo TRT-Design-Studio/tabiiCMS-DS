@@ -28,5 +28,6 @@ konu: Upload komponenti ve illustration token'ları
 - Interaction frame'ine Tooltip sayfasının code layer'ı kopyalandı; kodu Mücahit yapıştıracak.
 - `upload-media-placeholder` spec'i silindi: komponentin ana kopyası Figma'da artık yok, Upload onun yerine Image kullanıyor.
 - Oran rozetinin mantığı düzeltildi: rozet her zaman alanın **istediği** oranı yazar, görselin oranını değil. Görsel başka orandaysa yazı aynı kalır, rozet sarıya döner ve Fit / Fill çıkar; üzerine gelince görselin oranı yazar. Demoda Main 16:9, Cover 3:1, Mobil Cover 4:3 (son ikisi çeşitlilik için örnek).
+- 2026-12-03: Upload Badge kaldırıldı. DS'te yeri yoktu, referanstan gelmişti. Oran ve kaynak artık **Status** (Small, noktasız, ikonlu): oran Neutral, uymayan görselde Warning, AssetHQ Info. Tag Static de denendi; Tag anlam rengi almadığı için seçilmedi. Figma seti, doküman, spec, kod ve demo güncellendi.
 
 **Kalanlar:** `interaction/layers/file-upload/index.html` Interaction'daki code layer'a yapıştırılacak. Diğer sayfaların code layer'ları da yeni token'lar için yeniden yapıştırılabilir (görünüm değişmedi, acelesi yok).

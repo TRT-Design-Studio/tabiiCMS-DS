@@ -1,6 +1,6 @@
 // Create Show demo: product manager'lara göstermek için çalışan bir prototip. Veri tabanı yok; her şey bellekte.
 // Ekranlar: Figma Playground → Interactive bölümü (Create Show, Languages, Country Based, Episodes, Trailers, Publish Management).
-// Akış kuralları: cms/moduller/show.md ve cms/kararlar/001-002. Upload ve Add (Episode/Trailer) bilerek çalışmaz.
+// Akış kuralları: cms/moduller/show.md ve cms/kararlar/001-002. Add (Episode/Trailer) bilerek çalışmaz; yükleme taklittir.
 (function () {
   const R = (n, p) => TDS.render(n, p);
   const E = TDS.esc;
@@ -104,6 +104,7 @@
     m: { genres: [], tags: [], cast: [], directors: [], writers: [], similar: [], parental: [], kids: false },
     langs: Object.fromEntries(LANGS.map(([c]) => [c, emptyLang()])),
     cb: {}, // { TR: { Master: { displayTitle: '…' }, EN: {…} } }
+    media: {}, // görseller: { 'm:0': { url, name, w, h, hq } }
     cbStat: {}, // ülke başına dil durumu: { DE: { EN: 'Published' } }; yoksa Draft
     pm: Object.fromEntries(COUNTRIES.map((c) => [c.code, null])),
     episodes: [], trailers: [], comments: [],
@@ -143,6 +144,7 @@
     d.pm.AL = { s: dayShift(4, 0), e: '', noEnd: true, a: dayShift(4, 0), soon: false };
     d.pm.EG = { s: dayShift(-300, 0), e: dayShift(-20, 0), noEnd: false, a: dayShift(-300, 0), soon: false };
     d.pm.RU = null; d.pm.CN = null; d.pm.KE = null;
+    d.media = { 'm:0': TDS.get('upload').sample('16:9'), 'm:1': TDS.get('upload').sample('3:1') };
     d.cbStat = { TR: { EN: 'Published', AR: 'Published' }, DE: { EN: 'Draft' } };
     demoLists(d, 'Kış Masalı');
     d.comments = [{ who: 'Ayşe Çavdar', when: Date.now() - 3 * 36e5, text: 'English texts are ready for review.' }];
@@ -310,7 +312,7 @@
       const n = secCount(s);
       const st = s.id === 'primary' && ui.titleError ? 'Error' : n.done === n.total ? 'Complete' : s.id === ui.section ? 'Current' : 'Empty';
       // Version 1: görseller kartının da soldaki gezintide adı var (Primary Information'ın altında). Version 2'de Primary ile birlikte açılır.
-      const media = s.id === 'primary' && ui.ver.master === 1 ? R('section-nav-item', { Label: 'Media & Visual Assets', Counter: '0/3', Status: ui.section === 'media' ? 'Current' : 'Empty' }).replace('<button', '<button data-sec="media"') : '';
+      const media = s.id === 'primary' && ui.ver.master === 1 ? R('section-nav-item', { Label: 'Media & Visual Assets', Counter: `${mediaCount('m')}/${MEDIA.length}`, Status: mediaCount('m') === MEDIA.length ? 'Complete' : ui.section === 'media' ? 'Current' : 'Empty' }).replace('<button', '<button data-sec="media"') : '';
       return R('section-nav-item', { Label: s.title, Counter: `${n.done}/${n.total}`, Status: st }).replace('<button', `<button data-sec="${s.id}"`) + media;
     }).join('');
     const pct = Math.round((c.done / c.total) * 100);
@@ -322,9 +324,42 @@
     return cardHead(s.title, `${n.done}/${n.total} complete`, badge, `data-r="head-${s.id}"`);
   };
   const trailerOpts = () => (D.trailers.length ? D.trailers.map((t) => t.name).join(', ') : 'No trailers yet');
-  const MEDIA = [['Main Image with Logo', 1], ['Cover Image'], ['Mobil Cover Image']];
-  const uploadCard = (title, items, attrs = '') => card(cardHead(title, 'Uploads are not part of this demo', status('Not in demo', 'Neutral')),
-    `<div class="ds-uploads">${items.map(([l, req]) => `<div class="ds-field"><span class="ds-row-top" style="font:var(--text-sm-medium)">${E(l)}${req ? ' <span style="color:var(--feedback-danger-text)">*</span>' : ''}</span><div class="ds-upload"><b>Click to insert or upload</b>SVG, PNG or JPEG (max. 800x400)<div class="ds-upload-actions" data-tds-tooltip="The upload component isn't finished yet">${iconBtn('Plus', 'Insert from media', 'data-act="upload"', 'Secondary', 'XSmall')}${iconBtn('UploadSimple', 'Upload', 'data-act="upload"', 'Secondary', 'XSmall')}</div></div></div>`).join('')}</div>`, { attrs });
+  const MEDIA = [['Main Image with Logo', 1, '16:9'], ['Cover Image', 0, '3:1'], ['Mobil Cover Image', 0, '4:3']];
+  // Görseller D.media'da durur. Anahtar: "m:0" (Master), "l:EN:0" (dil), "c:Master:TR:0" (ülke). Ülkelerde birden çok ülke seçiliyse
+  // aynı görsel hepsine yazılır; farklıysa alan boş görünür.
+  const mediaKeys = (scope, i) => (scope === 'm' ? [`m:${i}`] : scope === 'l' ? [`l:${ui.lang}:${i}`] : cbTargets().map((c) => `c:${cbModeKey()}:${c}:${i}`));
+  const mediaImg = (keys) => { const v = keys.map((k) => D.media[k] || null); return v.every((x) => x && v[0] && x.url === v[0].url) ? v[0] : null; };
+  const mediaCount = (scope) => MEDIA.filter((_, i) => mediaImg(mediaKeys(scope, i))).length;
+  const mediaHead = (scope) => {
+    const n = mediaCount(scope);
+    return scope === 'c' ? cardHead('Media & Visual Assets', 'Empty images show the Master images.', status(n ? `${n} changed` : 'No changes', n ? 'Info' : 'Neutral'), 'data-r="media-head" data-scope="c"')
+      : cardHead('Media & Visual Assets', `${n}/${MEDIA.length} complete`, status(n === MEDIA.length ? 'Complete' : 'Incomplete', n === MEDIA.length ? 'Success' : n ? 'Warning' : 'Danger'), `data-r="media-head" data-scope="${scope}"`);
+  };
+  const uploadCard = (scope, attrs = '') => card(mediaHead(scope),
+    `<div class="ds-uploads">${MEDIA.map(([l, req], i) => `<div class="ds-field">${R('label', { Label: l, Required: !!req && scope !== 'c', fill: true })}<div data-upslot="${scope}:${i}"></div></div>`).join('')}</div>`, { attrs });
+  // Ekran her değişiklikte baştan çizilir; Upload alanları ise saklanıp geri takılır, yoksa süren yükleme kesilir.
+  const UPS = new Map();
+  function mountUploads() {
+    const U = TDS.get('upload');
+    if (UPS.owner !== D) { UPS.clear(); UPS.owner = D; } // Cancel, örnek veya yeni Show: eski alanlar bırakılır
+    document.querySelectorAll('[data-upslot]').forEach((slot) => {
+      const [scope, i] = slot.dataset.upslot.split(':'); const keys = mediaKeys(scope, i); const id = keys.join(); const img = mediaImg(keys);
+      const old = UPS.get(id);
+      if (!RO() && old && (U.state(old).base === 'uploading' || (U.state(old).img || {}).url === (img || {}).url)) { slot.replaceWith(old); U.resync(old); return; }
+      const t = document.createElement('div'); t.innerHTML = R('upload', { State: RO() && !img ? 'Disabled' : 'Live', Ratio: MEDIA[i][2] }); const el = t.firstElementChild;
+      el.dataset.keep = ''; el.setAttribute('aria-label', MEDIA[i][0]);
+      slot.replaceWith(el);
+      if (img) U.show(el, { ...img });
+      if (RO()) { el.removeAttribute('data-live'); return; }
+      UPS.set(id, el);
+      const data = D; // yükleme sürerken başka bir Show açılırsa sonuç ona yazılmaz
+      el.addEventListener('tds-upload-change', (e) => {
+        if (data !== D) return;
+        keys.forEach((k) => { if (e.detail.img) D.media[k] = { ...e.detail.img }; else delete D.media[k]; });
+        touch(); refresh();
+      });
+    });
+  }
   // Sekme içindeki tasarım seçeneği: demoyu izleyen hangi düzeni göreceğini seçer.
   const verBar = (key) => `<div class="ds-ver"><span>Layout option</span><div data-tabs="ver-${key}">${R('tabs', { Type: 'Segmented', Motion: 'Slide', Labels: 'Version 1, Version 2', Selected: ui.ver[key], label: 'Layout option' })}</div></div>`;
   const master = () => {
@@ -337,7 +372,7 @@
         return fieldHtml(f, `m:${f.k}`, D.m[f.k], { error: err, message: msg, options: f.opts === 'trailers' ? trailerOpts() : undefined });
       }).join('')}</div>`;
       const c = card(secHead(s), body, { attrs: `id="sec-${s.id}"` });
-      return s.id === 'primary' ? c + uploadCard('Media & Visual Assets', MEDIA, 'id="sec-media"') : c;
+      return s.id === 'primary' ? c + uploadCard('m', 'id="sec-media"') : c;
     }).join('');
     return `${verBar('master')}<div class="ds-form">${navHtml()}<div class="ds-stack">${cards}</div></div>`;
   };
@@ -366,14 +401,14 @@
       else if (!filled(L.f[f.k]) && filled(base)) msg = 'Grey text is the Master value. Type to set a value for this language.';
       return fieldHtml(f, `l:${c}:${f.k}`, L.f[f.k], { placeholder: f.type === 'tags' ? ph : ph || undefined, message: msg });
     }).join('')}</div>`;
-    return `<div class="ds-form">${langList()}<div class="ds-stack">${card(head, body)}${uploadCard('Media & Visual Assets', MEDIA)}</div></div>`;
+    return `<div class="ds-form">${langList()}<div class="ds-stack">${card(head, body)}${uploadCard('l')}</div></div>`;
   };
 
   // ---------- Country Based ----------
   // Version 1: çoklu seçim (toplu düzenleme). Version 2: tek ülke seçilir, sadece o ülke düzenlenir.
   const cbV2 = () => ui.ver.country === 2;
   const cbTargets = () => (cbV2() ? [ui.cbOne] : [...ui.cbSel]);
-  const cbEdited = (code) => { const o = D.cb[code]; return !!o && Object.values(o).some((m) => Object.values(m).some(filled)); };
+  const cbEdited = (code) => { const o = D.cb[code]; return Object.keys(D.media).some((k) => k.startsWith('c:') && k.split(':')[2] === code) || !!o && Object.values(o).some((m) => Object.values(m).some(filled)); };
   const cbModeKey = () => (ui.cbTab === 'master' ? 'Master' : ui.cbLang);
   const cbBase = (k) => (ui.cbTab === 'master' ? D.m[k] : (D.langs[ui.cbLang].f[k] || D.m[k]));
   const cbVal = (code, k) => (((D.cb[code] || {})[cbModeKey()] || {})[k]);
@@ -461,7 +496,7 @@
     const textCard = v2
       ? card(cardHead('Primary Information', `Empty fields use the show's ${isM ? 'Master' : LNAME[ui.cbLang]} value`), `<div class="ds-grid2">${body}</div>`)
       : card(cardHead(isM ? 'Text' : `Text · ${LNAME[ui.cbLang]}`, mixedN ? `${mixedN} field${mixedN > 1 ? 's' : ''} differ between the selected countries` : 'Grey text is the value countries use without a change', mixedN ? status(`${mixedN} mixed`, 'Warning') : null), `<div class="ds-col">${body}</div>`);
-    return `${verBar('country')}<div class="ds-form">${cbPanel()}<div class="ds-stack">${head}${textCard}${uploadCard('Media & Visual Assets', MEDIA)}</div></div>`;
+    return `${verBar('country')}<div class="ds-form">${cbPanel()}<div class="ds-stack">${head}${textCard}${uploadCard('c')}</div></div>`;
   };
 
   // ---------- Episodes / Trailers ----------
@@ -648,6 +683,7 @@
     if (!$('#ds-main')) $('#app').innerHTML = `<div class="ds-app">${sidebarHtml()}<div class="ds-main" id="ds-main"></div></div><div id="ds-demo"></div>`;
     const y = window.scrollY;
     $('#ds-main').innerHTML = `${topbar()}<div class="ds-body"><main class="ds-content">${pageHeader()}${roBanner()}${tabsHtml()}<div data-view>${VIEWS[ui.tab]()}</div></main>${aside()}</div>`;
+    mountUploads();
     $('#ds-demo').innerHTML = demoBox();
     window.scrollTo(0, y);
     document.querySelectorAll('[data-tabs]').forEach((bx) => {
@@ -677,6 +713,7 @@
     swap('[data-r="langs"]', langList());
     const a = $('.ds-aside'); if (a && !a.contains(document.activeElement)) { const t = document.createElement('div'); t.innerHTML = aside(); a.replaceWith(t.firstElementChild); }
     SECTIONS.forEach((s) => swap(`[data-r="head-${s.id}"]`, secHead(s)));
+    const mh = $('[data-r="media-head"]'); if (mh) swap('[data-r="media-head"]', mediaHead(mh.dataset.scope));
     if (ui.tab === 'languages') swap('[data-r="lang-head"]', langHead());
     if (ui.tab === 'country') swap('[data-r="cblist"]', cbList());
     fitPanels();
@@ -836,14 +873,13 @@
     else if (a === 'cancel') cancel();
     else if (a === 'edit') { D.cms = 'Draft'; SNAP.cms = 'Draft'; render(); toast('The show is now Draft. Publish it again when you are done.'); }
     else if (a === 'preview') toast('Preview is not set up for this content type.');
-    else if (a === 'upload') toast("Uploads aren't part of this demo yet; the upload component isn't finished.");
     else if (a === 'edititem') toast("Opening an episode or trailer isn't part of this demo.");
     else if (a === 'add') toast("Adding isn't part of this demo.");
     else if (a === 'bulkimport') toast("Bulk Import isn't part of this demo.");
     else if (a === 'nav') toast("Only the Create Show screens are part of this demo.");
     else if (a === 'sbtoggle') sbToggle();
     else if (a === 'comment') { const f = $('[data-comment]'); if (!f.value.trim()) { toast('Write a comment first.', 'error'); return; } D.comments.push({ who: 'Ayşe Çavdar', when: Date.now(), text: f.value.trim() }); render(); }
-    else if (a === 'cbreset') { cbTargets().forEach((c) => { if (D.cb[c]) delete D.cb[c][cbModeKey()]; }); touch(); render(); toast('Changes of the selected countries reset.'); }
+    else if (a === 'cbreset') { cbTargets().forEach((c) => { if (D.cb[c]) delete D.cb[c][cbModeKey()]; MEDIA.forEach((_, i) => delete D.media[`c:${cbModeKey()}:${c}:${i}`]); }); touch(); render(); toast('Changes of the selected countries reset.'); }
     else if (a === 'pmopen') { if (!ui.pmSel.size) return; pmFillForm(); ui.pmModal = true; render(); }
     else if (a === 'pmcancel') { ui.pmModal = false; render(); }
     else if (a === 'pmapply') {

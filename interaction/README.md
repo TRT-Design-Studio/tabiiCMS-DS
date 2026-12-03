@@ -67,6 +67,7 @@ Bir komponent başka bir komponenti içeriyorsa onu tekrar yazmaz. `TDS.render('
 - Pagination, `pagination-item`, `button` (per page, `menu` açar), `input` (Go to) ve Mobile'da `icon-button` + `select` kullanır.
 - Section Nav Item, `step-icon` kullanır. Tabs, `tab-segment` veya `tab-underline` kullanır.
 - Card, `card-header` kullanır; Card Header `status`, `button`, `input` kullanır. Stat Card, `trend` kullanır. User Card, `avatar` kullanır ve `menu` açar.
+- Upload, `upload-illustration`, `upload-loop` (ikisi de `file-sheet` kullanır), `status`, `image`, `progress-bar`, `button`, `icon-button` ve `tabs` kullanır. Live'da sürükle bırak gerçekten çalışır; yükleme taklittir, dosya bir yere gönderilmez.
 - Table Cell, `checkbox` ve `status` kullanır; Table Header Cell, `checkbox` kullanır. List Item, `avatar` ve `status` kullanır.
 
 Yeni bir komponent eklerken önce burada var olanlara bak.

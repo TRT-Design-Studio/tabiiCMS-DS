@@ -201,6 +201,16 @@
   --color-border-ring: var(--color-neutral-300);
   --color-border-ring-danger: var(--color-red-200);
   --color-border-field-focus: var(--color-neutral-400);
+  --color-illustration-folder-back-from: #a1a1a1;
+  --color-illustration-folder-back-to: #8a8a8a;
+  --color-illustration-folder-front-from: #dcdcdc;
+  --color-illustration-folder-front-to: #b4b4b4;
+  --color-illustration-folder-highlight: rgb(255 255 255 / 0.6);
+  --color-illustration-folder-brand-back-from: #00a862;
+  --color-illustration-folder-brand-back-to: #007a47;
+  --color-illustration-folder-brand-front-from: #00d686;
+  --color-illustration-folder-brand-front-to: #00a060;
+  --color-illustration-folder-brand-highlight: #00ff99;
 }
 
 .dark {
@@ -274,6 +284,16 @@
   --color-border-ring: var(--color-neutral-700);
   --color-border-ring-danger: var(--color-red-900);
   --color-border-field-focus: var(--color-neutral-500);
+  --color-illustration-folder-back-from: #6b6b6b;
+  --color-illustration-folder-back-to: #525252;
+  --color-illustration-folder-front-from: #969696;
+  --color-illustration-folder-front-to: #6e6e6e;
+  --color-illustration-folder-highlight: rgb(255 255 255 / 0.25);
+  --color-illustration-folder-brand-back-from: #008a51;
+  --color-illustration-folder-brand-back-to: #005c36;
+  --color-illustration-folder-brand-front-from: #00b874;
+  --color-illustration-folder-brand-front-to: #007f4c;
+  --color-illustration-folder-brand-highlight: rgb(0 255 153 / 0.5);
 }
 
 /* Semantic renk class'ları: Figma'daki grup adı class'ın önekidir (bg-, text-, border-). */
@@ -555,4 +575,44 @@
 
 @utility border-field-focus {
   border-color: var(--color-border-field-focus);
+}
+
+@utility bg-illustration-folder-back-from {
+  background-color: var(--color-illustration-folder-back-from);
+}
+
+@utility bg-illustration-folder-back-to {
+  background-color: var(--color-illustration-folder-back-to);
+}
+
+@utility bg-illustration-folder-front-from {
+  background-color: var(--color-illustration-folder-front-from);
+}
+
+@utility bg-illustration-folder-front-to {
+  background-color: var(--color-illustration-folder-front-to);
+}
+
+@utility bg-illustration-folder-highlight {
+  background-color: var(--color-illustration-folder-highlight);
+}
+
+@utility bg-illustration-folder-brand-back-from {
+  background-color: var(--color-illustration-folder-brand-back-from);
+}
+
+@utility bg-illustration-folder-brand-back-to {
+  background-color: var(--color-illustration-folder-brand-back-to);
+}
+
+@utility bg-illustration-folder-brand-front-from {
+  background-color: var(--color-illustration-folder-brand-front-from);
+}
+
+@utility bg-illustration-folder-brand-front-to {
+  background-color: var(--color-illustration-folder-brand-front-to);
+}
+
+@utility bg-illustration-folder-brand-highlight {
+  background-color: var(--color-illustration-folder-brand-highlight);
 }

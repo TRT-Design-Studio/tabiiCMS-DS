@@ -49,4 +49,4 @@ Radius `rounded-full`, 1 px inside border outside the layout. The dot is Badge D
 
 ## Used in
 
-Card Header, List Item.
+Card Header, List Item, Upload (Ratio and Source).

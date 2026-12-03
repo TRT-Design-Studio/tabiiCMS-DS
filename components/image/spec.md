@@ -41,4 +41,4 @@ No states. The fill is an image (placeholder PNG); it has no colour token and do
 | Component | Where |
 |---|---|
 | [Table Cell](../table-cell/spec.md) | 16:9, 85 × 48, before the title when Show Image is on |
-| Upload | File preview |
+| Upload | The uploaded image (Media), without radius |

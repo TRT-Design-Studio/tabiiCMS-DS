@@ -49,7 +49,7 @@ _Henüz yok._
 - [Checkbox](../components/checkbox/spec.md) · stable
 - [Divider](../components/divider/spec.md) · stable
 - [Field Message](../components/field-message/spec.md) · stable
-- [File Sheet](../components/file-sheet/spec.md) · draft
+- [File Sheet](../components/file-sheet/spec.md) · stable
 - [Filter Group](../components/filter-group/spec.md) · stable
 - [Form Field](../components/form-field/spec.md) · stable
 - [Icon Button](../components/icon-button/spec.md) · stable
@@ -92,9 +92,9 @@ _Henüz yok._
 - [Tooltip](../components/tooltip/spec.md) · stable
 - [Top Bar](../components/top-bar/spec.md) · draft
 - [Trend](../components/trend/spec.md) · stable
-- [Upload/Badge](../components/upload-badge/spec.md) · draft
-- [Upload/Media placeholder](../components/upload-media-placeholder/spec.md) · draft
-- [Upload](../components/upload/spec.md) · draft
+- [Upload Illustration](../components/upload-illustration/spec.md) · stable
+- [Upload Loop](../components/upload-loop/spec.md) · stable
+- [Upload](../components/upload/spec.md) · stable
 - [User Card](../components/user-card/spec.md) · stable
 
 ## Öneriler

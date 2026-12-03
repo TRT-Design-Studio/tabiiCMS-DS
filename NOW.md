@@ -1,12 +1,12 @@
 ---
-updated: 2026-11-23
+updated: 2026-12-02
 ---
 
 # Şu an neredeyiz?
 
 > Bu dosya projenin **genel odağını** gösterir. Sadece odak değiştiğinde güncellenir. Günlük ilerleme `wiki/log/` klasörüne yazılır.
 
-**Aşama:** Faz 2, komponent dokümantasyonu. Şablon hazır; Input, Select, Textarea, Form Field, Number Stepper, Phone Field, Buttons, Badges, Status & Tag, Menu, Sidebar, Tooltip, Labels & Helper, Datepicker, Tag Input, Checkbox & Radio, Filter Group, Divider, Breadcrumb, Pagination, Stepper, Page Header, Avatar, Media, Cards, Tabs, Table, List Item, Progress Bar, Trend dokümante edildi ([ROADMAP.md](ROADMAP.md))
+**Aşama:** Faz 2, komponent dokümantasyonu. Şablon hazır; Input, Select, Textarea, Form Field, Number Stepper, Phone Field, Buttons, Badges, Status & Tag, Menu, Sidebar, Tooltip, Labels & Helper, Datepicker, Tag Input, Checkbox & Radio, Filter Group, Divider, Breadcrumb, Pagination, Stepper, Page Header, Avatar, Media, Cards, Tabs, Table, List Item, Progress Bar, Trend, File Upload dokümante edildi ([ROADMAP.md](ROADMAP.md))
 
 **Yeni iş kolu (2026-11-23): CMS yeniden tasarımı.** tabii CMS'i UI ve UX olarak baştan tasarlanacak. Çalışma alanı [cms/](cms/README.md): mevcut durumun kaynakları, modül analizleri, kararlar ve açık sorular. Komutlar: `cms: <soru>`, `cms incele: <modül>`, `cms karar: <konu>`.
 
@@ -27,7 +27,7 @@ updated: 2026-11-23
 ## Sıradaki işler
 
 1. **Komponent revizesi:** Playground → "Reference vs DS" frame'i üzerinden referanslarla karşılaştırma ve küçük revizeler. Açık konular: [revize planı](wiki/raporlar/2026-10-20-komponent-revize-plani.md) → "Karşılaştırmada çıkan revize konuları".
-2. Faz 2: kalan komponent sayfalarını `dokuman: <sayfa>` ile tek tek dokümante etmek. Bitenler: Input, Select, Textarea, Form Field, Number Stepper, Phone Field, Buttons, Badges, Status & Tag, Menu, Sidebar, Tooltip, Labels & Helper, Datepicker, Tag Input, Checkbox & Radio, Filter Group, Divider, Breadcrumb, Pagination, Stepper, Page Header, Avatar, Media, Cards, Tabs, Table, List Item, Progress Bar, Trend. Top Bar, File Upload ve Rich Text Editor eksikleri tamamlanınca dokümante edilecek.
+2. Faz 2: kalan komponent sayfalarını `dokuman: <sayfa>` ile tek tek dokümante etmek. Bitenler: Input, Select, Textarea, Form Field, Number Stepper, Phone Field, Buttons, Badges, Status & Tag, Menu, Sidebar, Tooltip, Labels & Helper, Datepicker, Tag Input, Checkbox & Radio, Filter Group, Divider, Breadcrumb, Pagination, Stepper, Page Header, Avatar, Media, Cards, Tabs, Table, List Item, Progress Bar, Trend, File Upload. Top Bar ve Rich Text Editor eksikleri tamamlanınca dokümante edilecek.
 3. Yeni dokümante edilen sayfalara `interaction: <sayfa>` ile code layer üretip Interaction frame'ine yapıştırmak. Etkileşimi olan bütün dokümante sayfaların code layer'ı hazır ve Figma'ya yapıştırıldı (2026-11-23).
 4. İlk kuralların yazılması (Mücahit'ten gelecek)
 5. Ekip arkadaşlarının (`@aysemioki`, `@merveeceylaan`) [README](README.md)'deki "ilk kez" adımlarıyla kurulum yapması

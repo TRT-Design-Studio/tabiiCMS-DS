@@ -4,7 +4,7 @@
 
 **Ne yapar?** Figma'daki komponent sayfasını [şablona](../rules/core/dokumantasyon/sablon.md) göre dokümante eder ve repoya `components/<isim>/spec.md` kaydını yazar.
 
-**Gerekenler:** Figma MCP bağlantısı (`use_figma`). Figma dosyası: `xdSquxB9G5GHgAe4s3QTho`.
+**Gerekenler:** Figma MCP bağlantısı (`use_figma`). Figma dosyası: `xdSquxB9G5GHgAe4s3QTho` (Design System). Kullanım örnekleri için ayrıca Playground (`SIMqOc48Mfj0DPrPE0AvTw`) ve Design Document (`sgBRUyzwQsNw0WB9trug3B`) dosyaları. Bağlantılar [NOW.md](../NOW.md)'de.
 
 ## Yapay zeka için
 
@@ -21,7 +21,7 @@
    - komponentin açıklaması.
 3. **Kullanımı tara:**
    - Hangi ana komponentlerin içinde instance'ı var? Bu liste "Used in" tablosuna girer.
-   - Playground'da slot'lu ya da özel içerikli hangi kullanımları var? Her farklı kullanım bir kez Examples frame'ine girer.
+   - Playground ve Design Document dosyalarında slot'lu ya da özel içerikli hangi kullanımları var? Her farklı kullanım bir kez Examples frame'ine girer.
 4. **Frame'leri kur:** Şablondaki sırayla, görsel dile uygun ve bütün değerleri değişkenlere bağlayarak kur. Ana seti Component Sets frame'ine taşı; sayfadaki eski grup frame'i boşalırsa sil. Sayfa zeminini `#171717` yap.
 5. **Kontrol et:**
    - Her frame'in ekran görüntüsüne bak: kırpılan yazı, taşma, üst üste binme olmamalı.

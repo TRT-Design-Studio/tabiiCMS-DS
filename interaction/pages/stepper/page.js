@@ -1,6 +1,13 @@
 // Stepper sayfasının playground'u: Section Nav Item (adım), Step Icon (durum ikonu) ve birlikte bir form stepper'ı.
 // "Form stepper": Back / Next ile veya bir bölüme tıklayarak adım adım geçilir. Öncekiler Complete, bulunulan Current,
 // sonrakiler Empty olur. Error ile seçilen bölüm (geçildiyse) Error görünür. Bölümler Figma Examples'taki gibi.
+// "Section Nav Item" sekmesinde Show Slot açılınca slot'a örnek olarak bir Status (Published) konur.
+TDS.register('section-nav-item-demo', {
+  render(p) {
+    const content = TDS.render('status', { Tone: 'Success', Label: 'Published', 'Show dot': false });
+    return TDS.render('section-nav-item', { ...p, content });
+  },
+});
 TDS.register('stepper-demo', {
   defaults: { Sections: 'Primary Information, Media & Visual Assets, Rights & Licensing, SEO & Metadata', Current: 1, Error: '', 'Show Counter': true },
   render(p) {
@@ -38,13 +45,15 @@ TDS.playground('#app', {
       ],
     },
     {
-      name: 'section-nav-item', label: 'Section Nav Item',
+      name: 'section-nav-item-demo', label: 'Section Nav Item',
       controls: [
         { key: 'Status', type: 'select', options: ['Empty', 'Current', 'Complete', 'Error'], default: 'Current' },
         { key: 'State', type: 'select', options: ['Live', 'Default', 'Hover'], default: 'Live' },
         { key: 'Label', type: 'text', default: 'Section' },
+        { key: 'Show Step', type: 'bool', default: true },
         { key: 'Show Counter', type: 'bool', default: true },
         { key: 'Counter', type: 'text', default: '0/4', when: (s) => s['Show Counter'] },
+        { key: 'Show Slot', type: 'bool', default: false },
       ],
     },
     {

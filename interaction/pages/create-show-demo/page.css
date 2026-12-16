@@ -38,16 +38,16 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-bar { height: 6px; border-radius: var(--rounded-full); background: var(--bg-subtle); overflow: hidden; }
 .ds-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--action-primary-default); transition: width .3s ease; }
 .ds-stack { display: flex; flex-direction: column; gap: var(--spacing-5); min-width: 0; }
-.ds-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4) var(--spacing-5); }
+.ds-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); }
 .ds-col { display: flex; flex-direction: column; gap: var(--spacing-4); }
 .ds-full { grid-column: 1 / -1; }
-.ds-field { display: flex; flex-direction: column; gap: var(--spacing-1-5); min-width: 0; }
+.ds-field { display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0; }
 .ds-check { display: inline-flex; align-items: center; gap: var(--spacing-2); font: var(--text-sm-regular); color: var(--text-secondary); cursor: pointer; }
 .ds-hint { font: var(--text-xs-regular); color: var(--text-tertiary); }
 [id^="sec-"] { scroll-margin-top: 80px; }
 
 /* Upload alanları yan yana en çok iki tane; üçüncüsü alta düşer. İkisi 240 px'ten dar kalacaksa tek sütun. */
-.ds-uploads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - var(--spacing-5)) / 2)), 1fr)); gap: var(--spacing-5); }
+.ds-uploads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - var(--spacing-4)) / 2)), 1fr)); gap: var(--spacing-4); }
 
 /* Dil ve ülke listeleri */
 .ds-row-btn { display: flex; flex-direction: column; gap: var(--spacing-2); width: 100%; padding: var(--spacing-3) var(--spacing-4); border: 1px solid var(--border-default); border-radius: var(--rounded-lg); background: var(--bg-surface); cursor: pointer; text-align: left; transition: var(--tds-transition); }
@@ -215,8 +215,6 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-cal-pop .tds-calendar { box-shadow: var(--shadow-lg); }
 .ds-field [data-pmdate] { cursor: pointer; }
 
-/* Sekme içi tasarım seçeneği (Version 1 / Version 2) */
-.ds-ver { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-3); margin-bottom: var(--spacing-4); font: var(--text-xs-medium); color: var(--text-tertiary); }
 
 /* Başlığın sağında düğmeler (Episodes, Trailers, Countries) */
 .ds-head-row { display: flex; align-items: flex-start; gap: var(--spacing-4); }
@@ -226,16 +224,6 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-cb-modes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }
 .ds-cb-lang { display: flex; align-items: flex-start; gap: var(--spacing-5); }
 .ds-cb-stat { display: flex; align-items: center; min-height: 36px; }
-/* Version 2 listesi: tek ülke seçilir, onay kutusu yok */
-.ds-tree-one { width: 100%; border: 0; background: transparent; cursor: pointer; text-align: left; }
-.ds-tree-one:hover { background: var(--bg-interactive-hover); }
-.ds-tree-item.ds-tree-one { padding-left: var(--spacing-2); }
-.ds-tree-sub .ds-tree-item.ds-tree-one { padding-left: var(--spacing-3); }
-.ds-tree-sub { margin: var(--spacing-1) 0 var(--spacing-2) var(--spacing-2); padding-left: var(--spacing-1); border-left: 1px solid var(--border-default); }
-.ds-tree-group.ds-tree-one { padding: 0 var(--spacing-2); }
-.ds-tree-group.ds-tree-one .meta { margin-left: auto; }
-.ds-tree-label { padding: var(--spacing-2) var(--spacing-2) var(--spacing-1); font: var(--text-xs-medium); color: var(--text-tertiary); text-transform: uppercase; }
-.ds-tree-sep { height: 1px; margin: var(--spacing-2) 0; background: var(--border-default); }
 
 /* Publish Management: filtre sekmeleri ve dar arama aynı satırda; tarih penceresi */
 .ds-pm-tools { display: flex; align-items: center; gap: var(--spacing-3); width: 100%; }
@@ -264,3 +252,18 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-lib .ds-cid { flex: 1; }
 .ds-lib-scroll { width: min-content; min-width: 100%; }
 .ds-lib .tds-card-footer { justify-content: center; }
+
+/* Satır listeleri (Cast, Audio, Subtitles): Figma'daki gibi tutamaç (32) + eşit genişlikte alanlar + sil (32), aralar 8 px */
+.ds-rows { display: flex; flex-direction: column; gap: var(--spacing-2); }
+.ds-rows-line { display: flex; align-items: center; gap: var(--spacing-2); border-radius: var(--rounded-lg); }
+.ds-rows-head { align-items: flex-start; }
+.ds-rows-gap { flex: none; width: 32px; }
+.ds-rows-cell { flex: 1; min-width: 0; display: flex; }
+.ds-rows-cell > * { width: 100%; }
+[data-rgrip] { cursor: grab; touch-action: none; }
+.ds-rows-line.ds-drag-src { opacity: .5; }
+.ds-rows-line.ds-drop-before { box-shadow: 0 -2px 0 var(--border-focus); }
+.ds-rows-line.ds-drop-after { box-shadow: 0 2px 0 var(--border-focus); }
+
+/* Soldaki bölüm listesi: uzun adlar Figma'daki gibi iki satıra iner (Media & Visual Assets) */
+.ds-panel .tds-section-nav-label { white-space: normal; }

@@ -1226,7 +1226,25 @@
   });
 
   pmFillForm();
-  render();
+  // Giriş ekranı: Netlify'daki demoya rastgele girenler doğrudan görmesin diye. Gerçek koruma değil (içerik sayfanın kaynağında);
+  // repoda şifrenin kendisi değil özeti durur (cyrb53; crypto.subtle https dışında yok, bu her yerde çalışır). Doğru girilince o sekme açık kaldıkça bir daha sorulmaz.
+  const GATE = '1ctd2dfyigz';
+  // Bazı gömülü görünümlerde tarayıcı hafızası kapalıdır; o zaman sadece her açılışta sorulur.
+  const store = { get: () => { try { return sessionStorage.getItem('ds-gate'); } catch { return null; } }, set: () => { try { sessionStorage.setItem('ds-gate', GATE); } catch { /* hafıza kapalı */ } } };
+  const hash = (t) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (const ch of t) { const c = ch.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+  function gate(error) {
+    $('#app').innerHTML = `<form class="ds-gate" data-gate novalidate><div class="ds-gate-card"><h1 class="ds-gate-title">Create Show demo</h1><p class="ds-gate-desc">Enter the password to open the demo.</p>`
+      + `<div class="ds-field">${R('label', { Label: 'Password', htmlFor: 'ds-gate-pw', fill: true })}${R('input', { id: 'ds-gate-pw', State: error ? 'Error' : 'Live', placeholder: 'Password', width: '100%', describedby: error ? 'ds-gate-msg' : '', attrs: 'autocomplete="current-password" autofocus' }).replace('type="text"', 'type="password"')}`
+      + `${error ? R('field-message', { Tone: 'Error', Text: 'Wrong password. Try again.', id: 'ds-gate-msg', fill: true }) : ''}</div>`
+      + `${btn('Open demo', 'Primary', 'Medium').replace('type="button"', 'type="submit"')}</div></form>`;
+    $('#ds-gate-pw').focus();
+    $('[data-gate]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (hash($('#ds-gate-pw').value) !== GATE) { gate(true); return; }
+      store.set(); $('#app').innerHTML = ''; render();
+    });
+  }
+  if (store.get() === GATE) render(); else gate(false);
   // "last saved … ago" yazısı dakikada bir yenilenir.
   setInterval(() => { if (!document.activeElement || !document.activeElement.closest('.ds-aside')) refresh(); }, 60000);
 })();

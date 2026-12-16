@@ -131,7 +131,8 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-modal-box h2 { margin: 0; font: var(--text-lg-semibold); color: var(--text-primary); }
 .ds-modal-box p { margin: 0; font: var(--text-sm-regular); color: var(--text-secondary); }
 .ds-modal-actions { display: flex; justify-content: flex-end; gap: var(--spacing-2); margin-top: var(--spacing-2); }
-.ds-demo { position: fixed; right: var(--spacing-6); bottom: var(--spacing-6); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2); }
+.ds-demo { position: relative; margin-right: var(--spacing-2); }
+.ds-demo-panel { position: absolute; top: calc(100% + var(--spacing-2)); right: 0; z-index: 40; }
 .ds-demo-panel { width: 260px; padding: var(--spacing-4); border-radius: var(--rounded-xl); background: var(--bg-surface); border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: var(--spacing-2); }
 .ds-demo-panel p { margin: 0 0 var(--spacing-1); font: var(--text-xs-regular); color: var(--text-tertiary); }
 .ds-demo-panel .tds-button { width: 100%; justify-content: center; }
@@ -242,3 +243,24 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-pm-search { width: 200px; flex: none; }
 .ds-pm-box { width: min(820px, calc(100vw - 32px)); }
 .ds-pm-box .tds-card { box-shadow: var(--shadow-xl); }
+
+/* Show Dashboard: tek sütun (sağ panel yok). Tablo tek grid: Show'un en küçük genişliği var ve boşluğu o alır,
+   diğer sütunlar içerikleri kadar; sığmazsa kart içinde yatay kayar. */
+.ds-body-one { grid-template-columns: minmax(0, 1fr); }
+.ds-lib .ds-table { display: grid; width: 100%; min-width: min-content; }
+.ds-lib .ds-tr { display: contents; }
+.ds-lib .ds-slot-row { width: 100%; }
+.ds-lib .ds-slot-row > .tds-button { flex: none; }
+[data-colbtn][aria-expanded="true"] { background: var(--action-secondary-pressed); }
+/* Columns menüsü: kilit / tutamaç + onay kutusu; sürüklerken bırakılacak yer mavi çizgiyle gösterilir */
+.ds-col-lead { display: inline-flex; align-items: center; gap: var(--spacing-2); }
+.ds-lock-ic, .ds-col-grip { display: inline-flex; color: var(--text-tertiary); }
+.ds-col-grip { cursor: grab; touch-action: none; }
+.ds-col-dragging, .ds-col-dragging * { cursor: grabbing !important; user-select: none; }
+.tds-menu-item.ds-drag-src { opacity: .5; }
+.tds-menu-item.ds-drop-before { box-shadow: inset 0 2px 0 var(--border-focus); }
+.tds-menu-item.ds-drop-after { box-shadow: inset 0 -2px 0 var(--border-focus); }
+/* PG Code: kod yazısı kalan yeri alır, kopyala düğmeleri sütunun sağında alt alta aynı hizada durur */
+.ds-lib .ds-cid { flex: 1; }
+.ds-lib-scroll { width: min-content; min-width: 100%; }
+.ds-lib .tds-card-footer { justify-content: center; }

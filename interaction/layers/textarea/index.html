@@ -556,7 +556,11 @@ window.TDS_ICONS = {
       pop.innerHTML = TDS.render('menu', props);
       const gap = 4; // Menu spec: "Opens 4 px below its trigger"
       const align = trigger.dataset.tdsAlign || 'start';
-      const { top, left } = TDS.place(trigger, pop, (r, p) => ({ top: r.bottom + gap, left: align === 'end' ? r.right - p.width : r.left }));
+      // Altta yer yoksa (ve üstte varsa) menü tetikleyicinin üstüne açılır; sayfa aşağı uzamaz.
+      const t = trigger.getBoundingClientRect();
+      const { top, left } = TDS.place(trigger, pop, (r, p) => ({
+        top: t.bottom + gap + p.height > window.innerHeight && t.top - gap - p.height >= 0 ? r.top - gap - p.height : r.bottom + gap,
+        left: align === 'end' ? r.right - p.width : r.left }));
       pop.style.top = `${top}px`;
       pop.style.left = `${left}px`;
       trigger.setAttribute('aria-expanded', 'true');

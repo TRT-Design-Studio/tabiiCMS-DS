@@ -155,12 +155,14 @@
   let D = blank();
   let SNAP = clone(D);
   const ui = {
+    screen: 'dashboard', // açılış ekranı Show Dashboard; Create New veya bir Show'a tıklayınca 'show'
+    cols: { view: 'default', order: ['cid', 'pub', 'cms', 'tabii', 'upd'], hidden: new Set() },
     tab: 'master', section: 'primary', titleError: false, dirty: false, savedAt: 0, asideTab: 'general', demoOpen: false,
     lang: 'TR',
     // Sekme içi tasarım seçenekleri (Version 1 / Version 2): Master ve Country Based.
     ver: { master: 1, country: 1 },
     cbSel: new Set(['TR']), cbOne: 'TR', cbTab: 'master', cbLang: 'EN', cbFilter: 'all', cbSearch: '', cbOpen: { Europe: true },
-    tables: { episodes: { q: '', season: 'All seasons', page: 1, per: 10, sel: new Set() }, trailers: { q: '', season: 'All seasons', page: 1, per: 10, sel: new Set() } },
+    tables: { episodes: { q: '', season: 'All seasons', page: 1, per: 10, sel: new Set() }, trailers: { q: '', season: 'All seasons', page: 1, per: 10, sel: new Set() }, shows: { q: '', page: 1, per: 10, sel: new Set() } },
     pmSel: new Set(), pmOpen: { Europe: true }, pmFilter: 'all', pmSearch: '', pmSort: { k: '', dir: 'None' }, pmDirty: new Set(), pmForm: {}, pmModal: false,
   };
   // Yayındaki veya yayından kaldırılmış içerik salt okunurdur; Edit ile Draft'a düşer.
@@ -234,7 +236,7 @@
     { title: 'YÖNETİM', items: [{ label: 'Users & Roles', Icon: 'UsersThree' }, { label: 'Audit Log', Icon: 'ClipboardText' }, { label: 'RBAC', Icon: 'ShieldCheck' }, { label: 'Settings', Icon: 'Gear' }, { label: 'Help', Icon: 'Question' }] },
   ];
   const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M22 0H6C2.686 0 0 2.686 0 6V22C0 25.314 2.686 28 6 28H22C25.314 28 28 25.314 28 22V6C28 2.686 25.314 0 22 0Z" fill="#171717"/><path d="M22.451 14.024L24 10.099L19.634 8.397L17.897 4L14 5.56L10.056 4L8.366 8.35L4 10.099L5.549 14.024L4 17.948L8.366 19.65L10.056 24L13.953 22.44L17.85 24L19.54 19.65L23.906 17.948L22.451 14.024ZM14.845 16.955L14 19.083L13.155 16.955L9.728 18.326L11.089 14.875L8.977 14.024L11.089 13.173L9.728 9.721L13.155 11.092L14 8.965L14.845 11.092L18.272 9.721L16.911 13.173L19.024 14.024L16.911 14.875L18.272 18.326L14.845 16.955Z" fill="#FAFAFA"/></svg><span class="ds-wordmark"><svg class="ds-sb-label" width="46" height="28" viewBox="36 0 46 28" fill="none" aria-label="tabii"><path d="M72.993 6.059V9.406H76.454V6.059H72.993ZM72.993 10.427V22.569H76.454V10.427H72.993Z" fill="#171717"/><path d="M78.27 6.059V9.406H81.73V6.059H78.27ZM78.27 10.427V22.569H81.73V10.427H78.27Z" fill="#171717"/><path d="M42.809 13.376V10.199H39.461V6H36V19.333C36 21.092 37.418 22.511 39.177 22.511H42.752V19.333H39.404V13.376H42.809Z" fill="#171717"/><path d="M53.305 10.197V11.559C52.283 10.651 50.978 10.141 49.56 10.141C46.269 10.141 43.659 12.978 43.659 16.495C43.659 20.013 46.326 22.85 49.56 22.85C50.978 22.85 52.283 22.339 53.305 21.431V22.623H56.766V10.197H53.305ZM53.305 19.389H47.29V13.375H53.305V19.389Z" fill="#171717"/><path d="M65.56 10.144C64.142 10.144 62.837 10.654 61.816 11.562V6.059H58.355V22.569H61.816V21.378C62.837 22.286 64.142 22.796 65.56 22.796C68.851 22.796 71.461 19.959 71.461 16.442C71.461 12.981 68.794 10.144 65.56 10.144ZM67.83 19.392H61.816V13.378H67.83V19.392Z" fill="#171717"/></svg></span>';
-  const sidebarHtml = () => `<aside class="sidebar ds-sb" id="ds-sb" aria-label="Main navigation" style="width:248px">`
+  const sidebarHtml = () => `<aside class="sidebar ds-sb" id="ds-sb" aria-label="Main navigation" style="width:${sb.w}px">`
     + `<div class="sb-header"><div class="logo">${LOGO}</div></div><nav class="sb-nav">`
     + SB.map((g) => `<div class="sb-group">${g.title ? `<div class="group-label"><p class="ds-sb-label">${g.title}</p></div>` : ''}`
       + g.items.map((it) => {
@@ -248,7 +250,7 @@
   const SB_RAIL = 68, SB_SNAP = 160, SB_FULL = 248, SB_DUR = 400;
   const bez = (x1, y1, x2, y2) => { const f = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3; return (x) => { let lo = 0, hi = 1, t = x; for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; if (f(x1, x2, t) < x) lo = t; else hi = t; } return f(y1, y2, t); }; };
   const sbEase = bez(0.32, 0.72, 0, 1);
-  const sb = { w: SB_FULL, anim: null };
+  const sb = { w: SB_RAIL, anim: null }; // demo açılınca Sidebar kapalı (Rail); düğme, ⌘B veya tutamaçla açılır
   const sbTarget = () => (sb.anim ? sb.anim.to : sb.w);
   const sbPaint = () => {
     const el = $('#ds-sb'); if (!el) return;
@@ -266,8 +268,8 @@
   };
   const sbToggle = () => sbGlide(sbTarget() < SB_SNAP ? SB_FULL : SB_RAIL);
   const topbar = () => `<header class="ds-topbar">${iconBtn('SidebarSimple', 'Toggle sidebar (⌘B)', 'data-act="sbtoggle"')}`
-    + `<nav class="ds-crumbs" aria-label="Breadcrumb"><a data-act="nav">Show Dashboard</a>${TDS.icon('CaretRight', 12)}<span class="cur">Create Show</span></nav>`
-    + `<span class="sp"></span>${iconBtn('MagnifyingGlass', 'Search', 'data-act="nav"')}${iconBtn('Bell', 'Notifications', 'data-act="nav"')}</header>`;
+    + (ui.screen === 'show' ? `<nav class="ds-crumbs" aria-label="Breadcrumb"><a data-act="dash">Show Dashboard</a>${TDS.icon('CaretRight', 12)}<span class="cur">Create Show</span></nav>` : '')
+    + `<span class="sp"></span>${demoBox()}${iconBtn('MagnifyingGlass', 'Search', 'data-act="nav"')}${iconBtn('Bell', 'Notifications', 'data-act="nav"')}</header>`;
   const phDesc = () => {
     const c = allCount();
     const saved = !D.saved ? 'not saved yet' : ui.dirty ? 'unsaved changes' : `last saved ${ago(ui.savedAt || D.created)}`;
@@ -502,7 +504,7 @@
   // ---------- Episodes / Trailers ----------
   TDS.defineMenu('ds-season', (t) => ({ label: 'Season', Width: 180, Items: ['All seasons', 'Season 1', 'Season 2'].map((l) => ({ Label: l, value: l, Check: l === ui.tables[t.dataset.table].season })) }));
   TDS.defineMenu('ds-row', (t) => {
-    const it = D[t.dataset.table].find((x) => x.id === t.dataset.row);
+    const it = rowsOf(t.dataset.table)[t.dataset.table].find((x) => x.id === t.dataset.row);
     return { label: 'Row actions', Width: 200, Items: [{ Label: 'Edit', Icon: 'PencilSimple', value: 'edit' }, it && it.cms === 'Published' ? { Label: 'Unpublish', Icon: 'EyeSlash', value: 'unpublish' } : { Label: 'Publish', Icon: 'CheckCircle', value: 'publish' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] };
   });
   TDS.defineMenu('ds-bulk', (t) => ({ label: 'Bulk actions', Width: 200, Items: [{ Label: 'Publish', Icon: 'CheckCircle', value: 'publish' }, { Label: 'Unpublish', Icon: 'EyeSlash', value: 'unpublish' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] }));
@@ -669,9 +671,123 @@
     closeCal(); redrawPmCard();
   }
 
+  // ---------- Show Dashboard (açılış ekranı) ----------
+  // Figma: Playground → "Show Dashboard" ve "Shows · Columns · My view (editing)". Satırlar Figma'daki örnek veri; 958'e tekrarlanır.
+  const LIB_BASE = [
+    ['MOVIE', "Temel: Sümela'nın Şifresi Yeniden", 'PGLCFL535796', 'Draft', false, '23 June 2026', 'Ayşe Çavdar', [3, 2, 3, 1]],
+    ['SERIES', 'Dünya Kupasında Efsaneler', 'PGLCKD537887', 'Published', true, '23 June 2026', 'Merve Ceylan'],
+    ['MOVIES', 'Çöl Kütüphaneleri', 'PGLCFL540108', 'Unpublished', false, '22 June 2026', 'Mücahit Püren'],
+    ['MOVIES', 'Sertaç Abi Gezen Bilir', 'PGLCFL540358', 'Error', false, '22 June 2026', 'Ali Burak Yılmaz'],
+    ['SERIES', "Tunus'ta Bir Divan", 'PGLCFL589810', 'Published', true, '21 June 2026', 'Muzaffer Yüceli'],
+    ['MOVIE', 'Sight Extended', 'PGLCFL535796', 'Published', true, '21 June 2026', 'Selin Dizgin'],
+    ['LIVE EVENT', 'Maria', 'PGLCFL511412', 'Published', true, '21 June 2026', 'Saadet Şerefli'],
+    ['LIVE EVENT', 'Dünya Kupasında Efsaneler', 'PGLCFL589810', 'Unpublished', false, '20 June 2026', 'Mustafa Budak'],
+    ['MOVIE', "Temel: Sümela'nın Şifresi Yeniden", 'PGLCFL535796', 'Draft', false, '23 June 2026', 'Ayşe Çavdar'],
+    ['MOVIES', 'Çöl Kütüphaneleri', 'PGLCFL540108', 'Error', false, '22 June 2026', 'Ali Burak Yılmaz'],
+  ];
+  const LIB = { shows: Array.from({ length: 958 }, (_, i) => {
+    const b = i % LIB_BASE.length; const [type, name, cid, cms, tabii, upd, by, pub] = LIB_BASE[b];
+    return { id: `s${i}`, type, name, cid: i < LIB_BASE.length ? cid : `${cid.slice(0, 6)}${String(510000 + i * 37).slice(-6)}`, cms, tabii, upd, by, pub: pub || [5, 5, 3, 1], img: `https://picsum.photos/seed/show-${b}/170/96` };
+  }) };
+  const rowsOf = (k) => (k === 'shows' ? LIB : D); // satır menüsü ve toplu işlemler hem Show listesinde hem bölümlerde çalışır
+  // Sütunlar. Show ve Actions kilitli (hep görünür, yeri sabit). Show'un en küçük genişliği var, boşluğu o alır;
+  // diğerleri içerikleri kadar. Sığmazsa tablo yatayda kayar.
+  const LIB_COLS = [
+    { k: 'show', label: 'Show', head: 'SHOW', lock: true, w: 'minmax(296px, 1fr)',
+      cell: (x, on) => R('table-cell', { Type: 'Two Line', Interactive: 'Link', Overline: x.type, Value: x.name, 'Show Image': true, image: x.img, selected: on }).replace('<div class="tds-table-cell"', `<div data-openshow="${x.id}" class="tds-table-cell"`) },
+    { k: 'cid', label: 'PG Code', head: 'PG CODE',
+      cell: (x, on) => R('table-cell', { Type: 'Slot', selected: on, slot: `<span class="tds-table-cell-value ds-cid">${x.cid}</span><span data-tds-tooltip="Copy">${iconBtn('Copy', `Copy ${x.cid}`, `data-copy="${x.cid}"`, 'Ghost', 'XSmall')}</span>` }) },
+    { k: 'pub', label: 'Published In', head: 'PUBLISHED IN',
+      cell: (x, on) => R('table-cell', { Type: 'Slot', Interactive: 'True', selected: on, slot: PUBIN.map((pi, k) => `<span data-tds-tooltip="${pi.tip}" style="display:inline-flex">${R('icon-stat', { Icon: pi.Icon, Value: String(x.pub[k]) })}</span>`).join('') }) },
+    { k: 'cms', label: 'CMS', head: 'CMS', cell: (x, on) => R('table-cell', { Type: 'Slot', selected: on, slot: status(x.cms, CMS_TONE[x.cms], { 'Show dot': false, 'Show icon': true, Leading: 'Stack' }) }) },
+    { k: 'tabii', label: 'Tabii', head: 'TABII', cell: (x, on) => R('table-cell', { Type: 'Slot', selected: on, slot: status(x.tabii ? 'On tabii' : 'Not on tabii', x.tabii ? 'Success' : 'Neutral', { 'Show dot': false, 'Show icon': true, Leading: 'TabiiIcon' }) }) },
+    { k: 'upd', label: 'Last Updated', head: 'LAST UPDATED', cell: (x, on) => R('table-cell', { Type: 'Two Line', Overline: x.upd, Value: x.by, selected: on }) },
+    { k: 'act', label: 'Actions', head: 'ACTIONS', lock: true,
+      cell: (x, on) => R('table-cell', { Type: 'Slot', selected: on, slot: btn('Actions', 'Secondary', 'XSmall', `data-table="shows" data-row="${x.id}"`, { 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-row', align: 'end' }) }) },
+  ];
+  const LIB_BY = Object.fromEntries(LIB_COLS.map((c) => [c.k, c]));
+  const LIB_MID = LIB_COLS.filter((c) => !c.lock).map((c) => c.k);
+  // Görünümler: Default sabittir. My view'da sütunlar açılıp kapanır ve sürüklenerek sıralanır; değişiklik hemen uygulanır.
+  const colKeys = () => ['show', ...(ui.cols.view === 'default' ? LIB_MID : ui.cols.order), 'act'];
+  const colShown = (k) => ui.cols.view === 'default' || !ui.cols.hidden.has(k);
+  TDS.defineMenu('ds-cols', () => {
+    const v = ui.cols; const keys = colKeys(); const def = v.view === 'default';
+    const lock = `<span class="ds-lock-ic">${TDS.icon('Lock', 16)}</span>`;
+    const radio = (on, label) => R('radio', { Selected: on ? 'True' : 'False', label });
+    return { label: 'Columns', Width: 300, Items: [
+      { group: 'Views' },
+      { Label: 'Default', 'Show Description': true, Description: 'Fixed. Cannot be changed', leading: radio(def, 'Default'), trailing: lock, value: 'view:default' },
+      { Label: 'My view', 'Show Description': true, Description: 'Your columns. Saves automatically', leading: radio(!def, 'My view'), value: 'view:mine' },
+      { separator: true },
+      { group: `Columns · ${keys.filter(colShown).length} of ${keys.length} shown` },
+      ...keys.map((k) => {
+        const c = LIB_BY[k];
+        const grip = c.lock ? lock : `<span class="ds-col-grip" data-colgrip="${k}" aria-hidden="true">${TDS.icon('DotsSixVertical', 16)}</span>`;
+        return { Label: c.label, value: `col:${k}`, State: def && !c.lock ? 'Disabled' : 'Live', leading: `<span class="ds-col-lead">${grip}${R('checkbox', { Checked: colShown(k) ? 'True' : 'False', State: c.lock ? 'Disabled' : 'Live', label: c.label, static: true })}</span>` };
+      }),
+      { separator: true },
+      { Label: 'Reset to default', Icon: 'ArrowCounterClockwise', value: 'reset', State: def ? 'Disabled' : 'Live' },
+    ] };
+  });
+  // Menü bir seçimde kapanmaz: ekran ve menü yeniden çizilir, odak aynı satırda kalır.
+  function redrawCols(focus) {
+    render();
+    const pop = $('.tds-popover'); const trig = $('[data-tds-menu="ds-cols"]'); if (!pop || !trig) return;
+    pop._trigger = trig; trig.setAttribute('aria-expanded', 'true');
+    pop.innerHTML = TDS.render('menu', TDS.menus['ds-cols']());
+    pop.querySelector(`[data-value="${focus}"]`)?.focus({ preventScroll: true });
+  }
+  function colAction(v) {
+    const C = ui.cols;
+    if (v === 'view:default' || v === 'view:mine') C.view = v.slice(5);
+    else if (v === 'reset') { C.order = [...LIB_MID]; C.hidden.clear(); toast('My view is back to the default columns.'); }
+    else if (v.startsWith('col:')) { const k = v.slice(4); if (LIB_BY[k].lock || C.view === 'default') return; C.hidden.has(k) ? C.hidden.delete(k) : C.hidden.add(k); }
+    redrawCols(v);
+  }
+  const moveCol = (k, to) => { const o = ui.cols.order.filter((x) => x !== k); o.splice(Math.max(0, Math.min(to, o.length)), 0, k); ui.cols.order = o; };
+  const dashboard = () => {
+    const T = ui.tables.shows; const q = T.q.trim().toLowerCase();
+    const list = LIB.shows.filter((x) => !q || x.name.toLowerCase().includes(q) || x.cid.toLowerCase().includes(q) || x.by.toLowerCase().includes(q));
+    const pages = Math.max(1, Math.ceil(list.length / T.per)); if (T.page > pages) T.page = pages;
+    const rows = list.slice((T.page - 1) * T.per, T.page * T.per);
+    const selN = list.filter((x) => T.sel.has(x.id)).length;
+    const cols = colKeys().filter(colShown).map((k) => LIB_BY[k]);
+    const allSel = rows.length && rows.every((x) => T.sel.has(x.id)); const someSel = rows.some((x) => T.sel.has(x.id));
+    const head = `<div class="ds-tr" role="row">${R('table-header-cell', { Type: 'Checkbox', checked: allSel ? 'True' : someSel ? 'Indeterminate' : 'False' }).replace('<div class="tds-table-header-cell"', '<div data-tall="shows" class="tds-table-header-cell"')}`
+      + cols.map((c, i) => R('table-header-cell', { Label: c.head, Sortable: false, Divider: i < cols.length - 1 })).join('') + '</div>';
+    const body = rows.map((x) => { const on = T.sel.has(x.id); return `<div class="ds-tr" role="row">${R('table-cell', { Type: 'Checkbox', selected: on }).replace('<div class="tds-table-cell"', `<div data-trow="shows:${x.id}" class="tds-table-cell"`)}${cols.map((c) => c.cell(x, on)).join('')}</div>`; }).join('');
+    const toolbar = R('input', { Size: 'Small', 'Leading Icon': true, 'Leading Icon Swap': 'MagnifyingGlass', placeholder: 'Search title, content ID or person...', value: T.q, width: '100%', label: 'Search', attrs: 'data-tsearch="shows"' })
+      + btn('Filters', 'Secondary', 'Small', 'data-act="filters"', { 'Icon Left': true, iconLeft: 'Funnel', 'Show Count': true, Count: '5' })
+      + btn('Sort', 'Secondary', 'Small', 'data-act="sort"', { 'Icon Left': true, iconLeft: 'SortAscending' })
+      + btn('Columns', 'Secondary', 'Small', 'data-colbtn', { 'Icon Left': true, iconLeft: 'Columns', 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-cols', align: 'end' })
+      + btn('Bulk Actions', 'Secondary', 'Small', 'data-table="shows"', { 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-bulk', align: 'end', State: selN ? 'Live' : 'Disabled' });
+    const pub = LIB.shows.filter((x) => x.cms === 'Published').length;
+    const ph = `<div class="ds-ph"><div class="ds-ph-text"><h1 class="ds-ph-title">Shows</h1><span class="ds-ph-desc">${LIB.shows.length} titles • ${pub} published • 23 scheduled this week</span></div>`
+      + `<div class="ds-ph-actions">${btn('Create New', 'Primary', 'Medium', 'data-act="create"', { 'Icon Left': true, iconLeft: 'Plus' })}</div></div>`;
+    const foot = `<div class="tds-card-footer">${R('pagination', { 'Total Items': String(list.length), Page: T.page, 'Per Page': String(T.per) })}</div>`;
+    // Sayfalama tablonun kayan alanında: tablonun genişliğine göre ortalanır, dar ekranda tabloyla birlikte kayar.
+    const table = `<div class="ds-tablewrap"><div class="ds-lib-scroll"><div class="ds-table" role="grid" aria-label="Show library" style="grid-template-columns:48px ${cols.map((c) => c.w || 'max-content').join(' ')}">${head}${body}</div>${body ? '' : '<div class="ds-empty"><b>No results</b>Try another search.</div>'}${foot}</div></div>`;
+    return `${ph}<div class="ds-lib" data-table-root="shows">${card(cardHeadV('Show library', null, `<div class="ds-slot-row">${toolbar}</div>`), table, { flush: true })}</div>`;
+  };
+  // Ekranlar arası geçiş. Kaydedilmemiş değişiklik varsa önce sorulur.
+  const go = (screen) => { ui.screen = screen; render(); window.scrollTo(0, 0); };
+  function goDash() {
+    if (ui.screen === 'dashboard') return;
+    if (!ui.dirty && !ui.pmDirty.size) { go('dashboard'); return; }
+    confirmBox('Leave without saving?', 'Your unsaved changes to this show are discarded.', 'Leave', () => { D = clone(SNAP); ui.dirty = false; ui.pmDirty.clear(); go('dashboard'); }, true);
+  }
+  function openShow(id) {
+    const x = LIB.shows.find((s) => s.id === id); if (!x) return;
+    D = sample(); D.m.title = D.m.displayTitle = D.langs.TR.f.displayTitle = x.name;
+    D.cms = x.cms === 'Error' ? 'Draft' : x.cms; D.tabii = x.tabii ? 'On tabii' : 'Not on tabii';
+    SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; go('show');
+  }
+
   // ---------- Çizim ----------
   const VIEWS = { master, languages, country, episodes: () => tableView('episodes'), trailers: () => tableView('trailers'), publish };
-  const demoBox = () => `<div class="ds-demo">${ui.demoOpen ? `<div class="ds-demo-panel" role="dialog" aria-label="Demo"><p>This is a demo. Nothing is stored; reloading the page starts over.</p>${btn('Load sample show', 'Secondary', 'Small', 'data-act="sample"')}${btn('Start a new show', 'Secondary', 'Small', 'data-act="new"')}${btn('Simulate tabii approval', 'Secondary', 'Small', 'data-act="tabii"')}</div>` : ''}${btn('Demo', 'Primary', 'Small', 'data-act="demo"', { 'Icon Left': true, iconLeft: 'Info' })}</div>`;
+  const viewNow = () => (ui.screen === 'dashboard' ? dashboard() : VIEWS[ui.tab]());
+  // Demo düğmesi üst çubukta (sağ altta Netlify rozetinin altında kalıyordu); paneli düğmenin altında açılır.
+  const demoBox = () => `<div class="ds-demo">${btn('Demo', 'Primary', 'Small', 'data-act="demo"', { 'Icon Left': true, iconLeft: 'Info' })}${ui.demoOpen ? `<div class="ds-demo-panel" role="dialog" aria-label="Demo"><p>This is a demo. Nothing is stored; reloading the page starts over.</p>${btn('Load sample show', 'Secondary', 'Small', 'data-act="sample"')}${btn('Start a new show', 'Secondary', 'Small', 'data-act="new"')}${btn('Simulate tabii approval', 'Secondary', 'Small', 'data-act="tabii"')}</div>` : ''}</div>`;
   // Sidebar bir kez çizilir; ekranın geri kalanı her değişiklikte yeniden çizilir.
   function render() {
     fid = 0;
@@ -680,11 +796,12 @@
     const prev = {};
     document.querySelectorAll('[data-tabs]').forEach((bx) => { const ind = bx.querySelector('.tds-tabs-indicator'); if (ind) prev[bx.dataset.tabs] = { t: ind.style.transform, w: ind.style.width }; });
     Object.assign(prev, ui.indFrom || {}); ui.indFrom = null;
-    if (!$('#ds-main')) $('#app').innerHTML = `<div class="ds-app">${sidebarHtml()}<div class="ds-main" id="ds-main"></div></div><div id="ds-demo"></div>`;
+    if (!$('#ds-main')) { $('#app').innerHTML = `<div class="ds-app">${sidebarHtml()}<div class="ds-main" id="ds-main"></div></div>`; sbPaint(); }
     const y = window.scrollY;
-    $('#ds-main').innerHTML = `${topbar()}<div class="ds-body"><main class="ds-content">${pageHeader()}${roBanner()}${tabsHtml()}<div data-view>${VIEWS[ui.tab]()}</div></main>${aside()}</div>`;
+    $('#ds-main').innerHTML = ui.screen === 'dashboard'
+      ? `${topbar()}<div class="ds-body ds-body-one"><main class="ds-content"><div data-view class="ds-stack">${dashboard()}</div></main></div>`
+      : `${topbar()}<div class="ds-body"><main class="ds-content">${pageHeader()}${roBanner()}${tabsHtml()}<div data-view>${viewNow()}</div></main>${aside()}</div>`;
     mountUploads();
-    $('#ds-demo').innerHTML = demoBox();
     window.scrollTo(0, y);
     document.querySelectorAll('[data-tabs]').forEach((bx) => {
       const r = bx.querySelector('.tds-tabs'); const ind = r && r.querySelector(':scope > .tds-tabs-indicator'); const sel = r && r.querySelector('[aria-selected="true"]');
@@ -752,7 +869,7 @@
     if (!ui.dirty && !ui.pmDirty.size) { toast('There are no unsaved changes.'); return; }
     confirmBox('Discard unsaved changes?', 'The show goes back to how it was when you last saved.', 'Discard changes', () => { D = clone(SNAP); ui.dirty = false; ui.pmDirty.clear(); ui.titleError = false; pmFillForm(); render(); toast('Unsaved changes discarded.'); }, true);
   }
-  function resetUi() { ui.tab = 'master'; ui.section = 'primary'; ui.titleError = false; ui.dirty = false; ui.pmDirty.clear(); ui.pmSel = new Set(); ui.pmModal = false; pmFillForm(); Object.values(ui.tables).forEach((t) => { t.sel.clear(); t.page = 1; t.q = ''; t.season = 'All seasons'; }); }
+  function resetUi() { ui.tab = 'master'; ui.section = 'primary'; ui.titleError = false; ui.dirty = false; ui.pmDirty.clear(); ui.pmSel = new Set(); ui.pmModal = false; pmFillForm(); [ui.tables.episodes, ui.tables.trailers].forEach((t) => { t.sel.clear(); t.page = 1; t.q = ''; t.season = 'All seasons'; }); }
 
   // Sağ paneldeki durum menüsü: Publish ve Unpublish içeriği salt okunur yapar, Delete Show'u siler.
   function cmsAction(v) {
@@ -768,7 +885,7 @@
     const t = e.target;
     if (t.matches('[data-f]')) { setVal(t.dataset.f, t.value); return; }
     if (t.matches('[data-cbsearch]')) { ui.cbSearch = t.value; refresh(); return; }
-    if (t.matches('[data-tsearch]')) { const k = t.dataset.tsearch; ui.tables[k].q = t.value; ui.tables[k].page = 1; const v = $('[data-view]'); v.innerHTML = VIEWS[ui.tab](); const f = $(`[data-tsearch="${k}"]`); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; }
+    if (t.matches('[data-tsearch]')) { const k = t.dataset.tsearch; ui.tables[k].q = t.value; ui.tables[k].page = 1; const v = $('[data-view]'); v.innerHTML = viewNow(); const f = $(`[data-tsearch="${k}"]`); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; }
     if (t.matches('[data-pmsearch]')) { ui.pmSearch = t.value; const v = $('[data-view]'); v.innerHTML = VIEWS.publish(); const f = $('[data-pmsearch]'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; }
   });
   document.addEventListener('tds-change', (e) => {
@@ -783,15 +900,17 @@
     if (ls) { D.langs[ls.dataset.langStatus].status = v; ui.dirty = true; render(); toast(`${LNAME[ls.dataset.langStatus]} is now ${v}. Save to keep it.`); return; }
     if (t.dataset && t.dataset.tdsMenu === 'ds-season') { const k = t.dataset.table; ui.tables[k].season = v; ui.tables[k].page = 1; render(); return; }
     if (t.dataset && t.dataset.tdsMenu === 'ds-row') {
-      const k = t.dataset.table; const it = D[k].find((x) => x.id === t.dataset.row);
-      if (v === 'edit') toast(`Editing ${k === 'episodes' ? 'an episode' : 'a trailer'} isn't part of this demo.`);
-      else if (v === 'publish' || v === 'unpublish') { it.cms = v === 'publish' ? 'Published' : 'Unpublished'; if (v === 'unpublish') it.tabii = false; ui.dirty = true; render(); toast(`${it.name} is now ${it.cms}.`); }
-      else if (v === 'delete') confirmBox(`Delete ${it.name}?`, 'It is removed from this show. You can undo it with Cancel before saving.', 'Delete', () => { D[k] = D[k].filter((x) => x !== it); ui.tables[k].sel.delete(it.id); ui.dirty = true; render(); toast(`${it.name} deleted.`); }, true);
+      const k = t.dataset.table; const S = rowsOf(k); const it = S[k].find((x) => x.id === t.dataset.row);
+      const dirty = () => { if (k !== 'shows') ui.dirty = true; };
+      if (v === 'edit' && k === 'shows') openShow(it.id);
+      else if (v === 'edit') toast(`Editing ${k === 'episodes' ? 'an episode' : 'a trailer'} isn't part of this demo.`);
+      else if (v === 'publish' || v === 'unpublish') { it.cms = v === 'publish' ? 'Published' : 'Unpublished'; if (v === 'unpublish') it.tabii = false; dirty(); render(); toast(`${it.name} is now ${it.cms}.`); }
+      else if (v === 'delete') confirmBox(`Delete ${it.name}?`, k === 'shows' ? 'The show is removed from the library.' : 'It is removed from this show. You can undo it with Cancel before saving.', 'Delete', () => { S[k] = S[k].filter((x) => x !== it); ui.tables[k].sel.delete(it.id); dirty(); render(); toast(`${it.name} deleted.`); }, true);
       return;
     }
     if (t.dataset && t.dataset.tdsMenu === 'ds-bulk') {
-      const k = t.dataset.table; const T = ui.tables[k]; const items = D[k].filter((x) => T.sel.has(x.id));
-      const run = () => { if (v === 'delete') D[k] = D[k].filter((x) => !T.sel.has(x.id)); else items.forEach((x) => { x.cms = v === 'publish' ? 'Published' : 'Unpublished'; if (v === 'unpublish') x.tabii = false; }); T.sel.clear(); ui.dirty = true; render(); toast(`${items.length} item${items.length > 1 ? 's' : ''} ${v === 'delete' ? 'deleted' : v === 'publish' ? 'published' : 'unpublished'}.`); };
+      const k = t.dataset.table; const T = ui.tables[k]; const S = rowsOf(k); const items = S[k].filter((x) => T.sel.has(x.id));
+      const run = () => { if (v === 'delete') S[k] = S[k].filter((x) => !T.sel.has(x.id)); else items.forEach((x) => { x.cms = v === 'publish' ? 'Published' : 'Unpublished'; if (v === 'unpublish') x.tabii = false; }); T.sel.clear(); if (k !== 'shows') ui.dirty = true; render(); toast(`${items.length} item${items.length > 1 ? 's' : ''} ${v === 'delete' ? 'deleted' : v === 'publish' ? 'published' : 'unpublished'}.`); };
       if (v === 'delete') confirmBox(`Delete ${items.length} item${items.length > 1 ? 's' : ''}?`, 'They are removed from this show. You can undo it with Cancel before saving.', 'Delete', run, true); else run();
       return;
     }
@@ -809,6 +928,14 @@
   // Tıklamalar: komponentler kendini yeniden çizmeden önce yakalanır (capture), ekran tek yerden çizilir.
   document.addEventListener('click', (e) => {
     const t = e.target;
+    // Columns menüsü: seçimde kapanmaz (core'daki menü tıklamasından önce yakalanır). Tutamaç tıklaması satırı değiştirmez.
+    const colPop = t.closest('.tds-popover');
+    if (colPop && colPop._trigger && colPop._trigger.dataset.tdsMenu === 'ds-cols') {
+      const it = t.closest('[role="menuitem"][data-value]');
+      if (t.closest('[data-colgrip]') || (it && it.getAttribute('aria-disabled') !== 'true')) e.stopPropagation();
+      if (it && !t.closest('[data-colgrip]') && it.getAttribute('aria-disabled') !== 'true') colAction(it.dataset.value);
+      return;
+    }
     const calPop = $('.ds-cal-pop');
     if (calPop) {
       if (t.closest('[data-cal-done]') && calPop.contains(t)) { pickDate(calPop); return; }
@@ -826,7 +953,7 @@
         const sub = $('[data-sbsub]'); const open = sub.classList.toggle('shut') === false;
         sbi.classList.toggle('closed', !open); sbi.setAttribute('aria-expanded', String(open)); return;
       }
-      if (name !== 'Shows') toast('Only the Create Show screens are part of this demo.');
+      if (name === 'Shows') goDash(); else toast('Only Shows is part of this demo.');
       return;
     }
     const tab = t.closest('.tds-tabs [role="tab"]');
@@ -857,6 +984,7 @@
     // Tablolar
     const trow = t.closest('[data-trow]'); if (trow) { const [k, id] = trow.dataset.trow.split(':'); const S = ui.tables[k].sel; S.has(id) ? S.delete(id) : S.add(id); render(); return; }
     const tall = t.closest('[data-tall]'); if (tall) { const k = tall.dataset.tall; const T = ui.tables[k]; const ids = [...$(`[data-table-root="${k}"]`).querySelectorAll('[data-trow]')].map((b) => b.dataset.trow.split(':')[1]); const on = !ids.every((id) => T.sel.has(id)); ids.forEach((id) => (on ? T.sel.add(id) : T.sel.delete(id))); render(); return; }
+    const osh = t.closest('[data-openshow]'); if (osh) { openShow(osh.dataset.openshow); return; }
     const copy = t.closest('[data-copy]'); if (copy) { navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {}); toast(`${copy.dataset.copy} copied.`); return; }
     const pgb = t.closest('.tds-pagination [data-page]'); if (pgb && !pgb.disabled) { const k = pgb.closest('[data-table-root]').dataset.tableRoot; ui.tables[k].page = Number(pgb.dataset.page); e.stopPropagation(); render(); return; }
     // Publish Management
@@ -876,7 +1004,10 @@
     else if (a === 'edititem') toast("Opening an episode or trailer isn't part of this demo.");
     else if (a === 'add') toast("Adding isn't part of this demo.");
     else if (a === 'bulkimport') toast("Bulk Import isn't part of this demo.");
-    else if (a === 'nav') toast("Only the Create Show screens are part of this demo.");
+    else if (a === 'nav') toast('Only Shows is part of this demo.');
+    else if (a === 'dash') goDash();
+    else if (a === 'create') { D = blank(); SNAP = clone(D); resetUi(); go('show'); }
+    else if (a === 'filters' || a === 'sort') toast(`${a === 'filters' ? 'Filters' : 'Sort'} isn't part of this demo.`);
     else if (a === 'sbtoggle') sbToggle();
     else if (a === 'comment') { const f = $('[data-comment]'); if (!f.value.trim()) { toast('Write a comment first.', 'error'); return; } D.comments.push({ who: 'Ayşe Çavdar', when: Date.now(), text: f.value.trim() }); render(); }
     else if (a === 'cbreset') { cbTargets().forEach((c) => { if (D.cb[c]) delete D.cb[c][cbModeKey()]; MEDIA.forEach((_, i) => delete D.media[`c:${cbModeKey()}:${c}:${i}`]); }); touch(); render(); toast('Changes of the selected countries reset.'); }
@@ -903,8 +1034,8 @@
       confirmBox(`Clear dates of ${n} countr${n === 1 ? 'y' : 'ies'}?`, 'They become Unscheduled until new dates are set.', 'Clear dates', () => { ui.pmSel.forEach((c) => { D.pm[c] = null; ui.pmDirty.add(c); }); ui.pmSel = new Set(); touch(); render(); toast('Dates cleared. Press Save to keep the change.'); }, true);
     }
     else if (a === 'demo') { ui.demoOpen = !ui.demoOpen; render(); }
-    else if (a === 'sample') { D = sample(); SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; ui.demoOpen = false; render(); toast('Sample show loaded: Kış Masalı.'); }
-    else if (a === 'new') { D = blank(); SNAP = clone(D); resetUi(); ui.demoOpen = false; render(); }
+    else if (a === 'sample') { D = sample(); SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; ui.demoOpen = false; ui.screen = 'show'; render(); toast('Sample show loaded: Kış Masalı.'); }
+    else if (a === 'new') { D = blank(); SNAP = clone(D); resetUi(); ui.demoOpen = false; ui.screen = 'show'; render(); }
     else if (a === 'tabii') { if (D.cms !== 'Published') { toast('Publish the show first; tabii only reviews published content.', 'error'); return; } D.tabii = 'On tabii'; SNAP.tabii = 'On tabii'; ui.demoOpen = false; render(); toast('tabii team approved it: the show is on tabii.'); }
   }, true);
 
@@ -926,6 +1057,42 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); sbGlide(SB_RAIL); } else if (e.key === 'ArrowRight') { e.preventDefault(); sbGlide(SB_FULL); } else if (e.key === 'Enter') sbToggle();
     }
   });
+
+  // Columns menüsünde sıralama: tutamaçtan sürükle bırak (mavi çizgi bırakılacak yeri gösterir) veya satırdayken Alt + ↑ / ↓.
+  // Show ve Actions kilitli; sadece aradaki sütunlar sıralanır. Default görünümde sıralama yok.
+  let colDrag = null;
+  const colRows = (pop) => [...pop.querySelectorAll('[role="menuitem"][data-value^="col:"]')].filter((n) => !LIB_BY[n.dataset.value.slice(4)].lock);
+  const colDropAt = (d, y) => { const others = colRows(d.pop).filter((n) => n !== d.item); return { others, i: others.filter((n) => { const r = n.getBoundingClientRect(); return r.top + r.height / 2 < y; }).length }; };
+  const clearDrop = (pop) => pop.querySelectorAll('.ds-drop-before, .ds-drop-after').forEach((n) => n.classList.remove('ds-drop-before', 'ds-drop-after'));
+  document.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('[data-colgrip]'); if (!g || ui.cols.view === 'default') return;
+    e.preventDefault();
+    colDrag = { k: g.dataset.colgrip, y: e.clientY, moved: false, item: g.closest('[role="menuitem"]'), pop: g.closest('.tds-popover') };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!colDrag) return;
+    if (!colDrag.moved && Math.abs(e.clientY - colDrag.y) < 4) return;
+    colDrag.moved = true; colDrag.item.classList.add('ds-drag-src'); document.body.classList.add('ds-col-dragging');
+    clearDrop(colDrag.pop);
+    const { others, i } = colDropAt(colDrag, e.clientY);
+    if (others[i]) others[i].classList.add('ds-drop-before'); else if (others.length) others[others.length - 1].classList.add('ds-drop-after');
+  });
+  document.addEventListener('pointerup', (e) => {
+    if (!colDrag) return;
+    const d = colDrag; colDrag = null; document.body.classList.remove('ds-col-dragging');
+    if (!d.moved) return;
+    moveCol(d.k, colDropAt(d, e.clientY).i);
+    redrawCols(`col:${d.k}`);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    const it = e.target.closest && e.target.closest('.tds-popover [role="menuitem"][data-value^="col:"]');
+    if (!it || ui.cols.view === 'default') return;
+    const k = it.dataset.value.slice(4); if (LIB_BY[k].lock) return;
+    e.preventDefault(); e.stopPropagation();
+    moveCol(k, ui.cols.order.indexOf(k) + (e.key === 'ArrowUp' ? -1 : 1));
+    redrawCols(`col:${k}`);
+  }, true);
 
   pmFillForm();
   render();

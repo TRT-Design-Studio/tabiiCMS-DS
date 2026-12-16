@@ -57,7 +57,7 @@ Bir komponent başka bir komponenti içeriyorsa onu tekrar yazmaz. `TDS.render('
 - Button, sayacı `badge-count` ile çizer.
 - Split Button, `button` ve `icon-button` komponentlerini kullanır. Menü düğmesi `menu` komponentini açar.
 - Status, noktasını `badge-dot` ile çizer. Interactive açıkken `menu` komponentini açar.
-- Menu, satırlarını `menu-item`, `menu-group-label` ve `menu-separator` ile çizer. Error halindeki düğme `button` komponentidir.
+- Menu, satırlarını `menu-item`, `menu-group-label` ve `menu-separator` ile çizer. Error halindeki düğme `button` komponentidir. Menu Item'ın Leading ve Trailing slot'larına HTML verilebilir (`leading`, `trailing`): bayrak, Checkbox, Radio, kilit ikonu.
 - Form Field, `label`, `input` / `select` / `textarea` ve `field-message` komponentlerini kullanır. Label'daki Help, `tooltip` açar.
 - Select ve Phone Field'ın ülke kodu `menu` açar. Phone Field, `input` ve `button` (Ghost XSmall) kullanır.
 - Number Stepper, `icon-button` ve `input` kullanır.

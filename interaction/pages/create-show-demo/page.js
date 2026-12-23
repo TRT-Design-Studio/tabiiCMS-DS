@@ -87,13 +87,13 @@
   ];
   const MFIELDS = SECTIONS.flatMap((s) => s.fields);
   const LFIELDS = [
-    { k: 'displayTitle', label: 'Display Title', type: 'input', req: true, max: 80 },
-    { k: 'spot', label: 'Spot', type: 'input' },
-    { k: 'longDesc', label: 'Long Description', type: 'textarea' },
+    { k: 'displayTitle', label: 'Display Title', type: 'input', req: true, max: 80, ph: 'Enter a display title' },
+    { k: 'spot', label: 'Spot', type: 'input', ph: 'Enter a spot' },
+    { k: 'longDesc', label: 'Long Description', type: 'textarea', ph: 'Enter a long description' },
     { k: 'tags', label: 'Tags', type: 'tags', ph: 'Add a tag and press Enter' },
-    { k: 'announcement', label: 'Announcement', type: 'input' },
-    { k: 'seoTitle', label: 'SEO Title', type: 'input', max: 60 },
-    { k: 'seoDesc', label: 'SEO Description', type: 'input' },
+    { k: 'announcement', label: 'Announcement', type: 'input', ph: 'Enter an announcement' },
+    { k: 'seoTitle', label: 'SEO Title', type: 'input', max: 60, ph: 'Enter an SEO title' },
+    { k: 'seoDesc', label: 'SEO Description', type: 'input', ph: 'Enter an SEO description' },
   ];
   const CFIELDS = {
     Master: [{ k: 'title', label: 'Title' }, { k: 'displayTitle', label: 'Display Title' }, { k: 'announcement', label: 'Announcement' }, { k: 'spot', label: 'Spot' }, { k: 'badges', label: 'Badges', type: 'select', opts: OPT.badges }, { k: 'longDesc', label: 'Long Description', type: 'textarea' }],
@@ -116,11 +116,11 @@
   const newRow = (k) => Object.fromEntries(MFIELDS.find((f) => f.k === k).cols.map((c) => [c.k, '']));
   const blank = () => ({
     saved: false, pg: '', created: 0, cms: 'Draft', tabii: 'Not on tabii',
-    m: { genres: [], tags: [], badges: [], cast: [newRow('cast')], audio: [newRow('audio')], subtitles: [newRow('subtitles')], directors: [], writers: [], similar: [], parental: [], kids: false, offline: false },
+    m: { genres: [], tags: [], badges: [], cast: [newRow('cast')], audio: [newRow('audio')], subtitles: [newRow('subtitles')], directors: [], writers: [], similar: [], parental: [], event: 'None', kids: false, offline: false },
     langs: Object.fromEntries(LANGS.map(([c]) => [c, emptyLang()])),
     cb: {}, // { TR: { Master: { displayTitle: '…' }, EN: {…} } }
     media: {}, // görseller: { 'm:0': { url, name, w, h, hq } }
-    cbStat: {}, // ülke başına dil durumu: { DE: { EN: 'Published' } }; yoksa Draft
+    cbStat: {}, // ülke başına Master ve dil durumu: { DE: { Master: 'Published', EN: 'Draft' } }; yoksa Draft
     pm: Object.fromEntries(COUNTRIES.map((c) => [c.code, null])),
     episodes: [], trailers: [], comments: [],
   });
@@ -153,7 +153,7 @@
     d.langs.EN = { status: 'Draft', f: { displayTitle: "Winter's Tale", spot: 'A winter on the Black Sea coast changes three lives.', longDesc: 'Three strangers are snowed in at a village on the Black Sea coast. Over one winter, old secrets come to light.', tags: ['Drama', 'Family'], announcement: 'New episodes every Friday' } };
     d.langs.AR = { status: 'Published', f: { displayTitle: 'حكاية شتاء', spot: 'شتاء على ساحل البحر الأسود يغير ثلاث حيوات.', longDesc: 'ثلاثة غرباء عالقون في قرية على ساحل البحر الأسود.', tags: ['دراما'], announcement: 'حلقات جديدة كل جمعة', seoTitle: 'حكاية شتاء | tabii', seoDesc: 'قصة شتاء على البحر الأسود.' } };
     d.langs.ES = { status: 'Draft', f: { displayTitle: 'Cuento de invierno', spot: 'Un invierno en el mar Negro cambia tres vidas.' } };
-    d.cb = { TR: { Master: { displayTitle: 'Kış Masalı: Karadeniz', announcement: 'Yeni bölüm cuma 20:00’de', badges: 'Top 10' } }, DE: { Master: { badges: 'Exclusive' } } };
+    d.cb = { TR: { Master: { displayTitle: 'Kış Masalı: Karadeniz', announcement: 'Yeni bölüm cuma 20:00’de', badges: 'Top 10' }, EN: { displayTitle: "Winter's Tale: Black Sea" } }, DE: { Master: { badges: 'Exclusive' } } };
     const live = { s: dayShift(-60, 10), e: dayShift(305, 0), a: dayShift(-60, 10), soon: false };
     COUNTRIES.forEach((c) => { d.pm[c.code] = clone(live); });
     d.pm.TR = { s: dayShift(-80, 10), e: dayShift(285, 0), a: dayShift(-80, 20), soon: false };
@@ -162,9 +162,15 @@
     d.pm.EG = { s: dayShift(-300, 0), e: dayShift(-20, 0), a: dayShift(-300, 0), soon: false };
     d.pm.RU = null; d.pm.CN = null; d.pm.KE = null;
     d.media = { 'm:0': TDS.get('upload').sample('16:9'), 'm:1': TDS.get('upload').sample('3:1') };
-    d.cbStat = { TR: { EN: 'Published', AR: 'Published' }, DE: { EN: 'Draft' } };
+    d.cbStat = { TR: { Master: 'Published', EN: 'Published' } };
     demoLists(d, 'Kış Masalı');
-    d.comments = [{ who: 'Ayşe Çavdar', when: Date.now() - 3 * 36e5, text: 'English texts are ready for review.' }];
+    // parent: yanıtlanan yorumun id'si (yanıtlar tek kademe)
+    d.comments = [
+      { id: 'c1', who: 'Merve Ceylan', when: Date.now() - 190 * 6e4, text: 'English texts are ready for review.' },
+      { id: 'c2', parent: 'c1', who: 'Ayşe Çavdar', when: Date.now() - 95 * 6e4, text: 'Thanks, I am checking them now.' },
+      { id: 'c3', who: 'Merve Ceylan', when: Date.now() - 80 * 6e4, text: 'I left the SEO fields empty for now.' },
+      { id: 'c4', who: 'Mücahit Püren', when: Date.now() - 40 * 6e4, text: 'The Arabic title still needs a second look before we publish.' },
+    ];
     return d;
   };
 
@@ -175,14 +181,15 @@
     screen: 'dashboard', // açılış ekranı Show Dashboard; Create New veya bir Show'a tıklayınca 'show'
     // Sütun görünümü tablo başına (Columns menüsü): shows, episodes, trailers.
     colsBy: Object.fromEntries(['shows', 'episodes', 'trailers'].map((t) => [t, { view: 'default', order: ['cid', 'pub', 'cms', 'tabii', 'upd'], hidden: new Set() }])),
-    tab: 'master', section: 'primary', titleError: false, dirty: false, savedAt: 0, asideTab: 'general', demoOpen: false,
+    tab: 'master', section: 'primary', titleError: false, dirty: false, savedAt: 0, commentsOpen: false, commentDraft: '', replyTo: null, demoOpen: false,
     lang: 'EN', // Localization'da Türkçe yok: Master dili Master'dan girilir
     cbSel: new Set(['TR']), cbTab: 'master', cbLang: 'EN', cbFilter: 'all', cbSearch: '', cbOpen: { Europe: true },
     tables: { episodes: { q: '', season: 'All seasons', page: 1, per: 10, sel: new Set() }, trailers: { q: '', season: 'All seasons', page: 1, per: 10, sel: new Set() }, shows: { q: '', page: 1, per: 10, sel: new Set() } },
     pmSel: new Set(), pmOpen: { Europe: true }, pmFilter: 'all', pmSearch: '', pmSort: { k: '', dir: 'None' }, pmDirty: new Set(), pmForm: {}, pmModal: false,
   };
   // Yayındaki veya yayından kaldırılmış içerik salt okunurdur; Edit ile Draft'a düşer.
-  const RO = () => D.saved && D.cms !== 'Draft';
+  // Yayındaki (veya yayından kalkmış) Show'da sadece Master kilitlidir; diller, ülkeler, bölümler ve takvim Edit'e basmadan düzenlenir.
+  const RO = () => D.saved && D.cms !== 'Draft' && ui.tab === 'master';
 
   // ---------- Yardımcılar ----------
   const filled = (v) => Array.isArray(v) ? v.some((x) => (x && typeof x === 'object' ? Object.values(x).every(filled) : true)) : typeof v === 'boolean' ? v : v != null && String(v).trim() !== '';
@@ -194,7 +201,7 @@
   const CMS_TONE = { Published: 'Success', Draft: 'Neutral', Unpublished: 'Warning', Error: 'Danger' };
   const btn = (Label, Variant = 'Secondary', Size = 'Small', attrs = '', extra = {}) => R('button', { Label, Variant, Size, attrs, ...extra });
   // Build bu sayfadaki ikonları metinden toplar (lib/icons.mjs); değişkenle verilenler burada açıkça yazılır.
-  const ICONS_USED = [{ Icon: 'SidebarSimple' }, { Icon: 'MagnifyingGlass' }, { Icon: 'Bell' }, { Icon: 'Plus' }, { Icon: 'UploadSimple' }, { Icon: 'Copy' }, { Icon: 'CaretDown' }, { Icon: 'CaretRight' }, { Icon: 'LockSimple' }, { Icon: 'CaretUpDown' }, { Icon: 'ArrowUp' }, { Icon: 'ArrowDown' }, { Icon: 'CalendarBlank' }, { Icon: 'Rows' }, { Icon: 'ListBullets' }, { Icon: 'Globe' }, { Icon: 'Translate' }, { Icon: 'CheckCircle' }, { Icon: 'EyeSlash' }, { Icon: 'Trash' }, { Icon: 'FileText' }, { Icon: 'Translate' }, { Icon: 'Globe' }, { Icon: 'FilmStrip' }, { Icon: 'PlayCircle' }, { Icon: 'CalendarCheck' }, { Icon: 'FilmSlate' }, { Icon: 'Clock' }, { Icon: 'DotsThree' }, { Icon: 'LockSimple' }, { Icon: 'ArrowRight' }, { Icon: 'X' }, { Icon: 'Image' }];
+  const ICONS_USED = [{ Icon: 'SidebarSimple' }, { Icon: 'MagnifyingGlass' }, { Icon: 'Bell' }, { Icon: 'Plus' }, { Icon: 'UploadSimple' }, { Icon: 'Copy' }, { Icon: 'CaretDown' }, { Icon: 'CaretRight' }, { Icon: 'LockSimple' }, { Icon: 'CaretUpDown' }, { Icon: 'ArrowUp' }, { Icon: 'ArrowDown' }, { Icon: 'CalendarBlank' }, { Icon: 'Rows' }, { Icon: 'ListBullets' }, { Icon: 'Globe' }, { Icon: 'Translate' }, { Icon: 'CheckCircle' }, { Icon: 'EyeSlash' }, { Icon: 'Trash' }, { Icon: 'FileText' }, { Icon: 'Translate' }, { Icon: 'Globe' }, { Icon: 'FilmStrip' }, { Icon: 'PlayCircle' }, { Icon: 'CalendarCheck' }, { Icon: 'Clock' }, { Icon: 'DotsThreeVertical' }, { Icon: 'CaretUp' }, { Icon: 'Broadcast' }, { Icon: 'PaperPlaneRight' }, { Icon: 'LockSimple' }, { Icon: 'ArrowRight' }, { Icon: 'X' }, { Icon: 'Image' }];
   void ICONS_USED;
   const iconBtn = (Icon, label, attrs = '', Variant = 'Ghost', Size = 'Small') => R('icon-button', { Icon, label, Variant, Size }).replace('<button', `<button ${attrs}`);
   const toast = (text, tone = 'info') => {
@@ -223,19 +230,22 @@
   const fieldHtml = (f, path, value, { placeholder = '', message = '', tone = 'Helper', error = false, disabled = false, options } = {}) => {
     const id = `f${++fid}`;
     disabled = disabled || RO();
-    const st = error ? 'Error' : disabled ? 'Disabled' : 'Live';
+    const st = error ? 'Error' : disabled ? 'Read-only' : 'Live';
     const label = f.type === 'check' || (f.type === 'rows' && !f.title) ? '' : R('label', { Label: f.label, Required: !!f.req, Help: !!f.help, HelpText: f.help || '', 'Show Description': !!f.desc, Description: f.desc || '', htmlFor: f.type === 'rows' ? '' : id, fill: true });
-    placeholder = placeholder || f.ph || '';
+    placeholder = disabled ? '—' : placeholder || f.ph || ''; // salt okunurda ipucu yazısı dolu sanılmasın
     if (!message && f.msg) message = f.msg;
     let ctl = '';
-    if (f.type === 'select') {
+    if (f.type === 'select' && disabled) {
+      ctl = R('input', { State: st, value: value || '', placeholder, id, width: '100%' }); // salt okunurda düğme değil metin: seçilip kopyalanabilir
+    } else if (f.type === 'select') {
       const opts = options || f.opts;
-      ctl = R('select', { State: st, Options: opts, chosen: value || '', Value: (st === 'Disabled' && value) || placeholder || 'Select an option', id, width: '100%', label: f.label }).replace('<button type="button" class="tds-select"', `<button type="button" data-f="${path}" class="tds-select"`);
+      ctl = R('select', { State: st, Options: opts, chosen: value || '', Value: (disabled && value) || placeholder || 'Select an option', id, width: '100%', label: f.label }).replace('<button type="button" class="tds-select"', `<button type="button" data-f="${path}" class="tds-select"`);
     } else if (f.type === 'textarea') {
-      ctl = R('textarea', { State: st, Value: placeholder || 'Write text here …', id, width: '100%' }).replace('<textarea class="tds-textarea-field"', `<textarea data-f="${path}" rows="3" class="tds-textarea-field"`).replace('></textarea>', `>${E(value || '')}</textarea>`);
+      ctl = R('textarea', { State: st, Value: st === 'Live' ? placeholder || 'Write text here …' : value || '', // Live dışında Value alanın içeriğidir
+        id, width: '100%' }).replace('<textarea class="tds-textarea-field"', `<textarea data-f="${path}" rows="3" class="tds-textarea-field"`).replace('></textarea>', `>${E(value || '')}</textarea>`);
       if (st !== 'Live') ctl = ctl.replace(/placeholder="[^"]*"/, `placeholder="${E(placeholder)}"`);
     } else if (f.type === 'tags') {
-      ctl = `<div data-f="${path}">${R('tag-input', { Tags: (value || []).join(', '), Placeholder: placeholder || f.ph || 'Add tags…', State: disabled ? 'Disabled' : 'Live' })}</div>`;
+      ctl = `<div data-f="${path}">${R('tag-input', { Tags: (value || []).join(', '), Placeholder: placeholder || f.ph || 'Add tags…', State: disabled ? 'Read-only' : 'Live' })}</div>`;
     } else if (f.type === 'rows') {
       ctl = rowsHtml(f, path, value || [], disabled);
     } else if (f.type === 'check') {
@@ -255,10 +265,10 @@
     const lines = rows.map((r, i) => `<div class="ds-rows-line" data-rrow="${k}:${i}">`
       + iconBtn('DotsSixVertical', `Move row ${i + 1}`, `data-rgrip="${k}:${i}"${disabled ? ' disabled' : ''}`)
       + f.cols.map((c) => {
-        const p = `r:${k}:${i}:${c.k}`; const st = disabled ? 'Disabled' : 'Live';
-        return `<span class="ds-rows-cell">${c.type === 'select'
-          ? R('select', { State: st, Options: c.opts, chosen: r[c.k] || '', Value: (disabled && r[c.k]) || c.ph, width: '100%', label: c.label }).replace('<button type="button" class="tds-select"', `<button type="button" data-f="${p}" class="tds-select"`)
-          : R('input', { State: st, value: r[c.k] || '', placeholder: c.ph, width: '100%', label: c.label, attrs: `data-f="${p}"` })}</span>`;
+        const p = `r:${k}:${i}:${c.k}`; const st = disabled ? 'Read-only' : 'Live'; const ph = disabled ? '—' : c.ph;
+        return `<span class="ds-rows-cell">${c.type === 'select' && !disabled
+          ? R('select', { State: st, Options: c.opts, chosen: r[c.k] || '', Value: (disabled && r[c.k]) || ph, width: '100%', label: c.label }).replace('<button type="button" class="tds-select"', `<button type="button" data-f="${p}" class="tds-select"`)
+          : R('input', { State: st, value: r[c.k] || '', placeholder: ph, width: '100%', label: c.label, attrs: `data-f="${p}"` })}</span>`;
       }).join('')
       + iconBtn('Trash', `Remove row ${i + 1}`, `data-rdel="${k}:${i}"${disabled ? ' disabled' : ''}`) + '</div>').join('');
     return `<div class="ds-rows">${head}${lines}<div>${btn(f.add, 'Secondary', 'Small', `data-radd="${k}"`, { 'Icon Left': true, iconLeft: 'Plus', State: disabled ? 'Disabled' : 'Live' })}</div></div>`;
@@ -305,12 +315,64 @@
   };
   const sbToggle = () => sbGlide(sbTarget() < SB_SNAP ? SB_FULL : SB_RAIL);
   const topbar = () => `<header class="ds-topbar">${iconBtn('SidebarSimple', 'Toggle sidebar (⌘B)', 'data-act="sbtoggle"')}`
-    + (ui.screen === 'show' ? `<nav class="ds-crumbs" aria-label="Breadcrumb"><a data-act="dash">Show Dashboard</a>${TDS.icon('CaretRight', 12)}<span class="cur">Create Show</span></nav>` : '')
+    + (ui.screen === 'show' ? `<nav class="ds-crumbs" aria-label="Breadcrumb"><a data-act="dash">Show Dashboard</a>${TDS.icon('CaretRight', 12)}<span class="cur">${E(pageTitle())}</span></nav>` : '')
     + `<span class="sp"></span>${demoBox()}${iconBtn('MagnifyingGlass', 'Search', 'data-act="nav"')}${iconBtn('Bell', 'Notifications', 'data-act="nav"')}</header>`;
-  // Başlığın altında sadece Show'un adı yazar. Save ve yayın düğmeleri sağ paneldedir.
-  const phDesc = () => `<span class="ds-ph-desc" data-r="ph">${E(showTitle() || 'Untitled show')}</span>`;
-  const pageHeader = () => `<div class="ds-ph"><div class="ds-ph-text"><h1 class="ds-ph-title">Create Show</h1>${phDesc()}</div></div>`;
-  const roBanner = () => (RO() ? `<div class="ds-banner" data-tone="info">${TDS.icon('LockSimple', 16)}<span>This content is ${D.cms.toLowerCase()} and read-only. To change it, press Edit in the right panel; the show moves back to Draft.</span></div>` : '');
+  // Kaydedilmiş Show'da başlık Show'un kayıtlı adıdır; yeni Show'da ilk kayda kadar "Create Show".
+  const pageTitle = () => (D.saved ? (SNAP.m.title || '').trim() : 'Create Show');
+  // Adın altında o anki durum (CMS ve tabii). Ana görsel yüklüyse solda, bu iki satırın yüksekliğinde ve 16:9.
+  const phId = () => {
+    const img = D.media['m:0']; const on = D.tabii === 'On tabii';
+    return `<div class="ds-ph-id" data-r="ph">${img ? `<span class="ds-ph-img">${R('image', { Ratio: '16:9', src: img.url, alt: '' })}</span>` : ''}<div class="ds-ph-text"><h1 class="ds-ph-title" title="${E(pageTitle())}">${E(pageTitle())}</h1>`
+      + `<div class="ds-ph-status">${status(D.cms, CMS_TONE[D.cms], { 'Show dot': false, 'Show icon': true, Leading: 'Stack' })}${status(D.tabii, on ? 'Success' : 'Neutral', { 'Show dot': false, 'Show icon': true, Leading: 'TabiiIcon' })}</div></div></div>`;
+  };
+  const saveBtn = () => btn('Save', 'Primary', 'Medium', 'data-act="save"', { State: hasChanges() ? 'Live' : 'Disabled' });
+  // Comments: balon ikonu ve yorum sayısı; yorum yoksa sadece ikon.
+  const commentsBtn = () => {
+    const n = D.comments.length; const a = `data-act="comments" aria-haspopup="dialog" aria-expanded="${ui.commentsOpen}"`;
+    return `<span class="ds-comments-btn" data-r="comments" data-tds-tooltip="Comments">${n ? btn(String(n), 'Ghost', 'Medium', `${a} aria-label="Comments, ${n}"`, { 'Icon Left': true, iconLeft: 'ChatCircle' }) : iconBtn('ChatCircle', 'Comments', a, 'Ghost', 'Medium')}</span>`;
+  };
+  // Düğmeler: Comments, Manage publication, Save (birincil) ve en sağda üç nokta. Yayındaki Show'da sadece Master'dayken Save'in yerinde Edit durur.
+  const phActions = () => `<div class="ds-ph-actions">${commentsBtn()}`
+    + btn('Manage publication', 'Secondary', 'Medium', 'data-act="pubopen"', { State: D.saved ? 'Live' : 'Disabled' })
+    + (RO() ? btn('Edit', 'Primary', 'Medium', 'data-act="edit"') : saveBtn())
+    + `${iconBtn('DotsThreeVertical', 'More actions', 'data-tds-menu="ds-more" data-tds-align="end" aria-haspopup="menu" aria-expanded="false"', 'Ghost', 'Medium')}</div>`;
+  // Yorumlar: sekmelerin 24 px altından başlayan, sağ altta duran panel. Sayfanın çiziminden bağımsızdır (body'de); açıkken forma
+  // devam edilebilir. Düzen Instagram, X, Notion ve Todoist'teki gibi: herkes aynı hizada, avatar solda üstte, yanında ad ve zaman, altında
+  // metin. Yanıtlar yorumun altında tek kademe içeride durur. Eskiden yeniye sıralanır, yazma alanı altta.
+  const ME = 'Ayşe Çavdar';
+  const AV = ['Blue', 'Purple', 'Teal', 'Pink']; // spec: renk kişiden hesaplanır, ekranda seçilmez
+  const avatar = (who) => R('avatar', { Size: 'Small', Color: AV[[...who].reduce((n, ch) => n + ch.codePointAt(0), 0) % 4], Initials: who.split(' ').map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join(''), label: who });
+  const clock = (ts) => { const t = new Date(ts); const hm = `${pad(t.getHours())}:${pad(t.getMinutes())}`; return t.toDateString() === new Date().toDateString() ? hm : `${t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${hm}`; };
+  const since = (ts) => { const m = Math.floor((Date.now() - ts) / 6e4); return m < 1 ? 'now' : m < 60 ? `${m}m` : m < 1440 ? `${Math.floor(m / 60)}h` : `${Math.floor(m / 1440)}d`; };
+  const commentHtml = (c) => `<div class="ds-cmt"${c.parent ? ' data-reply' : ''}>${avatar(c.who)}<div class="ds-cmt-body"><div class="ds-cmt-top"><b>${E(c.who)}</b><time title="${clock(c.when)}">${since(c.when)}</time></div>`
+    + `<p>${E(c.text)}</p><button type="button" class="ds-cmt-reply" data-reply-to="${c.id}" aria-label="Reply to ${E(c.who)}">Reply</button></div></div>`;
+  const commentsList = () => (D.comments.length
+    ? D.comments.filter((c) => !c.parent).map((c) => commentHtml(c) + D.comments.filter((r) => r.parent === c.id).map(commentHtml).join('')).join('')
+    : '<div class="ds-empty"><b>No comments yet</b></div>');
+  // Yanıt modu: yazma alanının üstünde kime yanıt verildiği yazar. Yanıta verilen yanıt da aynı yorumun altına gider.
+  function setReply(id) {
+    const c = id && D.comments.find((x) => x.id === id); ui.replyTo = c ? c.parent || c.id : null;
+    const bar = $('.ds-comments-to'); if (!bar) return;
+    bar.hidden = !c; bar.innerHTML = c ? `<span>Replying to <b>${E(c.who)}</b></span>${iconBtn('X', 'Cancel reply', 'data-act="replycancel"', 'Ghost', 'XSmall')}` : '';
+    $('[data-comment]').placeholder = c ? 'Add a reply…' : 'Add a comment…'; $('[data-comment]').focus({ preventScroll: true });
+  }
+  function openComments() {
+    document.querySelectorAll('.ds-comments').forEach((n) => n.remove());
+    ui.commentsOpen = true; $('[data-act="comments"]').setAttribute('aria-expanded', 'true');
+    const el = document.createElement('div'); el.className = 'ds-comments'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Comments');
+    el.innerHTML = `<div class="ds-comments-head"><h2>Comments</h2>${iconBtn('X', 'Close', 'data-act="commentsclose"')}</div><div class="ds-comments-list" role="log">${commentsList()}</div>`
+      + `<div class="ds-comments-to" hidden></div><div class="ds-comments-foot">${avatar(ME)}${R('textarea', { Value: 'Add a comment…', width: '100%' }).replace('<textarea', '<textarea data-comment rows="1" aria-label="Comment"')}${iconBtn('PaperPlaneRight', 'Send', 'data-act="comment"', 'Primary', 'Medium')}</div>`;
+    document.body.appendChild(el);
+    ui.replyTo = null; const l = el.querySelector('.ds-comments-list'); l.scrollTop = l.scrollHeight;
+    const f = el.querySelector('[data-comment]'); f.value = ui.commentDraft;
+    void el.offsetWidth; el.dataset.open = ''; f.focus({ preventScroll: true });
+  }
+  function closeComments(focus) {
+    ui.commentsOpen = false; const b = $('[data-act="comments"]'); if (b) { b.setAttribute('aria-expanded', 'false'); if (focus) b.focus(); }
+    const el = $('.ds-comments'); if (el) { el.inert = true; delete el.dataset.open; setTimeout(() => el.remove(), 300); }
+  }
+  const pageHeader = () => `<div class="ds-ph">${phId()}${phActions()}</div>`;
+  const roBanner = () => (RO() ? `<div class="ds-banner" data-tone="info">${TDS.icon('LockSimple', 16)}<span>This show is ${D.cms.toLowerCase()}, so Master is read-only. To change it, press Edit; the show moves back to Draft.</span></div>` : '');
   // Üç nokta: Open Preview ve Delete. Manage publication Publishing penceresini açar (aşağıda).
   TDS.defineMenu('ds-more', () => ({ label: 'More actions', Width: 200, Items: [{ Label: 'Open Preview', Icon: 'ArrowSquareOut', value: 'preview' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] }));
   // Sekme adları ve ikonlar şimdilik (adlar sonra yeniden konuşulacak).
@@ -321,43 +383,19 @@
     return `<div class="ds-tabs-row" data-tabs="main">${R('tabs', { Type: 'Underline', Motion: 'Slide', Gap: 'Spacing/6', 'Row Padding': 'Spacing/0', Labels: TABS.map((t) => t[1]).join(', '), icons: TABS.map((t) => t[2]).join(', '), Selected: sel, Locked: locked, label: 'Show sections' })}</div>`;
   };
 
-  // Sağ panel: kart. Üstte General / Comments. General: Show (yayın ve erişim durumu, Save, Manage publication, üç nokta) ve Activity.
-  const asideHead = (icon, title) => `<div class="ds-aside-head"><span class="ds-aside-title">${TDS.icon(icon, 16)}${title}</span></div>`;
-  const aside = () => {
-    const tabs = `<div class="ds-aside-tabs" data-tabs="aside">${R('tabs', { Type: 'Underline', Motion: 'Slide', 'Tab Width': 'Fill', Width: '214', Gap: 'Spacing/0', 'Row Padding': 'Spacing/0', Labels: 'General, Comments', Selected: ui.asideTab === 'general' ? 1 : 2, label: 'Details' })}</div>`;
-    let body;
-    if (ui.asideTab === 'comments') {
-      const list = D.comments.length ? D.comments.map((c) => `<div class="ds-comment"><small>${E(c.who)} · ${ago(c.when)}</small>${E(c.text)}</div>`).join('') : '<p class="ds-hint">No comments yet.</p>';
-      body = `<div class="ds-aside-sec">${list}</div><div class="ds-aside-sec"><div class="ds-field">${R('textarea', { Value: 'Write a comment…', width: '100%' }).replace('<textarea', '<textarea data-comment rows="3"')}</div>${btn('Post comment', 'Secondary', 'Small', 'data-act="comment"')}</div>`;
-    } else {
-      const cms = status(D.cms, CMS_TONE[D.cms], { 'Show dot': false, 'Show icon': true, Leading: 'Stack' });
-      const on = D.tabii === 'On tabii';
-      const avail = status(on ? 'Available' : 'Unavailable', on ? 'Success' : 'Warning', { 'Show dot': false, 'Show icon': true, Leading: 'TabiiIcon' });
-      const main = RO() ? btn('Edit', 'Primary', 'Medium', 'data-act="edit"') : btn('Save', 'Primary', 'Medium', 'data-act="save"', { State: hasChanges() ? 'Live' : 'Disabled' });
-      const more = iconBtn('DotsThree', 'More actions', 'data-tds-menu="ds-more" data-tds-align="end" aria-haspopup="menu" aria-expanded="false"', 'Secondary', 'Medium');
-      const pub = btn('Manage publication', 'Secondary', 'Medium', 'data-act="pubopen"', { State: D.saved ? 'Live' : 'Disabled' });
-      const act = (label, when, who) => `<div class="ds-act"><div class="ds-act-top"><span>${label}</span><span class="ds-act-time">${when}</span></div><span class="ds-act-who">${E(who)}</span></div>`;
-      body = `<div class="ds-aside-sec">${asideHead('FilmSlate', 'Show')}<div class="ds-kvs"><div class="ds-kv"><span>Publication</span>${cms}</div><div class="ds-kv"><span>Availability</span>${avail}</div></div>`
-        + `<div class="ds-aside-btns">${main}<div class="ds-aside-row">${pub}${more}</div></div></div>`
-        + `<div class="ds-aside-sec">${asideHead('Clock', 'Activity')}${D.saved ? act('Created', ago(D.created), 'Ayşe Çavdar') + act('Last modified', ago(ui.savedAt || D.created), ui.savedAt ? 'Ayşe Çavdar' : 'Merve Ceylan') : '<span class="ds-hint">Save the show to see its activity.</span>'}</div>`;
-    }
-    return `<aside class="ds-aside"><div class="ds-aside-card" data-r="aside">${tabs}<div class="ds-aside-body">${body}</div></div></aside>`;
-  };
-
   // ---------- Master ----------
   const navHtml = () => {
     const c = allCount();
     const items = SECTIONS.map((s) => {
       const n = secCount(s);
       const st = s.id === 'primary' && ui.titleError ? 'Error' : n.done === n.total ? 'Complete' : s.id === ui.section ? 'Current' : 'Empty';
-      return R('section-nav-item', { Label: s.title, Counter: `${n.done}/${n.total}`, Status: st }).replace('<button', `<button data-sec="${s.id}"`);
+      return R('section-nav-item', { Label: s.title, 'Show Counter': false, Status: st }).replace('<button', `<button data-sec="${s.id}"`);
     }).join('');
     const pct = Math.round((c.done / c.total) * 100);
     return `<div class="ds-panel" data-r="nav"><div class="ds-panel-body">${items}</div><div class="ds-panel-foot ds-progress"><span class="ds-progress-label">Overall progress</span><span class="ds-progress-value">${c.done}/${c.total} fields complete</span><div class="ds-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div></div></div>`;
   };
   const secHead = (s) => {
-    const n = secCount(s);
-    return cardHead(s.title, `${n.done}/${n.total} complete`, null, `data-r="head-${s.id}"`);
+    return cardHead(s.title, null, null, `data-r="head-${s.id}"`);
   };
   const trailerOpts = () => (D.trailers.length ? D.trailers.map((t) => t.name).join(', ') : 'No trailers yet');
   // Vertical Image with Logo ve Show Logo'nun oranı Figma'da 16:9 yazıyor (yer tutucu olabilir).
@@ -371,7 +409,7 @@
   const mediaHead = (scope) => {
     const n = mediaCount(scope);
     return scope === 'c' ? cardHead('Media & Visual Assets', 'Empty images show the Master images.', status(n ? `${n} changed` : 'No changes', n ? 'Info' : 'Neutral'), 'data-r="media-head" data-scope="c"')
-      : cardHead('Media & Visual Assets', `${n}/${mediaIdx(scope).length} complete`, null, `data-r="media-head" data-scope="${scope}"`);
+      : cardHead('Media & Visual Assets', null, null, `data-r="media-head" data-scope="${scope}"`);
   };
   const uploadCard = (scope, attrs = '') => card(mediaHead(scope),
     `<div class="ds-uploads">${mediaIdx(scope).map((i) => `<div class="ds-field">${R('label', { Label: MEDIA[i][0], Required: !!MEDIA[i][1] && scope !== 'c', fill: true })}<div data-upslot="${scope}:${i}"></div></div>`).join('')}</div>`, { attrs });
@@ -417,21 +455,18 @@
     + CB_LANGS.map(([c, n]) => {
       const st = D.langs[c].status;
       const s = langStatus(st);
-      return `<div class="ds-row-btn" role="button" tabindex="0" data-lang="${c}" aria-current="${ui.lang === c}"><span class="ds-row-top">${n}<span class="cnt">${langCount(c)}/${LFIELDS.length}</span></span><span>${s}</span></div>`;
+      return `<div class="ds-row-btn" role="button" tabindex="0" data-lang="${c}" aria-current="${ui.lang === c}"><span class="ds-row-top">${n}${s}</span></div>`;
     }).join('')
     + '</div></div>';
-  const langHead = () => { const n = langCount(ui.lang); return cardHead('Primary Information', `${n}/${LFIELDS.length} complete · changes save the language as Draft`, null, 'data-r="lang-head"'); };
+  const langHead = () => cardHead('Primary Information', null, null, 'data-r="lang-head"');
   const languages = () => {
     const c = ui.lang; const L = D.langs[c];
     const head = langHead();
     const body = `<div class="ds-col">${LFIELDS.map((f) => {
-      const base = D.m[f.k];
-      const ph = Array.isArray(base) ? (base.length ? base.join(', ') : '') : base || (f.k === 'displayTitle' ? showTitle() : '');
-      let msg = '';
-      if (f.k === 'displayTitle') msg = `Master: ${D.m.displayTitle || showTitle() || '—'}`;
-      else if (f.k === 'longDesc') msg = c === 'TR' ? 'Empty fields show the Master value.' : `Master text is in Turkish. Write the ${LNAME[c]} version; do not translate word for word.`;
-      else if (!filled(L.f[f.k]) && filled(base)) msg = 'Grey text is the Master value. Type to set a value for this language.';
-      return fieldHtml(f, `l:${c}:${f.k}`, L.f[f.k], { placeholder: f.type === 'tags' ? ph : ph || undefined, message: msg });
+      // Boş alan boş görünsün: Master değeri alanın içinde değil, altında yazar.
+      const b0 = D.m[f.k]; const base = Array.isArray(b0) ? b0.join(', ') : b0 || (f.k === 'displayTitle' ? showTitle() : '');
+      const msg = !filled(L.f[f.k]) && base ? `Master: ${base.length > 90 ? `${base.slice(0, 90).trimEnd()}…` : base}` : '';
+      return fieldHtml(f, `l:${c}:${f.k}`, L.f[f.k], { message: msg });
     }).join('')}</div>`;
     // Üstte seçili dilin adı: hangi dili doldurduğun belli olsun.
     return `<div class="ds-form">${langList()}<div class="ds-stack"><h2 class="ds-sec-title">${E(LNAME[c])}</h2>${card(head, body)}${uploadCard('l')}</div></div>`;
@@ -440,40 +475,58 @@
   // ---------- Country Overrides ----------
   // Çoklu seçim: seçilen bütün ülkeler birlikte düzenlenir.
   const cbTargets = () => [...ui.cbSel];
-  const cbEdited = (code) => { const o = D.cb[code]; return Object.keys(D.media).some((k) => k.startsWith('c:') && k.split(':')[2] === code) || !!o && Object.values(o).some((m) => Object.values(m).some(filled)); };
+  // Override'ı olan ülke: son kayda göre. Yazarken değişmez, ülke Save'den sonra Overrides'a düşer.
+  const cbEdited = (code) => { const o = SNAP.cb[code]; return Object.keys(SNAP.media).some((k) => k.startsWith('c:') && k.split(':')[2] === code) || !!o && Object.values(o).some((m) => Object.values(m).some(filled)); };
   const cbModeKey = () => (ui.cbTab === 'master' ? 'Master' : ui.cbLang);
   const cbBase = (k) => { const b = ui.cbTab === 'master' ? D.m[k] : (D.langs[ui.cbLang].f[k] || D.m[k]); return Array.isArray(b) ? b.join(', ') : b; };
+  // Listeler geçerli değerle açılır: Master'daki değer, Master boşsa None. Aynı değeri seçmek override'ı kaldırır.
+  const cbDefault = (k) => String(cbBase(k) || '').replace(/, /g, ' · ') || 'None';
+  const cbOpts = (f) => { const o = f.opts.split(', '); return (o.includes(cbDefault(f.k)) ? o : [cbDefault(f.k), ...o]).join(', '); };
   const cbVal = (code, k) => (((D.cb[code] || {})[cbModeKey()] || {})[k]);
   const cbStat = (code) => ((D.cbStat[code] || {})[ui.cbLang] || 'Draft');
   const cbStatNow = () => { const v = [...new Set(cbTargets().map(cbStat))]; return v.length === 1 ? v[0] : 'Mixed'; };
+  // All bütün ülkeleri, Overrides sadece düzenlenip kaydedilenleri gösterir. Kıta içinde düzenlenenler üstte, sonra A–Z.
   const cbMatch = (c) => { const q = ui.cbSearch.trim().toLowerCase(); return (!q || c.name.toLowerCase().includes(q)) && (ui.cbFilter === 'all' || cbEdited(c.code)); };
+  const cbOrder = (a, b) => cbEdited(b.code) - cbEdited(a.code) || a.name.localeCompare(b.name, 'en');
+  // Override'ı olan ülkenin sağındaki ikon. Tek anlamı var: ülke Master'dan farklı. Yayın durumu burada söylenmez.
+  const cbMark = (code) => (cbEdited(code) ? `<span class="meta ds-live" role="img" aria-label="Override" data-tds-tooltip="Override">${TDS.icon('Broadcast', 16)}</span>` : '');
   const cbFiltering = () => !!ui.cbSearch.trim() || ui.cbFilter !== 'all';
   const ck = (checked, attrs, label) => R('checkbox', { Checked: checked, label, static: true }).replace('<button', `<button ${attrs}`);
   const tri = (n, all) => (all && n === all ? 'True' : n ? 'Indeterminate' : 'False');
+  // Reset changes: seçili ülkelerin kaydedilmemiş değişikliklerini geri alır; daha önce kaydedilmiş override durur. Geri alınacak bir şey yoksa pasif.
+  const cbUnsaved = (code) => { const k = cbModeKey(); return diff(k === 'Master' ? CFIELDS.Master : CFIELDS.Lang, (D.cb[code] || {})[k], (SNAP.cb[code] || {})[k], `c:${k}:${code}:`).length > 0; };
+  const cbResetBtn = () => btn('Reset changes', 'Secondary', 'Small', 'data-act="cbreset" data-r="cbreset"', { State: cbTargets().some(cbUnsaved) ? 'Live' : 'Disabled' });
+  function cbRestore() {
+    const k = cbModeKey();
+    cbTargets().forEach((c) => {
+      ['cb', 'cbStat'].forEach((o) => { const old = (SNAP[o][c] || {})[k]; if (old !== undefined) { D[o][c] = D[o][c] || {}; D[o][c][k] = clone(old); } else if (D[o][c]) delete D[o][c][k]; });
+      MEDIA.forEach((_, i) => { const m = `c:${k}:${c}:${i}`; if (SNAP.media[m]) D.media[m] = clone(SNAP.media[m]); else delete D.media[m]; });
+    });
+    ui.dirty = Object.values(changes()).some((v) => v.length); // başka değişiklik kalmadıysa Save pasifleşir
+  }
+  const cbReset = () => { cbRestore(); render(); toast('Unsaved changes reset.'); };
   const cbList = () => {
     const filtering = cbFiltering();
-    const edited = COUNTRIES.filter((c) => cbEdited(c.code));
     let h = '';
-    const item = (c) => `<div class="ds-tree-item"${ui.cbSel.has(c.code) ? ' data-on' : ''}>${ck(ui.cbSel.has(c.code) ? 'True' : 'False', `data-cbsel="${c.code}"`, `Select ${c.name}`)}${TDS.flag(c.code, 16)}<span>${E(c.name)}</span>${cbEdited(c.code) ? '<span class="meta">Edited</span>' : ''}</div>`;
-    // En üstte: görünen bütün ülkeleri (All'da hepsini, Edited'da düzenlenenleri) seçen onay kutusu.
+    const item = (c) => `<div class="ds-tree-item"${ui.cbSel.has(c.code) ? ' data-on' : ''}>${ck(ui.cbSel.has(c.code) ? 'True' : 'False', `data-cbsel="${c.code}"`, `Select ${c.name}`)}${TDS.flag(c.code, 16)}<span>${E(c.name)}</span>${cbMark(c.code)}</div>`;
+    // En üstte: görünen bütün ülkeleri (All'da hepsini, Overrides'ta override'ı olanları) seçen onay kutusu.
     const vis = COUNTRIES.filter(cbMatch);
     if (vis.length) {
       const n = vis.filter((c) => ui.cbSel.has(c.code)).length;
-      h += `<div class="ds-tree-group">${ck(tri(n, vis.length), 'data-cball', 'Select all')}<span>${ui.cbFilter === 'edited' ? 'All edited countries' : ui.cbSearch.trim() ? 'All results' : 'All countries'}</span><span class="meta">${n}/${vis.length}</span></div>`;
+      h += `<div class="ds-tree-group">${ck(tri(n, vis.length), 'data-cball', 'Select all')}<span>${ui.cbSearch.trim() ? 'All results' : ui.cbFilter === 'edited' ? 'All overrides' : 'All countries'}</span><span class="meta">${n}/${vis.length}</span></div>`;
     }
-    if (!filtering && edited.length) h += `<div class="ds-tree-group"><span class="ds-caret">${TDS.icon('CaretDown', 14)}</span>Edited<span class="meta">${edited.length}</span></div>` + edited.map(item).join('');
     for (const r of REGIONS) {
-      const rows = COUNTRIES.filter((c) => c.region === r && cbMatch(c));
-      if (filtering && !rows.length) continue;
+      const rows = COUNTRIES.filter((c) => c.region === r && cbMatch(c)).sort(cbOrder);
+      if (!rows.length) continue;
       const open = ui.cbOpen[r] || filtering;
       const n = rows.filter((c) => ui.cbSel.has(c.code)).length;
       h += `<div class="ds-tree-group"><button type="button" class="ds-caret" data-cbopen="${r}" aria-label="${open ? 'Collapse' : 'Expand'} ${r}" aria-expanded="${!!open}">${TDS.icon(open ? 'CaretDown' : 'CaretRight', 14)}</button>${ck(tri(n, rows.length), `data-cbreg="${r}"`, `Select ${r}`)}<span>${r}</span><span class="meta">${n}/${rows.length}</span></div>`;
       if (open) h += rows.map(item).join('');
     }
-    return `<div data-r="cblist">${h || '<p class="ds-hint">No countries match.</p>'}</div>`;
+    return `<div data-r="cblist">${h || `<p class="ds-hint">${ui.cbSearch.trim() ? 'No countries match.' : 'No overrides yet.'}</p>`}</div>`;
   };
-  // All / Edited: bir ülke düzenlenince Edited sayısı hemen artar (refresh bunu da yeniler).
-  const cbFilterTabs = () => `<div data-tabs="cbfilter" data-r="cbfilter" class="ds-fill-tabs">${R('tabs', { Type: 'Segmented', Motion: 'Slide', Labels: `All · ${COUNTRIES.length}, Edited · ${COUNTRIES.filter((c) => cbEdited(c.code)).length}`, Selected: ui.cbFilter === 'all' ? 1 : 2, label: 'Filter countries' })}</div>`;
+  // Overrides sayısı Save'den sonra değişir.
+  const cbFilterTabs = () => { const n = overrideCount(); return `<div data-tabs="cbfilter" data-r="cbfilter" class="ds-fill-tabs">${R('tabs', { Type: 'Segmented', Motion: 'Slide', Labels: `All · ${COUNTRIES.length}, Overrides · ${n}`, Selected: ui.cbFilter === 'all' ? 1 : 2, label: 'Filter countries' })}</div>`; };
   const cbPanel = () => {
     return `<div class="ds-panel"><div class="ds-panel-body">${R('input', { Size: 'Small', 'Leading Icon': true, 'Leading Icon Swap': 'MagnifyingGlass', placeholder: 'Search country', value: ui.cbSearch, width: '100%', label: 'Search country', attrs: 'data-cbsearch' })}`
       + `${cbFilterTabs()}<div class="ds-panel-scroll">${cbList()}</div></div></div>`;
@@ -495,7 +548,7 @@
       langRow = `<div class="ds-cb-lang"><div class="ds-field" style="width:240px">${R('label', { Label: 'Language', fill: true })}${R('select', { Options: CB_LANGS.map(([, n]) => n).join(', '), chosen: LNAME[ui.cbLang], width: '100%', label: 'Language' }).replace('<button type="button" class="tds-select"', '<button type="button" data-cblang class="tds-select"')}</div>`
         + `<div class="ds-field">${R('label', { Label: 'Status', fill: true })}<div class="ds-cb-stat">${stHtml}</div></div></div>`;
     }
-    const head = `<div class="ds-head-card"><div class="ds-head-top">${flags}<span class="ds-head-title">${E(title)}</span><span style="flex:1"></span>${btn('Reset changes', 'Secondary', 'Small', 'data-act="cbreset"', { State: RO() ? 'Disabled' : 'Live' })}</div>${tags}<p class="ds-desc">${E(desc)}</p><div class="ds-cb-modes">${modeTabs}${langRow}</div></div>`;
+    const head = `<div class="ds-head-card"><div class="ds-head-top">${flags}<span class="ds-head-title">${E(title)}</span><span style="flex:1"></span>${cbResetBtn()}</div>${tags}<p class="ds-desc">${E(desc)}</p><div class="ds-cb-modes">${modeTabs}${langRow}</div></div>`;
     const fields = isM ? CFIELDS.Master : CFIELDS.Lang;
     const othersUse = isM ? 'Master' : `the show's ${LNAME[ui.cbLang]} value`;
     let mixedN = 0;
@@ -503,11 +556,12 @@
       const vals = sel.map((c) => cbVal(c.code, f.k));
       const uniq = [...new Set(vals.map((v) => (filled(v) ? v : '')))];
       const base = cbBase(f.k) || '';
-      if (uniq.length === 1) return fieldHtml(f, `c:${f.k}`, uniq[0], { placeholder: base || 'Placeholder text', options: f.opts });
+      if (f.type === 'select' && uniq.length === 1) return fieldHtml(f, `c:${f.k}`, uniq[0] || cbDefault(f.k), { options: cbOpts(f) });
+      if (uniq.length === 1) return fieldHtml(f, `c:${f.k}`, uniq[0], { placeholder: base || MFIELDS.find((x) => x.k === f.k).ph, options: f.opts });
       mixedN++;
       const changed = sel.filter((c) => filled(cbVal(c.code, f.k))).map((c) => c.name);
       const msg = `Changed in ${changed.slice(0, 2).join(' and ')}${changed.length > 2 ? ` +${changed.length - 2}` : ''}. ${changed.length === sel.length ? 'Values differ.' : `Others use ${othersUse}.`}`;
-      return fieldHtml(f, `c:${f.k}`, '', { placeholder: 'Mixed', message: msg, tone: 'Warning', options: f.opts });
+      return fieldHtml(f, `c:${f.k}`, '', { placeholder: 'Mixed', message: msg, tone: 'Warning', options: f.type === 'select' ? cbOpts(f) : undefined });
     }).join('');
     const textCard = card(cardHead(isM ? 'Text' : `Text · ${LNAME[ui.cbLang]}`, mixedN ? `${mixedN} field${mixedN > 1 ? 's' : ''} differ between the selected countries` : 'Grey text is the value countries use without a change', mixedN ? status(`${mixedN} mixed`, 'Warning') : null), `<div class="ds-col">${body}</div>`);
     return `<div class="ds-form">${cbPanel()}<div class="ds-stack">${head}${textCard}${uploadCard('c')}</div></div>`;
@@ -515,9 +569,12 @@
 
   // ---------- Episodes / Trailers ----------
   TDS.defineMenu('ds-season', (t) => ({ label: 'Season', Width: 180, Items: ['All seasons', 'Season 1', 'Season 2'].map((l) => ({ Label: l, value: l, Check: l === ui.tables[t.dataset.table].season })) }));
+  // Sıra: en sık kullanılan üstte; Publish sadece Show'un kendisi, hemen altındaki Manage publication dil ve ülkelerle birlikte;
+  // geri alınamayan Delete ayraçla en altta. Manage publication sadece Show listesinde (bölüm ve fragmanda dil / ülke durumu yok).
   TDS.defineMenu('ds-row', (t) => {
     const it = rowsOf(t.dataset.table)[t.dataset.table].find((x) => x.id === t.dataset.row);
-    return { label: 'Row actions', Width: 200, Items: [{ Label: 'Edit', Icon: 'PencilSimple', value: 'edit' }, it && it.cms === 'Published' ? { Label: 'Unpublish', Icon: 'EyeSlash', value: 'unpublish' } : { Label: 'Publish', Icon: 'CheckCircle', value: 'publish' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] };
+    return { label: 'Row actions', Width: 200, Items: [{ Label: 'Edit', Icon: 'PencilSimple', value: 'edit' }, it && it.cms === 'Published' ? { Label: 'Unpublish', Icon: 'EyeSlash', value: 'unpublish' } : { Label: 'Publish', Icon: 'CheckCircle', value: 'publish' },
+      ...(t.dataset.table === 'shows' ? [{ Label: 'Manage publication', Icon: 'SlidersHorizontal', value: 'managepub' }] : []), { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] };
   });
   TDS.defineMenu('ds-bulk', (t) => ({ label: 'Bulk actions', Width: 200, Items: [{ Label: 'Publish', Icon: 'CheckCircle', value: 'publish' }, { Label: 'Unpublish', Icon: 'EyeSlash', value: 'unpublish' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] }));
   // Published In ikonları interaction/pages/table (Figma'daki Table code layer'ı) ile aynı.
@@ -777,17 +834,20 @@
     return `${ph}<div class="ds-lib" data-table-root="shows">${card(cardHeadV('Show library', null, `<div class="ds-slot-row">${toolbar}</div>`), table, { flush: true })}</div>`;
   };
   // Ekranlar arası geçiş. Kaydedilmemiş değişiklik varsa önce sorulur.
-  const go = (screen) => { ui.screen = screen; render(); window.scrollTo(0, 0); };
+  const go = (screen) => { if (screen !== 'show' && ui.commentsOpen) closeComments(); ui.screen = screen; render(); window.scrollTo(0, 0); };
   function goDash() {
     if (ui.screen === 'dashboard') return;
     if (!hasChanges()) { go('dashboard'); return; }
     confirmBox('Leave without saving?', 'Your unsaved changes to this show are discarded.', 'Leave', () => { D = clone(SNAP); ui.dirty = false; ui.pmDirty.clear(); go('dashboard'); }, true);
   }
-  function openShow(id) {
-    const x = LIB.shows.find((s) => s.id === id); if (!x) return;
+  function openShow(id) { if (loadShow(id)) go('show'); }
+  // Show'un verisini yükler. Listeden Manage publication ile değişen dil ve ülke durumları x.pubs'ta saklanır, tekrar açınca durur.
+  function loadShow(id) {
+    const x = LIB.shows.find((s) => s.id === id); if (!x) return false;
     D = sample(); D.m.title = D.m.displayTitle = D.langs.TR.f.displayTitle = x.name;
+    if (x.pubs) { Object.entries(x.pubs.langs).forEach(([c, st]) => { D.langs[c].status = st; }); D.cbStat = clone(x.pubs.cb); }
     D.cms = x.cms === 'Error' ? 'Draft' : x.cms; D.tabii = x.tabii ? 'On tabii' : 'Not on tabii';
-    SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; go('show');
+    SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; return true;
   }
 
   // ---------- Manage publication: Publishing penceresi ----------
@@ -795,8 +855,13 @@
   // değiştirilir; değişiklikler Apply'a basılana kadar bekler. Değişen satırda eski durumun üstü çizilir → yeni durum.
   // Durum menüsünde güncel durumun yanında tik var (Menu Item → Check).
   const PUB_ST = ['Draft', 'Published', 'Unpublished'];
-  const PUB = { open: false, tab: 'loc', ch: {}, cbOpen: {} }; // ch: { show: 'Published', 'l:EN': …, 'c:DE:EN': … }
+  const PUB = { row: null, open: false, tab: 'loc', ch: {}, cbOpen: {} }; // ch: { show: 'Published', 'l:EN': …, 'c:DE:EN': … }
   const pubCur = (k) => { const [sc, a, b] = k.split(':'); return sc === 'show' ? (D.cms === 'Error' ? 'Draft' : D.cms) : sc === 'l' ? D.langs[a].status : ((D.cbStat[a] || {})[b] || 'Draft'); };
+  // Listede sadece içine veri girilmiş diller ve ülkeler durur; ülkenin içinde de sadece veri girilmiş Master / diller.
+  const CB_MODES = [['Master', 'Master'], ...CB_LANGS];
+  const hasMedia = (pre) => MEDIA.some((_, i) => D.media[pre + i]);
+  const pubLangs = () => CB_LANGS.filter(([c]) => langCount(c) || hasMedia(`l:${c}:`) || D.langs[c].status !== 'Draft');
+  const pubModes = (code) => CB_MODES.filter(([k]) => Object.values((D.cb[code] || {})[k] || {}).some(filled) || hasMedia(`c:${k}:${code}:`) || pubCur(`c:${code}:${k}`) !== 'Draft');
   const pubVal = (k) => PUB.ch[k] || pubCur(k);
   TDS.defineMenu('ds-pub', (t) => ({ label: t.dataset.publabel, Width: 220, Items: [{ group: t.dataset.publabel },
     ...PUB_ST.map((st) => ({ Label: '', leading: R('status', { Label: st, Tone: LANG_TONE[st], Size: 'Small', 'Show dot': false }), Check: st === pubCur(t.dataset.pubkey), value: st }))] }));
@@ -815,12 +880,13 @@
     const tabs = `<div class="ds-pub-tabs" data-tabs="pub">${R('tabs', { Type: 'Underline', Motion: 'Slide', Gap: 'Spacing/6', 'Row Padding': 'Spacing/0', Labels: 'Localization, Country Overrides', Selected: PUB.tab === 'loc' ? 1 : 2, label: 'Publishing sections' })
       .replace('<span>Localization</span>', `<span>${pubTabLabel('Localization', pubCount('l:'))}</span>`).replace('<span>Country Overrides</span>', `<span>${pubTabLabel('Country Overrides', pubCount('c:'))}</span>`)}</div>`;
     let list;
-    if (PUB.tab === 'loc') list = CB_LANGS.map(([c, n]) => pubRow(`l:${c}`, E(n))).join('');
-    else list = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((c) => {
+    if (PUB.tab === 'loc') list = pubLangs().map(([c, n]) => pubRow(`l:${c}`, E(n))).join('');
+    else list = COUNTRIES.filter((c) => pubModes(c.code).length).sort((a, b) => a.name.localeCompare(b.name, 'en')).map((c) => {
       const open = PUB.cbOpen[c.code]; const n = pubCount(`c:${c.code}:`);
       const head = `<button type="button" class="ds-pub-row ds-pub-country" data-pubcty="${c.code}" aria-expanded="${!!open}">${TDS.icon(open ? 'CaretDown' : 'CaretRight', 14)}${TDS.flag(c.code, 20)}<span class="ds-pub-label">${E(c.name)}</span>${n ? R('badge-count', { Tone: 'Strong', Count: String(n) }) : ''}</button>`;
-      return head + (open ? CB_LANGS.map(([l, ln]) => pubRow(`c:${c.code}:${l}`, `${E(ln)}<span hidden> in ${E(c.name)}</span>`, 'ds-pub-sub')).join('') : '');
+      return head + (open ? pubModes(c.code).map(([l, ln]) => pubRow(`c:${c.code}:${l}`, `${E(ln)}<span hidden> in ${E(c.name)}</span>`, 'ds-pub-sub')).join('') : '');
     }).join('');
+    if (!list) list = `<div class="ds-empty"><b>${PUB.tab === 'loc' ? 'No languages edited yet' : 'No country overrides yet'}</b></div>`;
     const n = Object.keys(PUB.ch).length;
     return `<div class="ds-modal" data-pubmodal><div class="ds-pub-box" role="dialog" aria-modal="true" aria-labelledby="ds-pub-title">`
       + `<div class="ds-pub-head"><h2 id="ds-pub-title">Publishing</h2>${iconBtn('X', 'Close', 'data-act="pubclose"')}</div>`
@@ -838,17 +904,73 @@
     if (ni && sel) { r._placed = true; ni.style.transition = 'none'; ni.style.transform = ind ? ind.style.transform : `translateX(${sel.offsetLeft}px)`; ni.style.width = ind ? ind.style.width : `${sel.offsetWidth}px`; void ni.offsetWidth; ni.style.transition = ''; ni.style.transform = `translateX(${sel.offsetLeft}px)`; ni.style.width = `${sel.offsetWidth}px`; }
   }
   const pubOpen = () => { PUB.open = true; PUB.ch = {}; PUB.tab = 'loc'; drawPub(); $('[data-pubmodal] [role="tab"][aria-selected="true"]')?.focus(); };
-  const pubClose = () => { PUB.open = false; PUB.ch = {}; TDS.closeMenu(); $('[data-pubmodal]')?.remove(); $('[data-act="pubopen"]')?.focus(); };
+  const pubClose = () => { const row = PUB.row; PUB.row = null; PUB.open = false; PUB.ch = {}; TDS.closeMenu(); $('[data-pubmodal]')?.remove(); $(row ? `[data-table="shows"][data-row="${row}"]` : '[data-act="pubopen"]')?.focus(); };
   function pubApply() {
     const n = Object.keys(PUB.ch).length; if (!n) return;
     if ((ui.dirty || ui.pmDirty.size) && !save(true)) { pubClose(); return; } // önce bekleyen değişiklikler kaydedilir
     for (const [k, v] of Object.entries(PUB.ch)) {
       const [sc, a, b] = k.split(':');
-      if (sc === 'show') { D.cms = v; if (v !== 'Published') D.tabii = 'Not on tabii'; }
+      if (sc === 'show') { D.cms = v; if (v === 'Unpublished') D.tabii = 'Not on tabii'; }
       else if (sc === 'l') D.langs[a].status = v;
       else { D.cbStat[a] = D.cbStat[a] || {}; D.cbStat[a][b] = v; }
     }
-    SNAP = clone(D); pubClose(); render(); toast(`${n} publishing change${n > 1 ? 's' : ''} applied.`);
+    SNAP = clone(D);
+    const x = PUB.row && LIB.shows.find((s) => s.id === PUB.row);
+    if (x) { if (PUB.ch.show) { x.cms = D.cms; x.tabii = D.tabii === 'On tabii'; } x.pubs = { langs: Object.fromEntries(LANGS.map(([c]) => [c, D.langs[c].status])), cb: clone(D.cbStat) }; }
+    render(); pubClose(); toast(`${n} publishing change${n > 1 ? 's' : ''} applied.`);
+  }
+
+  // ---------- Quick save: Save changes penceresi ----------
+  // Save'e basınca son kayıttan beri değişenler sekme sekme listelenir. Save değişenleri Draft olarak kaydeder;
+  // Save and publish changes sadece listedekileri yayınlar (show, dil ve ülke durumları birbirinden bağımsız).
+  const QS = { open: {}, ch: null };
+  // Boş metin, boş liste ve false "yok" sayılır; yazıp silmek değişiklik sayılmaz.
+  const clean = (v) => {
+    if (Array.isArray(v)) { const a = v.map(clean); return a.some((x) => x !== undefined) ? a : undefined; }
+    if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) { const c = clean(x); if (c !== undefined) o[k] = c; } return Object.keys(o).length ? o : undefined; }
+    return v === '' || v === false || v == null ? undefined : v;
+  };
+  const same = (a, b) => JSON.stringify(clean(a)) === JSON.stringify(clean(b));
+  const diff = (fields, a = {}, b = {}, media) => [...fields.filter((f) => !same(a[f.k], b[f.k])).map((f) => f.label), ...MEDIA.filter((_, i) => !same(D.media[media + i], SNAP.media[media + i])).map((m) => m[0])];
+  const diffItems = (k) => [...D[k].filter((x) => !same(x, SNAP[k].find((y) => y.id === x.id))), ...SNAP[k].filter((x) => !D[k].some((y) => y.id === x.id))].map((x) => x.name);
+  const changes = () => ({
+    master: diff(MFIELDS, D.m, SNAP.m, 'm:'),
+    languages: CB_LANGS.map(([c, name]) => ({ c, name, what: diff(LFIELDS, D.langs[c].f, SNAP.langs[c].f, `l:${c}:`) })).filter((x) => x.what.length),
+    country: COUNTRIES.map(({ code, name }) => ({ c: code, name, modes: CB_MODES.map(([k, label]) => ({ k, label, what: diff(k === 'Master' ? CFIELDS.Master : CFIELDS.Lang, (D.cb[code] || {})[k], (SNAP.cb[code] || {})[k], `c:${k}:${code}:`) })).filter((m) => m.what.length) })).filter((x) => x.modes.length),
+    episodes: diffItems('episodes'), trailers: diffItems('trailers'),
+    publish: COUNTRIES.filter((c) => ui.pmDirty.has(c.code)).map((c) => c.name),
+  });
+  const listed = (a) => (a.length > 4 ? `${a.slice(0, 3).join(', ')} +${a.length - 3}` : a.join(', '));
+  const qsText = (name, what) => `<span class="ds-qs-text"><b>${E(name)}</b><span>${E(what)}</span></span>`;
+  const qsList = () => TABS.map(([k, name, icon]) => {
+    const v = QS.ch[k]; if (!v.length) return '';
+    const kids = k === 'languages' || k === 'country'; const open = kids && QS.open[k];
+    const inner = `<span class="ds-qs-icon">${TDS.icon(icon, 20)}</span>${qsText(name, kids ? listed(v.map((x) => x.name)) : k === 'master' ? v.join(', ') : listed(v))}`;
+    if (!kids) return `<div class="ds-qs-row">${inner}</div>`;
+    const sub = !open ? '' : v.map((x) => `<div class="ds-qs-row ds-qs-sub"><span class="ds-qs-icon">${k === 'country' ? TDS.flag(x.c, 20) : ''}</span>${qsText(x.name, x.what ? x.what.join(', ') : x.modes.map((m) => `${m.k === 'Master' ? '' : `${m.label}: `}${m.what.join(', ')}`).join(' · '))}</div>`).join('');
+    return `<button type="button" class="ds-qs-row" data-qs="${k}" aria-expanded="${!!open}">${inner}${TDS.icon(open ? 'CaretUp' : 'CaretDown', 16)}</button>${sub}`;
+  }).join('');
+  function qsOpen() {
+    if (!showTitle()) { save(); return; } // başlık yoksa alan hatası gösterilir
+    QS.ch = changes(); QS.open = {};
+    if (!Object.values(QS.ch).some((v) => v.length)) { save(); return; } // yazılıp geri alınmış: gösterecek değişiklik yok
+    // Bölüm, fragman ve takvim değişikliklerinin yayın durumu yok; sadece onlar değiştiyse tek düğme kalır.
+    const can = QS.ch.master.length || QS.ch.languages.length || QS.ch.country.length;
+    const t = document.createElement('div');
+    t.innerHTML = `<div class="ds-modal" data-qsmodal><div class="ds-pub-box ds-qs-box" role="dialog" aria-modal="true" aria-labelledby="ds-qs-title" tabindex="-1">`
+      + `<div class="ds-pub-head ds-qs-head"><h2 id="ds-qs-title">Save changes</h2>${iconBtn('X', 'Close', 'data-act="qsclose"')}</div>`
+      + `<div class="ds-pub-body"><div class="ds-pub-list" data-qslist>${qsList()}</div></div>`
+      + `<div class="ds-pub-foot">${btn('Cancel', 'Ghost', 'Medium', 'data-act="qsclose"')}${can ? btn('Save', 'Secondary', 'Medium', 'data-act="qsdraft"') + btn('Save and publish changes', 'Primary', 'Medium', 'data-act="qspublish"') : btn('Save', 'Primary', 'Medium', 'data-act="qsdraft"')}</div></div></div>`;
+    document.body.appendChild(t.firstElementChild); $('.ds-qs-box').focus();
+  }
+  const qsClose = () => { QS.ch = null; $('[data-qsmodal]')?.remove(); $('.ds-ph-actions [data-act="save"]')?.focus(); };
+  function qsSave(publish) {
+    const ch = QS.ch; const st = publish ? 'Published' : 'Draft'; qsClose();
+    ch.languages.forEach((x) => { D.langs[x.c].status = st; });
+    ch.country.forEach((x) => x.modes.forEach((m) => { D.cbStat[x.c] = D.cbStat[x.c] || {}; D.cbStat[x.c][m.k] = st; }));
+    if (!save(publish) || !publish) return;
+    if (ch.master.length) { D.cms = 'Published'; SNAP.cms = 'Published'; render(); }
+    toast('Changes saved and published.');
   }
 
   // ---------- Çizim ----------
@@ -868,7 +990,7 @@
     const y = window.scrollY;
     $('#ds-main').innerHTML = ui.screen === 'dashboard'
       ? `${topbar()}<div class="ds-body ds-body-one"><main class="ds-content"><div data-view class="ds-stack">${dashboard()}</div></main></div>`
-      : `${topbar()}<div class="ds-body"><main class="ds-content ds-show"><div class="ds-shead">${pageHeader()}${tabsHtml()}</div><div class="ds-sbody">${roBanner()}<div data-view>${viewNow()}</div></div></main>${aside()}</div>`;
+      : `${topbar()}<div class="ds-body ds-body-one"><main class="ds-content ds-show"${RO() ? ' data-ro' : ''}><div class="ds-shead">${pageHeader()}${tabsHtml()}</div><div class="ds-sbody">${roBanner()}<div data-view>${viewNow()}</div></div></main></div>`;
     mountUploads();
     window.scrollTo(0, y);
     document.querySelectorAll('[data-tabs]').forEach((bx) => {
@@ -896,47 +1018,29 @@
   if (document.fonts) document.fonts.ready.then(fitPanels);
   // Yazarken bütün sayfa çizilmez (odak kaybolmasın); sadece sayaç, rozet ve özet bölgeleri yenilenir.
   function refresh() {
-    const swap = (sel, html) => { const el = $(sel); if (!el) return; const t = document.createElement('div'); t.innerHTML = html; const n = t.firstElementChild; if (!n) return; if (el.style.height) n.style.height = el.style.height; el.replaceWith(n); };
-    swap('[data-r="ph"]', phDesc());
+    const swap = (sel, html) => { const el = $(sel); if (!el) return; const t = document.createElement('div'); t.innerHTML = html; const n = t.firstElementChild; if (!n) return; if (el.style.height) n.style.height = el.style.height; if (!n.isEqualNode(el)) el.replaceWith(n); };
+    swap('[data-r="ph"]', phId());
     swap('[data-r="nav"]', navHtml());
     swap('[data-r="langs"]', langList());
-    const a = $('.ds-aside'); if (a && !a.contains(document.activeElement)) { const t = document.createElement('div'); t.innerHTML = aside(); a.replaceWith(t.firstElementChild); }
-    // Odak sağ paneldeyse panel yeniden çizilmez; Save düğmesinin durumu yine de güncellenir.
-    const sv = $('.ds-aside [data-act="save"]'); if (sv && sv.disabled === hasChanges()) sv.outerHTML = btn('Save', 'Primary', 'Medium', 'data-act="save"', { State: hasChanges() ? 'Live' : 'Disabled' });
+    const sv = $('.ds-ph-actions [data-act="save"]'); if (sv && sv.disabled === hasChanges()) sv.outerHTML = saveBtn();
     SECTIONS.forEach((s) => swap(`[data-r="head-${s.id}"]`, secHead(s)));
     const mh = $('[data-r="media-head"]'); if (mh) swap('[data-r="media-head"]', mediaHead(mh.dataset.scope));
     if (ui.tab === 'languages') swap('[data-r="lang-head"]', langHead());
-    if (ui.tab === 'country') { swap('[data-r="cblist"]', cbList()); swap('[data-r="cbfilter"]', cbFilterTabs()); }
+    if (ui.tab === 'country') { swap('[data-r="cblist"]', cbList()); swap('[data-r="cbreset"]', cbResetBtn()); }
     paintTabBadges();
     fitPanels();
   }
 
   // ---------- Kaydedilmemiş değişiklikler ----------
-  // Son kayda (SNAP) göre: Master'da değişen alan sayısı, Localization'da değişen dil, Country Overrides'ta değişen ülke.
-  // Boş metin, boş liste ve false "yok" sayılır; yazıp silmek değişiklik sayılmaz.
-  const clean = (v) => {
-    if (Array.isArray(v)) { const a = v.map(clean); return a.length ? a : undefined; }
-    if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) { const c = clean(x); if (c !== undefined) o[k] = c; } return Object.keys(o).length ? o : undefined; }
-    return v === '' || v === false || v == null ? undefined : v;
-  };
-  const same = (a, b) => JSON.stringify(clean(a)) === JSON.stringify(clean(b));
-  const mediaChanged = (test) => Object.keys({ ...D.media, ...SNAP.media }).some((k) => test(k.split(':')) && !same(D.media[k], SNAP.media[k]));
-  const CHANGES = {
-    master: () => MFIELDS.filter((f) => !same(D.m[f.k], SNAP.m[f.k])).length + MEDIA.filter((_, i) => !same(D.media[`m:${i}`], SNAP.media[`m:${i}`])).length,
-    languages: () => CB_LANGS.filter(([c]) => !same(D.langs[c], SNAP.langs[c]) || mediaChanged((p) => p[0] === 'l' && p[1] === c)).length,
-    country: () => COUNTRIES.filter((c) => !same(D.cb[c.code], SNAP.cb[c.code]) || !same(D.cbStat[c.code], SNAP.cbStat[c.code]) || mediaChanged((p) => p[0] === 'c' && p[2] === c.code)).length,
-  };
   const hasChanges = () => ui.dirty || ui.pmDirty.size > 0;
-  // Sekmelerin yanında sayı (Badge Count); sekmeler yeniden çizilmeden güncellenir, gösterge yeni genişliğe oturur.
+  // Country Overrides sekmesinin yanındaki sayı: override'ı olan ülkeler (soldaki Overrides sekmesiyle aynı). Save'den sonra değişir.
+  const overrideCount = () => COUNTRIES.filter((c) => cbEdited(c.code)).length;
   function paintTabBadges() {
     const r = $('[data-tabs="main"] .tds-tabs'); if (!r || ui.screen !== 'show') return;
-    r.querySelectorAll('[role="tab"]').forEach((b, i) => {
-      const f = CHANGES[TABS[i][0]]; const n = f && !b.disabled ? f() : 0; let bd = b.querySelector('.tds-badge-count');
-      if (!n) { if (bd) bd.remove(); return; }
-      const html = R('badge-count', { Tone: 'Strong', Count: String(n) });
-      if (bd) bd.outerHTML = html; else b.insertAdjacentHTML('beforeend', html);
-      b.querySelector('.tds-badge-count').setAttribute('aria-label', `${n} unsaved change${n > 1 ? 's' : ''}`);
-    });
+    const b = r.querySelectorAll('[role="tab"]')[TABS.findIndex(([k]) => k === 'country')]; const n = overrideCount();
+    const old = b.querySelector('.tds-badge-count'); if ((old ? old.textContent : '') === (n ? String(n) : '')) return; // aynıysa dokunma: yazarken titremesin
+    old?.remove();
+    if (n) { b.insertAdjacentHTML('beforeend', R('badge-count', { Tone: 'Neutral', Count: String(n) })); b.querySelector('.tds-badge-count').setAttribute('aria-label', `${n} ${n > 1 ? 'countries' : 'country'} with overrides`); }
     const ind = r.querySelector(':scope > .tds-tabs-indicator'); const sel = r.querySelector('[aria-selected="true"]');
     if (ind && sel) { ind.style.transform = `translateX(${sel.offsetLeft}px)`; ind.style.width = `${sel.offsetWidth}px`; }
   }
@@ -951,12 +1055,14 @@
     else if (scope === 'r') { D.m[a][b][path.split(':')[3]] = value; }
     else if (scope === 'c') {
       const mode = cbModeKey();
+      if (CFIELDS.Master.some((f) => f.k === a && f.type === 'select') && value === cbDefault(a)) value = '';
       cbTargets().forEach((code) => {
         D.cb[code] = D.cb[code] || {}; D.cb[code][mode] = D.cb[code][mode] || {}; D.cb[code][mode][a] = value;
-        if (mode !== 'Master') { D.cbStat[code] = D.cbStat[code] || {}; D.cbStat[code][mode] = 'Draft'; }
+        D.cbStat[code] = D.cbStat[code] || {}; D.cbStat[code][mode] = 'Draft';
       });
     }
-    touch(); refresh();
+    touch(); if (scope === 'c' && !cbTargets().some(cbUnsaved)) cbRestore(); // elle eski haline döndüyse değişiklik sayılmaz
+    refresh();
   }
 
   // ---------- Kaydet / iptal / yayın ----------
@@ -966,11 +1072,15 @@
     if (first) { D.saved = true; D.pg = `PG00000${Math.floor(10000 + Math.random() * 89999)}`; D.created = Date.now(); D.cms = 'Draft'; if (!D.episodes.length) demoLists(D, showTitle()); }
     ui.dirty = false; ui.savedAt = Date.now(); ui.pmDirty.clear(); ui.titleError = false;
     SNAP = clone(D);
+    ui.cbSel.clear(); // kaydedince ülke seçimi sıfırlanır
     render();
     if (!silent) toast(first ? 'Show saved as Draft. Localization, Country Overrides, Episodes, Trailers and Schedule are now open.' : 'Changes saved.');
     return true;
   }
-  function resetUi() { ui.tab = 'master'; ui.section = 'primary'; ui.titleError = false; ui.dirty = false; ui.pmDirty.clear(); ui.pmSel = new Set(); ui.pmModal = false; pmFillForm(); [ui.tables.episodes, ui.tables.trailers].forEach((t) => { t.sel.clear(); t.page = 1; t.q = ''; t.season = 'All seasons'; }); }
+  function resetUi() { if (ui.commentsOpen) closeComments(); ui.commentDraft = ''; ui.tab = 'master'; ui.section = 'primary'; ui.titleError = false; ui.dirty = false; ui.pmDirty.clear(); ui.pmSel = new Set(); ui.pmModal = false; pmFillForm();
+    // Country Overrides: bütün kıtalar kapalı ve hiçbir ülke seçili olmadan açılır.
+    ui.cbSel = new Set(); ui.cbOpen = {}; ui.cbTab = 'master'; ui.cbFilter = 'all'; ui.cbSearch = '';
+    [ui.tables.episodes, ui.tables.trailers].forEach((t) => { t.sel.clear(); t.page = 1; t.q = ''; t.season = 'All seasons'; }); }
 
   // Üç nokta menüsündeki Delete: Show'u siler (kaydedilmemişse vazgeçer) ve listeye döner.
   function cmsAction(v) {
@@ -980,6 +1090,7 @@
   // ---------- Olaylar ----------
   document.addEventListener('input', (e) => {
     const t = e.target;
+    if (t.matches('[data-comment]')) { ui.commentDraft = t.value; return; } // panel kapansa da yarım yorum kaybolmaz
     if (t.matches('[data-f]')) { setVal(t.dataset.f, t.value); return; }
     if (t.matches('[data-cbsearch]')) { ui.cbSearch = t.value; refresh(); return; }
     if (t.matches('[data-tsearch]')) { const k = t.dataset.tsearch; ui.tables[k].q = t.value; ui.tables[k].page = 1; const v = $('[data-view]'); v.innerHTML = viewNow(); const f = $(`[data-tsearch="${k}"]`); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; }
@@ -998,6 +1109,7 @@
       const k = t.dataset.table; const S = rowsOf(k); const it = S[k].find((x) => x.id === t.dataset.row);
       const dirty = () => { if (k !== 'shows') ui.dirty = true; };
       if (v === 'edit' && k === 'shows') openShow(it.id);
+      else if (v === 'managepub') { loadShow(it.id); pubOpen(); PUB.row = it.id; }
       else if (v === 'edit') toast(`Editing ${k === 'episodes' ? 'an episode' : 'a trailer'} isn't part of this demo.`);
       else if (v === 'publish' || v === 'unpublish') { it.cms = v === 'publish' ? 'Published' : 'Unpublished'; if (v === 'unpublish') it.tabii = false; dirty(); render(); toast(`${it.name} is now ${it.cms}.`); }
       else if (v === 'delete') confirmBox(`Delete ${it.name}?`, k === 'shows' ? 'The show is removed from the library.' : 'It is removed from this show. You can undo it with Cancel before saving.', 'Delete', () => { S[k] = S[k].filter((x) => x !== it); ui.tables[k].sel.delete(it.id); dirty(); render(); toast(`${it.name} deleted.`); }, true);
@@ -1059,7 +1171,7 @@
       const ind0 = box && box.querySelector('.tds-tabs-indicator'); if (ind0) ui.indFrom = { [box.dataset.tabs]: { t: ind0.style.transform, w: ind0.style.width } };
       if (box && box.dataset.tabs === 'main') { ui.tab = TABS[i - 1][0]; if (ui.tab === 'publish') { ui.pmModal = false; ui.pmSel = new Set(pmSetup() ? COUNTRIES.map((c) => c.code) : []); pmFillForm(); } setTimeout(render); return; }
       if (box && box.dataset.tabs === 'pub') { PUB.tab = i === 1 ? 'loc' : 'cty'; setTimeout(drawPub); return; }
-      if (box && box.dataset.tabs === 'aside') { ui.asideTab = i === 1 ? 'general' : 'comments'; setTimeout(render); return; }
+
       if (box && box.dataset.tabs === 'cbtab') { ui.cbTab = i === 1 ? 'master' : 'lang'; setTimeout(render); return; }
       if (box && box.dataset.tabs === 'cbfilter') { ui.cbFilter = i === 1 ? 'all' : 'edited'; setTimeout(render); return; }
       if (box && box.dataset.tabs === 'pmfilter') { ui.pmFilter = ['all', 'sch', 'unsch'][i - 1]; setTimeout(render); return; }
@@ -1088,6 +1200,8 @@
     // Schedule
     if (t.matches('[data-pmmodal]')) { ui.pmModal = false; render(); return; }
     if (t.matches('[data-pubmodal]')) { pubClose(); return; }
+    if (t.matches('[data-qsmodal]')) { qsClose(); return; }
+    const qs = t.closest('[data-qs]'); if (qs) { const k = qs.dataset.qs; QS.open[k] = !QS.open[k]; $('[data-qslist]').innerHTML = qsList(); $(`[data-qs="${k}"]`).focus(); return; }
     const pcty = t.closest('[data-pubcty]'); if (pcty) { PUB.cbOpen[pcty.dataset.pubcty] = !PUB.cbOpen[pcty.dataset.pubcty]; drawPub(); return; }
     const psort = t.closest('[data-pmsort]'); if (psort) { const k = psort.dataset.pmsort; const nx = { None: 'Ascending', Ascending: 'Descending', Descending: 'None' }; ui.pmSort = { k, dir: nx[ui.pmSort.k === k ? ui.pmSort.dir : 'None'] }; render(); return; }
     const ps = t.closest('[data-pmsel]'); if (ps) { const c = ps.dataset.pmsel; ui.pmSel.has(c) ? ui.pmSel.delete(c) : ui.pmSel.add(c); pmFillForm(); render(); return; }
@@ -1095,9 +1209,13 @@
     const pa = t.closest('[data-pmall]'); if (pa) { const on = ui.pmSel.size !== COUNTRIES.length; ui.pmSel = new Set(on ? COUNTRIES.map((c) => c.code) : []); pmFillForm(); render(); return; }
     const po = t.closest('[data-pmopen]'); if (po) { ui.pmOpen[po.dataset.pmopen] = !ui.pmOpen[po.dataset.pmopen]; render(); return; }
     const pc = t.closest('[data-pmcheck]'); if (pc) { const k = pc.dataset.pmcheck; ui.pmForm[k] = !ui.pmForm[k]; if (k === 'same' && ui.pmForm.same) ui.pmForm.a = ui.pmForm.s; redrawPmCard(); return; }
+    const rt = t.closest('[data-reply-to]'); if (rt) { setReply(rt.dataset.replyTo); return; }
     const act = t.closest('[data-act]'); if (!act) return;
     const a = act.dataset.act;
-    if (a === 'save') save();
+    if (a === 'save') qsOpen();
+    else if (a === 'qsclose') qsClose();
+    else if (a === 'qsdraft') qsSave(false);
+    else if (a === 'qspublish') qsSave(true);
     else if (a === 'pubopen') pubOpen();
     else if (a === 'pubclose') pubClose();
     else if (a === 'pubapply') pubApply();
@@ -1111,8 +1229,16 @@
     else if (a === 'create') { D = blank(); SNAP = clone(D); resetUi(); go('show'); }
     else if (a === 'filters' || a === 'sort') toast(`${a === 'filters' ? 'Filters' : 'Sort'} isn't part of this demo.`);
     else if (a === 'sbtoggle') sbToggle();
-    else if (a === 'comment') { const f = $('[data-comment]'); if (!f.value.trim()) { toast('Write a comment first.', 'error'); return; } D.comments.push({ who: 'Ayşe Çavdar', when: Date.now(), text: f.value.trim() }); render(); }
-    else if (a === 'cbreset') { cbTargets().forEach((c) => { if (D.cb[c]) delete D.cb[c][cbModeKey()]; MEDIA.forEach((_, i) => delete D.media[`c:${cbModeKey()}:${c}:${i}`]); }); touch(); render(); toast('Changes of the selected countries reset.'); }
+    else if (a === 'comment') {
+      const f = $('[data-comment]'); if (!f.value.trim()) { f.focus(); return; }
+      const id = `c${Date.now()}`; D.comments.push({ id, parent: ui.replyTo || undefined, who: ME, when: Date.now(), text: f.value.trim() }); SNAP.comments = clone(D.comments);
+      ui.commentDraft = ''; f.value = ''; setReply(null);
+      $('.ds-comments-list').innerHTML = commentsList(); $(`[data-reply-to="${id}"]`).closest('.ds-cmt').scrollIntoView({ block: 'nearest' }); $('[data-r="comments"]').outerHTML = commentsBtn();
+    }
+    else if (a === 'comments') { if (ui.commentsOpen) closeComments(true); else openComments(); }
+    else if (a === 'commentsclose') closeComments(true);
+    else if (a === 'replycancel') setReply(null);
+    else if (a === 'cbreset') cbReset();
     else if (a === 'pmopen') { if (!ui.pmSel.size) return; pmFillForm(); ui.pmModal = true; render(); }
     else if (a === 'pmcancel') { ui.pmModal = false; render(); }
     else if (a === 'pmapply') {
@@ -1153,6 +1279,9 @@
   document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); sbToggle(); return; }
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.matches && e.target.matches('[data-comment]')) { e.preventDefault(); $('.ds-comments [data-act="comment"]').click(); return; }
+    if (e.key === 'Escape' && ui.commentsOpen && !PUB.open && !document.querySelector('.tds-popover')) { if (ui.replyTo) setReply(null); else closeComments(true); return; }
+    if (e.key === 'Escape' && QS.ch) { qsClose(); return; }
     if (e.key === 'Escape' && PUB.open && !document.querySelector('.tds-popover')) { pubClose(); return; }
     if (e.key === 'Escape' && ui.pmModal && !$('.ds-cal-pop')) { ui.pmModal = false; render(); return; }
     if (e.key === 'Escape' && $('.ds-cal-pop') && !document.querySelector('.tds-popover')) { closeCal(); return; }
@@ -1246,5 +1375,5 @@
   }
   if (store.get() === GATE) render(); else gate(false);
   // "last saved … ago" yazısı dakikada bir yenilenir.
-  setInterval(() => { if (!document.activeElement || !document.activeElement.closest('.ds-aside')) refresh(); }, 60000);
+  setInterval(refresh, 60000);
 })();

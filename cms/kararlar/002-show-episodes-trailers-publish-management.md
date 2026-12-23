@@ -21,7 +21,7 @@ Bugünkü sistemde ([moduller/show.md](../moduller/show.md) → "Düzenleme akı
 
 ## Karar (öneri)
 
-**Final yön** (2026-11-24, Mücahit ve Merve). Figma: Playground → **Revizeler**, "Episodes - Final", "Trailers - Final", "Publish Management - Final". Aşağıdaki "Show Test" maddeleri bunun öncesindeki öneridir.
+**Final yön** (2026-11-24, Mücahit ve Merve). Figma: Playground dosyası, Area 1 → **Revizeler**, "Episodes - Final", "Trailers - Final", "Publish Management - Final". Aşağıdaki "Show Test" maddeleri bunun öncesindeki öneridir.
 
 - **Episodes:** Merve'nin ekranı temel. Bölüm numarası kısa yazılır (S01 · E01). New episode ve bölümün kendi sekmeleri şimdilik yok; sonra düşünülecek.
 - **Bulk Import** tablonun kartı içinde, araç çubuğunda (Filters'ın yanında) kalıyor. Neden: seçime bağlı olmayan, bütün tabloyu ilgilendiren işlemler tablo araç çubuğunda durur; seçime bağlı işlemler (Bulk Actions) sadece satır seçilince çıkar (PatternFly, Maersk). Staging'de Bulk Import tablonun üstünde, Create Video'nun yanında.
@@ -33,7 +33,7 @@ Bugünkü sistemde ([moduller/show.md](../moduller/show.md) → "Düzenleme akı
   - Tarihler **Apply'a basınca** uygulanır; otomatik kayıt yok.
   - Scheduled countries tablosu: onay kutusu, bayrak + ülke + saat dilimi, Start, Air, End, Window (Live, Scheduled).
 
-Figma: Playground → **Show Test** bölümü. Hepsi güncel Master ekranından türetildi; Show'un sekmeleri ve sağ paneli her ekranda aynı kalıyor.
+Figma: Playground dosyası, Area 1 → **Show Test** bölümü. Hepsi güncel Master ekranından türetildi; Show'un sekmeleri ve sağ paneli her ekranda aynı kalıyor.
 
 **Episodes** ("DS · Web 1440 · Episodes")
 

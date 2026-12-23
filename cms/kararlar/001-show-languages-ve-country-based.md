@@ -28,11 +28,11 @@ Bugünkü sistemde ([moduller/show.md](../moduller/show.md)):
 
 ## Karar (öneri)
 
-Seçenek 2. Güncel hali Playground → **Show Test** bölümünde (revizyonlar [002](002-show-episodes-trailers-publish-management.md)'de). İlk hali Playground → **Create Show** bölümünde iki yeni ekran, "DS · Web 1440 · Languages · v2" ve "DS · Web 1440 · Country Based · v2". İkisi de güncel Master ekranından ("DS · Web 1440") türetildi.
+Seçenek 2. Güncel hali Playground dosyası, Area 1 → **Show Test** bölümünde (revizyonlar [002](002-show-episodes-trailers-publish-management.md)'de). İlk hali Playground dosyası, Area 1 → **Create Show** bölümünde iki yeni ekran, "DS · Web 1440 · Languages · v2" ve "DS · Web 1440 · Country Based · v2". İkisi de güncel Master ekranından ("DS · Web 1440") türetildi.
 
 **Languages: final yön** (2026-11-24, Mücahit ve Merve)
 
-Figma: Playground → **Revizeler** bölümü, "Languages - Final". Merve'nin ekranı temel alındı; aşağıdaki "Languages" maddeleri bunun öncesindeki öneridir.
+Figma: Playground dosyası, Area 1 → **Revizeler** bölümü, "Languages - Final". Merve'nin ekranı temel alındı; aşağıdaki "Languages" maddeleri bunun öncesindeki öneridir.
 
 - **Dilin durumu sol panelden değiştirilir.** Her dil satırının altında tıklanabilir bir durum etiketi (Status, Interactive) var: Published, Unpublished, Draft. Dil başlığında ayrı Publish butonu yok, çünkü sağ panelde zaten genel bir Publish/Unpublish butonu var; iki buton kafa karıştırıyordu.
 - Düzenlenip bırakılan dil otomatik olarak **Draft** kalır.
@@ -43,7 +43,7 @@ Figma: Playground → **Revizeler** bölümü, "Languages - Final". Merve'nin ek
 
 **Country Based: final yön** (2026-11-24, Mücahit ve Merve)
 
-Figma: Playground → **Revizeler**, "Country Based - Final" ve "Country Based - Languages - Final". Bizim ekran temel alındı.
+Figma: Playground dosyası, Area 1 → **Revizeler**, "Country Based - Final" ve "Country Based - Languages - Final". Bizim ekran temel alındı.
 
 - Çoklu ülke seçimi, "Mixed" alanlar ve alan altı mesajları kalıyor.
 - Alanlar **alt alta**, tek sütun.

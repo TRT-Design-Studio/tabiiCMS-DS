@@ -1,5 +1,5 @@
 {
   "title": "Stepper",
   "figmaPage": "↪︎ Stepper",
-  "components": ["section-nav-item", "step-icon", "button"]
+  "components": ["section-nav-item", "step-icon", "status", "button"]
 }

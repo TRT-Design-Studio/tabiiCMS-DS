@@ -408,8 +408,12 @@ body { background: var(--bg-surface); color: var(--text-primary); font: var(--te
 .tds-step-icon[data-status="error"] { color: var(--feedback-danger-text); }
 
 /* section-nav-item: components/section-nav-item/spec.md */
-.tds-section-nav-item { display: flex; align-items: center; box-sizing: border-box; width: 240px; height: 40px; padding: var(--spacing-2-5) var(--spacing-3); gap: var(--spacing-2-5); margin: 0; border: 0; border-radius: var(--rounded-lg); font: var(--text-sm-medium); text-align: left; cursor: pointer; transition: var(--tds-transition); }
+.tds-section-nav-item { display: flex; align-items: flex-start; box-sizing: border-box; width: 240px; min-height: 40px; padding: var(--spacing-2-5) var(--spacing-3); gap: var(--spacing-2-5); margin: 0; border: 0; border-radius: var(--rounded-lg); font: var(--text-sm-medium); text-align: left; cursor: pointer; transition: var(--tds-transition); }
 .tds-section-nav-item:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
+.tds-section-nav-step { display: flex; align-items: center; height: 20px; }
+.tds-section-nav-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-2); }
+.tds-section-nav-header { display: flex; align-items: center; gap: var(--spacing-2-5); }
+.tds-section-nav-content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2); }
 .tds-section-nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tds-section-nav-counter { font: var(--text-xs-regular); color: var(--text-tertiary); white-space: nowrap; }
 .tds-section-nav { display: flex; flex-direction: column; gap: var(--spacing-1); }
@@ -421,6 +425,45 @@ body { background: var(--bg-surface); color: var(--text-primary); font: var(--te
 .tds-section-nav-item[data-status="complete"]:hover:not([data-state]), .tds-section-nav-item[data-status="complete"][data-state="hover"] { background: var(--bg-interactive-hover); box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-secondary); }
 .tds-section-nav-item[data-status="error"] { background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-secondary); }
 .tds-section-nav-item[data-status="error"]:hover:not([data-state]), .tds-section-nav-item[data-status="error"][data-state="hover"] { background: var(--bg-interactive-hover); box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-secondary); }
+
+/* badge-dot: components/badge-dot/spec.md */
+.tds-badge-dot { display: inline-block; flex: none; border-radius: var(--rounded-full); }
+.tds-badge-dot[data-size="small"] { width: 6px; height: 6px; }
+.tds-badge-dot[data-size="medium"] { width: 8px; height: 8px; }
+.tds-badge-dot[data-tone="neutral"] { background: var(--feedback-neutral-dot); }
+.tds-badge-dot[data-tone="strong"] { background: var(--bg-inverse); }
+.tds-badge-dot[data-tone="info"] { background: var(--feedback-info-dot); }
+.tds-badge-dot[data-tone="success"] { background: var(--feedback-success-dot); }
+.tds-badge-dot[data-tone="warning"] { background: var(--feedback-warning-dot); }
+.tds-badge-dot[data-tone="danger"] { background: var(--feedback-danger-dot); }
+
+/* menu-item: components/menu-item/spec.md */
+.tds-menu-item { display: flex; align-items: center; box-sizing: border-box; width: 100%; min-height: 32px; padding: var(--spacing-1-5) var(--spacing-2); gap: var(--spacing-2); border-radius: var(--rounded-md); font: var(--text-sm-regular); border: 0; margin: 0; background: transparent; text-align: left; cursor: pointer; outline: none; transition: var(--tds-transition); }
+.tds-menu-item .tds-icon { transition: color var(--tds-motion-duration) var(--tds-motion-easing); }
+.tds-menu-item-leading { display: inline-flex; flex: none; align-items: center; }
+.tds-menu-item .tds-icon { font-size: 16px; }
+.tds-menu-item-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tds-menu-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tds-menu-item-desc, .tds-menu-item-trailing { font: var(--text-xs-regular); color: var(--text-tertiary); }
+.tds-menu-item .tds-icon[data-part="leading-icon"] { color: var(--text-primary); width: 16px; height: 16px; font-size: 16px; }
+.tds-menu-item .tds-icon[data-part="submenu"] { color: var(--text-secondary); width: 16px; height: 16px; font-size: 16px; }
+.tds-menu-item[data-destructive="true"] .tds-icon[data-part="leading-icon"] { color: var(--feedback-danger-text); width: 16px; height: 16px; font-size: 16px; }
+.tds-menu-item:not([data-destructive="true"]) { color: var(--text-primary); }
+.tds-menu-item:not([data-destructive="true"]):hover:not([aria-disabled="true"]):not([data-state]), .tds-menu-item:not([data-destructive="true"])[data-state="hover"] { background: var(--bg-interactive-hover); color: var(--text-primary); }
+.tds-menu-item:not([data-destructive="true"]):focus-visible, .tds-menu-item:not([data-destructive="true"])[data-state="focused"] { background: var(--bg-interactive-hover); box-shadow: inset 0 0 0 2px var(--border-focus); color: var(--text-primary); }
+.tds-menu-item:not([data-destructive="true"])[data-state="selected"] { background: var(--bg-interactive-selected); color: var(--text-primary); }
+.tds-menu-item:not([data-destructive="true"])[data-state="selected"] .tds-menu-item-label { font: var(--text-sm-medium); }
+.tds-menu-item:not([data-destructive="true"])[data-state="disabled"] { opacity: var(--opacity-50); cursor: not-allowed; }
+.tds-menu-item[data-destructive="true"] { color: var(--feedback-danger-text); }
+.tds-menu-item[data-destructive="true"]:hover:not([aria-disabled="true"]):not([data-state]), .tds-menu-item[data-destructive="true"][data-state="hover"] { background: var(--feedback-danger-bg); color: var(--feedback-danger-text); }
+.tds-menu-item[data-destructive="true"]:focus-visible, .tds-menu-item[data-destructive="true"][data-state="focused"] { background: var(--feedback-danger-bg); box-shadow: inset 0 0 0 2px var(--border-focus); color: var(--feedback-danger-text); }
+
+/* menu-group-label: components/menu-group-label/spec.md */
+.tds-menu-group-label { box-sizing: border-box; min-height: 28px; padding: var(--spacing-2) var(--spacing-2) var(--spacing-1); font: var(--text-xs-medium); color: var(--text-tertiary); }
+
+/* menu-separator: components/menu-separator/spec.md */
+.tds-menu-separator { box-sizing: border-box; height: 9px; padding: var(--spacing-1) var(--spacing-0); }
+.tds-menu-separator::after { content: ""; display: block; height: 1px; background: var(--border-subtle); }
 
 /* badge-count: components/badge-count/spec.md */
 .tds-badge-count { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: var(--spacing-0-5) var(--spacing-1-5); border-radius: var(--rounded-full); font: var(--text-xs-medium); }
@@ -463,13 +506,50 @@ body { background: var(--bg-surface); color: var(--text-primary); font: var(--te
 .tds-button[data-variant="link"] .tds-button-label { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent; transition: text-decoration-color 120ms ease-out; }
 .tds-button[data-variant="link"]:hover:not(:disabled):not([data-state]) .tds-button-label, .tds-button[data-variant="link"][data-state="hover"] .tds-button-label { text-decoration-color: currentColor; }
 
+/* menu: components/menu/spec.md */
+.tds-menu { box-sizing: border-box; width: 240px; padding: var(--spacing-1); border-radius: var(--rounded-lg); background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--border-default), var(--shadow-lg); display: flex; flex-direction: column; color: var(--text-primary); }
+.tds-menu-status { display: flex; flex-direction: column; }
+.tds-menu-status-title { font: var(--text-sm-medium); color: var(--text-primary); }
+.tds-menu-status-desc { font: var(--text-xs-regular); color: var(--text-tertiary); }
+.tds-menu-hint { font: var(--text-sm-regular); color: var(--text-tertiary); }
+.tds-menu-skeleton { height: 12px; border-radius: var(--rounded-sm); background: var(--bg-interactive-pressed); }
+.tds-menu-skeleton { background: linear-gradient(90deg, var(--bg-interactive-pressed) 0%, var(--bg-interactive-hover) 50%, var(--bg-interactive-pressed) 100%) 0 0 / 200% 100%, var(--bg-interactive-pressed); animation: tds-skeleton-shimmer 1500ms ease-in-out infinite; }
+.tds-menu-skeleton:nth-child(2) { animation-delay: 150ms; }
+.tds-menu-skeleton:nth-child(3) { animation-delay: 300ms; }
+@keyframes tds-skeleton-shimmer { from { background-position: 100% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .tds-menu-skeleton { animation: none; background: var(--bg-interactive-pressed); } }
+.tds-menu[data-state="loading"] .tds-menu-status { padding: var(--spacing-3) var(--spacing-3); gap: var(--spacing-2); }
+.tds-menu[data-state="no-results"] .tds-menu-status { padding: var(--spacing-3) var(--spacing-3); gap: var(--spacing-1); }
+.tds-menu[data-state="error"] .tds-menu-status { padding: var(--spacing-4) var(--spacing-3); gap: var(--spacing-2); align-items: center; text-align: center; }
+.tds-menu[data-state="error"] .tds-menu-status .tds-icon { font-size: 20px; color: var(--feedback-danger-text); }
+.tds-menu[data-state="hint"] .tds-menu-status { padding: var(--spacing-3) var(--spacing-3); gap: var(--spacing-1); }
+
+/* status: components/status/spec.md */
+.tds-status { display: inline-flex; align-items: center; box-sizing: border-box; border: 0; margin: 0; border-radius: var(--rounded-full); white-space: nowrap; transition: var(--tds-transition); }
+button.tds-status { cursor: pointer; }
+.tds-status:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
+.tds-status[data-size="small"] { height: 20px; padding: var(--spacing-0-5) var(--spacing-2); gap: var(--spacing-1); font: var(--text-xs-medium); }
+.tds-status[data-size="small"] .tds-icon { font-size: 12px; }
+.tds-status[data-size="medium"] { height: 28px; padding: var(--spacing-1) var(--spacing-2-5); gap: var(--spacing-1-5); font: var(--text-sm-medium); }
+.tds-status[data-size="medium"] .tds-icon { font-size: 14px; }
+.tds-status[data-tone="neutral"] { background: var(--feedback-neutral-bg); color: var(--feedback-neutral-text); box-shadow: inset 0 0 0 1px var(--feedback-neutral-border), inset 0 0 0 999px transparent; }
+button.tds-status[data-tone="neutral"]:hover:not([data-state]), .tds-status[data-tone="neutral"][data-state="hover"] { box-shadow: inset 0 0 0 1px var(--feedback-neutral-border), inset 0 0 0 999px var(--bg-interactive-hover); }
+.tds-status[data-tone="info"] { background: var(--feedback-info-bg); color: var(--feedback-info-text); box-shadow: inset 0 0 0 1px var(--feedback-info-border), inset 0 0 0 999px transparent; }
+button.tds-status[data-tone="info"]:hover:not([data-state]), .tds-status[data-tone="info"][data-state="hover"] { box-shadow: inset 0 0 0 1px var(--feedback-info-border), inset 0 0 0 999px var(--bg-interactive-hover); }
+.tds-status[data-tone="success"] { background: var(--feedback-success-bg); color: var(--feedback-success-text); box-shadow: inset 0 0 0 1px var(--feedback-success-border), inset 0 0 0 999px transparent; }
+button.tds-status[data-tone="success"]:hover:not([data-state]), .tds-status[data-tone="success"][data-state="hover"] { box-shadow: inset 0 0 0 1px var(--feedback-success-border), inset 0 0 0 999px var(--bg-interactive-hover); }
+.tds-status[data-tone="warning"] { background: var(--feedback-warning-bg); color: var(--feedback-warning-text); box-shadow: inset 0 0 0 1px var(--feedback-warning-border), inset 0 0 0 999px transparent; }
+button.tds-status[data-tone="warning"]:hover:not([data-state]), .tds-status[data-tone="warning"][data-state="hover"] { box-shadow: inset 0 0 0 1px var(--feedback-warning-border), inset 0 0 0 999px var(--bg-interactive-hover); }
+.tds-status[data-tone="danger"] { background: var(--feedback-danger-bg); color: var(--feedback-danger-text); box-shadow: inset 0 0 0 1px var(--feedback-danger-border), inset 0 0 0 999px transparent; }
+button.tds-status[data-tone="danger"]:hover:not([data-state]), .tds-status[data-tone="danger"][data-state="hover"] { box-shadow: inset 0 0 0 1px var(--feedback-danger-border), inset 0 0 0 999px var(--bg-interactive-hover); }
+
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 window.TDS_PHOSPHOR = {"Regular":{"Bell":"<path d=\"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z\"/>","CalendarBlank":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"/>","CaretDown":"<path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/>","CaretLeft":"<path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/>","CaretRight":"<path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/>","CaretUp":"<path d=\"M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z\"/>","Check":"<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>","CheckCircle":"<path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>","Circle":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z\"/>","Clock":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/>","Copy":"<path d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z\"/>","DotsThree":"<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/>","FloppyDisk":"<path d=\"M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z\"/>","FolderSimple":"<path d=\"M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z\"/>","Funnel":"<path d=\"M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z\"/>","Gear":"<path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z\"/>","Heart":"<path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/>","Info":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/>","Lock":"<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z\"/>","MagnifyingGlass":"<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>","Minus":"<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z\"/>","Moon":"<path d=\"M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z\"/>","PencilSimple":"<path d=\"M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z\"/>","Plus":"<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>","Question":"<path d=\"M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>","SquaresFour":"<path d=\"M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z\"/>","Star":"<path d=\"M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z\"/>","Sun":"<path d=\"M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z\"/>","Trash":"<path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/>","User":"<path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"/>","Warning":"<path d=\"M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z\"/>","WarningCircle":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/>","X":"<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>"},"Fill":{"CheckCircle":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z\"/>","RadioButton":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm56-88a56,56,0,1,1-56-56A56.06,56.06,0,0,1,184,128Z\"/>","XCircle":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>"}};
-window.TDS_SPEC = {"step-icon":{"Variants":[[{"axis":"Status","values":"Empty, Current, Complete, Error","default (figma)":"Empty"}]],"Sizes":[[{"size":"Default","height":"16","padding h":"0","padding v":"0","gap":"0","radius":"0","text":"—"}]],"States":[[{"status":"Empty","icon":"Circle (Regular)","color":"`text/tertiary`"},{"status":"Current","icon":"RadioButton (Fill)","color":"`text/primary`"},{"status":"Complete","icon":"CheckCircle (Fill)","color":"`feedback/success/text`"},{"status":"Error","icon":"XCircle (Fill)","color":"`feedback/danger/text`"}]]},"section-nav-item":{"Variants":[[{"axis":"Status","values":"Empty, Current, Complete, Error","default (figma)":"Empty"},{"axis":"State","values":"Default, Hover","default (figma)":"Default"}]],"Properties":[[{"property":"Label","type":"Text","default":"Section"},{"property":"Counter","type":"Text","default":"0/4"},{"property":"Show Counter","type":"Boolean","default":"true"}]],"Sizes":[[{"size":"Default","width":"240 (in the set)","height":"40","padding h":"`Spacing/3` (12)","padding v":"`Spacing/2․5` (10)","gap":"`Spacing/2․5` (10)","radius":"`rounded-lg` (8)","text":"`text-sm/medium`"}]],"States":[[{"status":"Empty","state":"Default","background":"`bg/surface`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Empty","state":"Hover","background":"`bg/interactive/hover`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Current","state":"Default","background":"`bg/surface`","border":"`border/selected`","text":"`text/primary`","opacity":""},{"status":"Current","state":"Hover","background":"`bg/interactive/hover`","border":"`border/selected`","text":"`text/primary`","opacity":""},{"status":"Complete","state":"Default","background":"`bg/surface`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Complete","state":"Hover","background":"`bg/interactive/hover`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Error","state":"Default","background":"`bg/surface`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Error","state":"Hover","background":"`bg/interactive/hover`","border":"`border/default`","text":"`text/secondary`","opacity":""}]],"Parts":[[{"part":"Step","kind":"Step Icon (same Status)","size":"16 × 16","fill":"none","shown":"yes"},{"part":"Label","kind":"Text, fills the width","size":"fill × 20","fill":"`text-sm/medium`","shown":"yes"},{"part":"Counter","kind":"Text","size":"hug × 16","fill":"`text-xs/regular` `text/tertiary`","shown":"Show Counter"}]],"Stack":[[{"part":"Sections","layout":"vertical, items fill the width","gap":"`Spacing/1` (4)"}]]},"badge-count":{"Sizes":[[{"height":"20","padding h":"`Spacing/1․5`","padding v":"`Spacing/0․5`","radius":"`rounded-full`","text":"`text-xs/medium`"}]],"Tones":[[{"tone":"Neutral","background":"`feedback/neutral/bg`","text":"`feedback/neutral/text`"},{"tone":"Strong","background":"`bg/inverse`","text":"`text/inverse`"},{"tone":"Info","background":"`feedback/info/bg`","text":"`feedback/info/text`"},{"tone":"Danger","background":"`action/danger/default`","text":"`text/on-color`"}]]},"button":{"Variants":[[{"axis":"Variant","values":"Primary, Secondary, Tertiary, Ghost, Danger, Link","default (figma)":"Primary"},{"axis":"Size","values":"XSmall (28), Small (32), Medium (36), Large (40)","default (figma)":"XSmall"},{"axis":"State","values":"Default, Hover, Pressed, Focused, Disabled","default (figma)":"Default"}]],"Sizes":[[{"size":"XSmall","height":"28","padding h":"`Spacing/2․5`","padding v":"`Spacing/1․5`","gap":"`Spacing/1`","radius":"`rounded-md`","text":"`text-xs/medium`","icon":"14"},{"size":"Small","height":"32","padding h":"`Spacing/3`","padding v":"`Spacing/1․5`","gap":"`Spacing/1․5`","radius":"`rounded-md`","text":"`text-sm/medium`","icon":"16"},{"size":"Medium","height":"36","padding h":"`Spacing/3․5`","padding v":"`Spacing/2`","gap":"`Spacing/1․5`","radius":"`rounded-lg`","text":"`text-sm/medium`","icon":"16"},{"size":"Large","height":"40","padding h":"`Spacing/4`","padding v":"`Spacing/2`","gap":"`Spacing/2`","radius":"`rounded-lg`","text":"`text-base/medium`","icon":"20"}]],"States":[[{"variant":"Primary","default":"`action/primary/default`","hover":"`action/primary/hover`","pressed":"`action/primary/pressed`","border":"none","label":"`text/inverse`"},{"variant":"Secondary","default":"`action/secondary/default`","hover":"`action/secondary/hover`","pressed":"`action/secondary/pressed`","border":"`border/default`","label":"`text/primary`"},{"variant":"Tertiary","default":"`action/soft/default`","hover":"`action/soft/hover`","pressed":"`action/soft/pressed`","border":"none","label":"`text/primary`"},{"variant":"Ghost","default":"none","hover":"`bg/interactive/hover`","pressed":"`bg/interactive/pressed`","border":"none","label":"`text/primary`"},{"variant":"Danger","default":"`action/danger/default`","hover":"`action/danger/hover`","pressed":"`action/danger/pressed`","border":"none","label":"`text/on-color`"},{"variant":"Link","default":"none","hover":"none (underline)","pressed":"none","border":"none","label":"`text/primary`"}],[{"state":"Focused","token":"`border/focus`","note":"2 px ring outside"},{"state":"Disabled","token":"`Opacity/opacity-50`","note":"whole button"}]],"Motion":[[{"property":"Duration","value":"120 ms","note":"Fill, border and scale; short enough not to feel slow"},{"property":"Easing","value":"ease-out","note":""},{"property":"Pressed scale","value":"0.98","note":"The button shrinks by 0.1× while pressed"}]]}};
+window.TDS_SPEC = {"step-icon":{"Variants":[[{"axis":"Status","values":"Empty, Current, Complete, Error","default (figma)":"Empty"}]],"Sizes":[[{"size":"Default","height":"16","padding h":"0","padding v":"0","gap":"0","radius":"0","text":"—"}]],"States":[[{"status":"Empty","icon":"Circle (Regular)","color":"`text/tertiary`"},{"status":"Current","icon":"RadioButton (Fill)","color":"`text/primary`"},{"status":"Complete","icon":"CheckCircle (Fill)","color":"`feedback/success/text`"},{"status":"Error","icon":"XCircle (Fill)","color":"`feedback/danger/text`"}]]},"section-nav-item":{"Variants":[[{"axis":"Status","values":"Empty, Current, Complete, Error","default (figma)":"Empty"},{"axis":"State","values":"Default, Hover","default (figma)":"Default"}]],"Properties":[[{"property":"Label","type":"Text","default":"Section"},{"property":"Counter","type":"Text","default":"0/4"},{"property":"Show Step","type":"Boolean","default":"true"},{"property":"Show Counter","type":"Boolean","default":"true"},{"property":"Show Slot","type":"Boolean","default":"false"},{"property":"Content","type":"Slot","default":"Empty"}]],"Sizes":[[{"size":"Default","width":"240 (in the set)","height":"40","padding h":"`Spacing/3` (12)","padding v":"`Spacing/2․5` (10)","gap":"`Spacing/2․5` (10)","radius":"`rounded-lg` (8)","text":"`text-sm/medium`"}]],"States":[[{"status":"Empty","state":"Default","background":"`bg/surface`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Empty","state":"Hover","background":"`bg/interactive/hover`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Current","state":"Default","background":"`bg/surface`","border":"`border/selected`","text":"`text/primary`","opacity":""},{"status":"Current","state":"Hover","background":"`bg/interactive/hover`","border":"`border/selected`","text":"`text/primary`","opacity":""},{"status":"Complete","state":"Default","background":"`bg/surface`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Complete","state":"Hover","background":"`bg/interactive/hover`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Error","state":"Default","background":"`bg/surface`","border":"`border/default`","text":"`text/secondary`","opacity":""},{"status":"Error","state":"Hover","background":"`bg/interactive/hover`","border":"`border/default`","text":"`text/secondary`","opacity":""}]],"Parts":[[{"part":"Step","kind":"Step Icon (same Status), in a 16 × 20 box so it lines up with the label","size":"16 × 20","fill":"none","shown":"Show Step"},{"part":"Body","kind":"Vertical: Header on top, Content under it; fills the width","size":"fill × hug","fill":"none, gap `Spacing/2` (8)","shown":"yes"},{"part":"Label","kind":"Text in the Header row, fills the width","size":"fill × 20","fill":"`text-sm/medium`","shown":"yes"},{"part":"Counter","kind":"Text in the Header row","size":"hug × 16","fill":"`text-xs/regular` `text/tertiary`","shown":"Show Counter"},{"part":"Content","kind":"Slot under the label, lined up with it; vertical, gap `Spacing/2` (8)","size":"fill × hug","fill":"none","shown":"Show Slot"}]],"Stack":[[{"part":"Sections","layout":"vertical, items fill the width","gap":"`Spacing/1` (4)"}]]},"badge-dot":{"Sizes":[[{"size":"Small","diameter":"6"},{"size":"Medium","diameter":"8"}]],"Tones":[[{"tone":"Neutral","fill":"`feedback/neutral/dot`"},{"tone":"Strong","fill":"`bg/inverse`"},{"tone":"Info","fill":"`feedback/info/dot`"},{"tone":"Success","fill":"`feedback/success/dot`"},{"tone":"Warning","fill":"`feedback/warning/dot`"},{"tone":"Danger","fill":"`feedback/danger/dot`"}]]},"menu-item":{"Variants":[[{"axis":"State","values":"Default, Hover, Focused, Selected, Disabled","default":"Default"},{"axis":"Destructive","values":"False, True (Default, Hover, Focused only)","default":"False"}]],"Properties":[[{"property":"Label","type":"Text","default":"Menu item"},{"property":"Show Description / Description","type":"Boolean / Text","default":"false / Description"},{"property":"Leading Icon / Leading Icon Swap","type":"Boolean / Instance swap","default":"false / Copy"},{"property":"Leading Content / Leading","type":"Boolean / Slot","default":"false / empty"},{"property":"Show Trailing Text / Trailing Text","type":"Boolean / Text","default":"false / ⌘D"},{"property":"Submenu","type":"Boolean","default":"false"},{"property":"Trailing Content / Trailing","type":"Boolean / Slot","default":"false / empty"}]],"Sizes":[[{"height":"32 (one line)","padding h":"`Spacing/2` (8)","padding v":"`Spacing/1․5` (6)","gap":"`Spacing/2` (8)","radius":"`rounded-md` (6)","text":"`text-sm/regular`","icon":"16 (`Spacing/4`)"}]],"Icons":[[{"part":"Leading Icon","icon":"Copy (swap)","size":"16","color":"`text/primary`"},{"part":"Submenu","icon":"CaretRight","size":"16","color":"`text/secondary`"},{"part":"Leading Icon (Destructive)","icon":"Trash (swap)","size":"16","color":"`feedback/danger/text`"}]],"States":[[{"state":"Default","fill":"none","border":"none","label":"`text/primary`"},{"state":"Hover","fill":"`bg/interactive/hover`","border":"none","label":"`text/primary`"},{"state":"Focused","fill":"`bg/interactive/hover`","border":"2 px inside `border/focus`","label":"`text/primary`"},{"state":"Selected","fill":"`bg/interactive/selected`","border":"none","label":"`text/primary`, `text-sm/medium`"},{"state":"Disabled","fill":"none","border":"none","label":"50% opacity (`opacity-50`)"},{"state":"Destructive Default","fill":"none","border":"none","label":"`feedback/danger/text`"},{"state":"Destructive Hover","fill":"`feedback/danger/bg`","border":"none","label":"`feedback/danger/text`"},{"state":"Destructive Focused","fill":"`feedback/danger/bg`","border":"2 px inside `border/focus`","label":"`feedback/danger/text`"}]]},"menu-group-label":{"Properties":[[{"property":"Label","type":"Text","default":"Group"}]],"Sizes":[[{"height":"28","padding":"`Spacing/2` (8) top and sides, `Spacing/1` (4) bottom","text":"`text-xs/medium`, `text/tertiary`"}]]},"menu-separator":{"Sizes":[[{"height":"9","padding":"`Spacing/1` (4) top and bottom, `Spacing/0` sides","line":"1 px, `border/subtle`"}]]},"badge-count":{"Sizes":[[{"height":"20","padding h":"`Spacing/1․5`","padding v":"`Spacing/0․5`","radius":"`rounded-full`","text":"`text-xs/medium`"}]],"Tones":[[{"tone":"Neutral","background":"`feedback/neutral/bg`","text":"`feedback/neutral/text`"},{"tone":"Strong","background":"`bg/inverse`","text":"`text/inverse`"},{"tone":"Info","background":"`feedback/info/bg`","text":"`feedback/info/text`"},{"tone":"Danger","background":"`action/danger/default`","text":"`text/on-color`"}]]},"button":{"Variants":[[{"axis":"Variant","values":"Primary, Secondary, Tertiary, Ghost, Danger, Link","default (figma)":"Primary"},{"axis":"Size","values":"XSmall (28), Small (32), Medium (36), Large (40)","default (figma)":"XSmall"},{"axis":"State","values":"Default, Hover, Pressed, Focused, Disabled","default (figma)":"Default"}]],"Sizes":[[{"size":"XSmall","height":"28","padding h":"`Spacing/2․5`","padding v":"`Spacing/1․5`","gap":"`Spacing/1`","radius":"`rounded-md`","text":"`text-xs/medium`","icon":"14"},{"size":"Small","height":"32","padding h":"`Spacing/3`","padding v":"`Spacing/1․5`","gap":"`Spacing/1․5`","radius":"`rounded-md`","text":"`text-sm/medium`","icon":"16"},{"size":"Medium","height":"36","padding h":"`Spacing/3․5`","padding v":"`Spacing/2`","gap":"`Spacing/1․5`","radius":"`rounded-lg`","text":"`text-sm/medium`","icon":"16"},{"size":"Large","height":"40","padding h":"`Spacing/4`","padding v":"`Spacing/2`","gap":"`Spacing/2`","radius":"`rounded-lg`","text":"`text-base/medium`","icon":"20"}]],"States":[[{"variant":"Primary","default":"`action/primary/default`","hover":"`action/primary/hover`","pressed":"`action/primary/pressed`","border":"none","label":"`text/inverse`"},{"variant":"Secondary","default":"`action/secondary/default`","hover":"`action/secondary/hover`","pressed":"`action/secondary/pressed`","border":"`border/default`","label":"`text/primary`"},{"variant":"Tertiary","default":"`action/soft/default`","hover":"`action/soft/hover`","pressed":"`action/soft/pressed`","border":"none","label":"`text/primary`"},{"variant":"Ghost","default":"none","hover":"`bg/interactive/hover`","pressed":"`bg/interactive/pressed`","border":"none","label":"`text/primary`"},{"variant":"Danger","default":"`action/danger/default`","hover":"`action/danger/hover`","pressed":"`action/danger/pressed`","border":"none","label":"`text/on-color`"},{"variant":"Link","default":"none","hover":"none (underline)","pressed":"none","border":"none","label":"`text/primary`"}],[{"state":"Focused","token":"`border/focus`","note":"2 px ring outside"},{"state":"Disabled","token":"`Opacity/opacity-50`","note":"whole button"}]],"Motion":[[{"property":"Duration","value":"120 ms","note":"Fill, border and scale; short enough not to feel slow"},{"property":"Easing","value":"ease-out","note":""},{"property":"Pressed scale","value":"0.98","note":"The button shrinks by 0.1× while pressed"}]]},"menu":{"Variants":[[{"axis":"State","values":"Default, Loading, No Results, Error, Hint","default":"Default"}]],"Properties":[[{"property":"Items","type":"Slot","default":"4 Menu Item"},{"property":"Title","type":"Text (No Results)","default":"No results for \"xyzq\""},{"property":"Description","type":"Text (No Results)","default":"Check the spelling or search by Content ID."}]],"Sizes":[[{"part":"Width","value":"240 px by default; set it to the trigger or the content"},{"part":"Padding","value":"`Spacing/1` (4)"},{"part":"Radius","value":"`rounded-lg` (8)"},{"part":"Border","value":"1 px inside, `border/default`"},{"part":"Background","value":"`bg/raised`"},{"part":"Effect","value":"`Shadow/shadow-lg`"},{"part":"List state content","value":"Padding `Spacing/3` (Error: `Spacing/4` top and bottom), gap `Spacing/1` or `Spacing/2`"}]],"States":[[{"state":"Default","shows":"The Items slot"},{"state":"Loading","shows":"Three skeleton lines, `bg/interactive/pressed`, `rounded-sm`"},{"state":"No Results","shows":"Title `text-sm/medium` `text/primary`, Description `text-xs/regular` `text/tertiary`"},{"state":"Error","shows":"WarningCircle 20 px, title, description, Button Secondary Small \"Try again\""},{"state":"Hint","shows":"One line `text-sm/regular` `text/tertiary`"}],[{"state":"Loading","padding v":"`Spacing/3`","padding h":"`Spacing/3`","gap":"`Spacing/2`","align":"start","icon":"none"},{"state":"No Results","padding v":"`Spacing/3`","padding h":"`Spacing/3`","gap":"`Spacing/1`","align":"start","icon":"none"},{"state":"Error","padding v":"`Spacing/4`","padding h":"`Spacing/3`","gap":"`Spacing/2`","align":"center","icon":"WarningCircle 20, `feedback/danger/text`"},{"state":"Hint","padding v":"`Spacing/3`","padding h":"`Spacing/3`","gap":"`Spacing/1`","align":"start","icon":"none"}]],"Motion":[[{"property":"Animation","value":"Shimmer, left → right, infinite"},{"property":"Duration","value":"1500 ms"},{"property":"Easing","value":"ease-in-out"},{"property":"Base","value":"`bg/interactive/pressed`"},{"property":"Highlight","value":"`bg/interactive/hover`"},{"property":"Stagger","value":"150 ms per line"}]]},"status":{"Variants":[[{"axis":"Tone","values":"Neutral, Info, Success, Warning, Danger","default":"Neutral"},{"axis":"Size","values":"Small (20), Medium (28)","default":"Small"},{"axis":"Interactive","values":"False, True (chevron, opens a menu)","default":"False"},{"axis":"State","values":"Default, Hover (Interactive only)","default":"Default"}]],"Sizes":[[{"size":"Small","height":"20","padding h":"`Spacing/2`","padding v":"`Spacing/0․5`","gap":"`Spacing/1`","text":"`text-xs/medium`","icon":"12"},{"size":"Medium","height":"28","padding h":"`Spacing/2․5`","padding v":"`Spacing/1`","gap":"`Spacing/1․5`","text":"`text-sm/medium`","icon":"14"}]],"Tones":[[{"tone":"Neutral","background":"`feedback/neutral/bg`","border":"`feedback/neutral/border`","label":"`feedback/neutral/text`","dot":"Neutral"},{"tone":"Info","background":"`feedback/info/bg`","border":"`feedback/info/border`","label":"`feedback/info/text`","dot":"Info"},{"tone":"Success","background":"`feedback/success/bg`","border":"`feedback/success/border`","label":"`feedback/success/text`","dot":"Success"},{"tone":"Warning","background":"`feedback/warning/bg`","border":"`feedback/warning/border`","label":"`feedback/warning/text`","dot":"Warning"},{"tone":"Danger","background":"`feedback/danger/bg`","border":"`feedback/danger/border`","label":"`feedback/danger/text`","dot":"Danger"}],[{"state":"Hover","overlay":"`bg/interactive/hover`","note":"Interactive=True only, on top of the tone background"}]]}};
 // Phosphor paketinde olmayan özel ikonlar (Figma → Icons sayfası → Custom Icons).
 // Phosphor ikonları buraya yazılmaz; build onları lib/icons.mjs ile gömer.
 // Yeni özel ikon: Figma'dan 32×32 SVG olarak dışa aktar, sadece <path> kısımlarını fill'siz yaz (currentColor ile boyanır).
@@ -948,18 +1028,68 @@ window.TDS_ICONS = {
 })();
 
 // section-nav-item
-// Section Nav Item. Bir düğme: Step Icon (aynı Status), bölüm adı ve sayaç. Current, aria-current="step" alır.
+// Section Nav Item. Bir düğme: Step Icon (aynı Status, Show Step ile gizlenir), bölüm adı ve sayaç; Show Slot açıkken
+// etiketin altında Content slot'u. Current, aria-current="step" alır. İç kullanım: content (slot HTML'i).
 TDS.register('section-nav-item', {
-  defaults: { Status: 'Empty', State: 'Live', Label: 'Section', Counter: '0/4', 'Show Counter': true },
+  defaults: { Status: 'Empty', State: 'Live', Label: 'Section', Counter: '0/4', 'Show Step': true, 'Show Counter': true, 'Show Slot': false },
   render(p) {
     const st = p.State && p.State !== 'Live' ? TDS.slug(p.State) : '';
     const status = TDS.slug(p.Status);
     return `<button type="button" class="tds-section-nav-item" data-status="${status}"${st ? ` data-state="${st}"` : ''}${status === 'current' ? ' aria-current="step"' : ''}>`
-      + TDS.render('step-icon', { Status: p.Status })
+      + (p['Show Step'] ? `<span class="tds-section-nav-step">${TDS.render('step-icon', { Status: p.Status })}</span>` : '')
+      + `<span class="tds-section-nav-body"><span class="tds-section-nav-header">`
       + `<span class="tds-section-nav-label">${TDS.esc(p.Label)}</span>`
       + (p['Show Counter'] ? `<span class="tds-section-nav-counter">${TDS.esc(p.Counter)}</span>` : '')
-      + `</button>`;
+      + `</span>`
+      + (p['Show Slot'] ? `<span class="tds-section-nav-content">${p.content || ''}</span>` : '')
+      + `</span></button>`;
   },
+});
+
+// badge-dot
+// Badge Dot. Status bu komponenti tonun noktası olarak kullanır.
+TDS.register('badge-dot', {
+  defaults: { Size: 'Medium', Tone: 'Info' },
+  render(p) {
+    return `<span class="tds-badge-dot" data-size="${TDS.slug(p.Size)}" data-tone="${TDS.slug(p.Tone)}" role="img" aria-label="${TDS.esc(p.Tone)} indicator"></span>`;
+  },
+});
+
+// menu-item
+// Menu Item. Menü içinde role="menuitem" olarak çizilir; klavye ve tıklama core.js'te.
+// İç kullanım: submenu (TDS.defineMenu adı) verilirse Submenu satırı gerçekten alt menü açar.
+TDS.register('menu-item', {
+  defaults: { State: 'Live', Destructive: 'False', Label: 'Menu item', 'Show Description': false, Description: 'Description', 'Leading Icon': false, Icon: 'Copy', 'Show Trailing Text': false, 'Trailing Text': '⌘D', Submenu: false, Check: false, 'Show Check': true, submenu: '', leading: '', value: '' },
+  render(p) {
+    const st = p.State && p.State !== 'Live' ? TDS.slug(p.State) : '';
+    const destructive = p.Destructive === 'True';
+    const disabled = st === 'disabled';
+    // İkon boyutları spec'teki Icons tablosundan (Leading Icon 16, Submenu 16).
+    const sz = (part) => TDS.num(TDS.spec('menu-item', 'Icons', 'part', part).size);
+    // leading: Leading slot içeriği (HTML): bayrak, Checkbox, Radio, avatar…
+    const lead = p.leading ? `<span class="tds-menu-item-leading">${p.leading}</span>`
+      : p['Leading Icon'] ? TDS.icon(p.Icon, sz('Leading Icon'), 'Regular', 'data-part="leading-icon"') : '';
+    const desc = p['Show Description'] ? `<span class="tds-menu-item-desc">${TDS.esc(p.Description)}</span>` : '';
+    const trailing = p['Show Trailing Text'] ? `<span class="tds-menu-item-trailing">${TDS.esc(p['Trailing Text'])}</span>` : '';
+    const check = p.Check || (st === 'selected' && p['Show Check']) ? TDS.icon('Check', sz('Submenu'), 'Regular', 'data-part="submenu"') : '';
+    const sub = p.Submenu ? TDS.icon('CaretRight', sz('Submenu'), 'Regular', 'data-part="submenu"') : '';
+    return `<div role="menuitem" tabindex="-1" class="tds-menu-item"${st ? ` data-state="${st}"` : ''}${destructive ? ' data-destructive="true"' : ''}${disabled ? ' aria-disabled="true"' : ''}${p.Submenu ? ' aria-haspopup="menu"' : ''}${p.Submenu && p.submenu ? ` data-tds-submenu="${TDS.esc(p.submenu)}" aria-expanded="false"` : ''}${p.value ? ` data-value="${TDS.esc(p.value)}"` : ''}>`
+      + lead + `<span class="tds-menu-item-text"><span class="tds-menu-item-label">${TDS.esc(p.Label)}</span>${desc}</span>` + trailing + check + sub + `</div>`;
+  },
+});
+
+// menu-group-label
+// Menu Group Label.
+TDS.register('menu-group-label', {
+  defaults: { Label: 'Group' },
+  render(p) { return `<div class="tds-menu-group-label" role="presentation">${TDS.esc(p.Label)}</div>`; },
+});
+
+// menu-separator
+// Menu Separator.
+TDS.register('menu-separator', {
+  defaults: {},
+  render() { return `<div class="tds-menu-separator" role="separator"></div>`; },
 });
 
 // badge-count
@@ -996,10 +1126,76 @@ TDS.register('button', {
   },
 });
 
+// menu
+// Menu. Items slot'u menu-item, menu-group-label ve menu-separator komponentleriyle çizilir.
+// Items: [{ Label, Icon, Destructive, ... } | { group: 'Başlık' } | { separator: true }]
+TDS.register('menu', {
+  defaults: {
+    State: 'Default',
+    Width: 240,
+    Items: [{ Label: 'Menu item' }, { Label: 'Menu item' }, { Label: 'Menu item' }, { Label: 'Menu item' }],
+    Title: 'No results for "xyzq"',
+    Description: 'Check the spelling or search by Content ID.',
+    ErrorTitle: "Couldn't load results",
+    ErrorDescription: 'Check your connection and try again.',
+    Hint: 'Type at least 2 characters',
+    label: 'Options',
+  },
+  render(p) {
+    const st = TDS.slug(p.State);
+    let body = '';
+    if (st === 'default') {
+      body = p.Items.map((it) => it.separator ? TDS.render('menu-separator', {})
+        : it.group ? TDS.render('menu-group-label', { Label: it.group })
+          : TDS.render('menu-item', { ...it, 'Leading Icon': !!it.Icon, Destructive: it.Destructive ? 'True' : 'False' })).join('');
+    } else if (st === 'loading') {
+      body = `<div class="tds-menu-status" aria-busy="true" aria-label="Loading">${[208, 166, 125].map((w) => `<span class="tds-menu-skeleton" style="width:${w}px"></span>`).join('')}</div>`;
+    } else if (st === 'no-results') {
+      body = `<div class="tds-menu-status"><span class="tds-menu-status-title">${TDS.esc(p.Title)}</span><span class="tds-menu-status-desc">${TDS.esc(p.Description)}</span></div>`;
+    } else if (st === 'error') {
+      const errSize = TDS.num(TDS.spec('menu', 'States', 'state', 'Error', 1).icon); // 20
+      body = `<div class="tds-menu-status" role="alert">${TDS.icon('WarningCircle', errSize)}<span class="tds-menu-status-title">${TDS.esc(p.ErrorTitle)}</span><span class="tds-menu-status-desc">${TDS.esc(p.ErrorDescription)}</span>${TDS.render('button', { Variant: 'Secondary', Size: 'Small', Label: 'Try again' })}</div>`;
+    } else if (st === 'hint') {
+      body = `<div class="tds-menu-status"><span class="tds-menu-hint">${TDS.esc(p.Hint)}</span></div>`;
+    }
+    return `<div class="tds-menu" role="menu" aria-label="${TDS.esc(p.label)}" data-state="${st}" style="width:${Number(p.Width) || 240}px">${body}</div>`;
+  },
+});
+
+// status
+// Status. Interactive=True bir buton olur, sağında chevron vardır ve gerçek Menu komponentini açar.
+// Nokta badge-dot komponentinden gelir.
+TDS.defineMenu('status', (trigger) => ({
+  label: 'Change status',
+  Width: 200,
+  Items: ['Draft', 'In review', 'Published', 'Archived'].map((l) => ({ Label: l, Check: l === trigger.dataset.label })),
+}));
+TDS.register('status', {
+  defaults: { Tone: 'Neutral', Size: 'Small', Interactive: 'False', State: 'Live', Label: 'Draft', 'Show dot': true, 'Show icon': false, Leading: 'Plus' },
+  render(p) {
+    const interactive = p.Interactive === 'True';
+    const tag = interactive ? 'button' : 'span';
+    const state = interactive && p.State && p.State !== 'Live' ? ` data-state="${TDS.slug(p.State)}"` : '';
+    const menu = interactive ? ` type="button" data-tds-menu="status" data-label="${TDS.esc(p.Label)}" aria-haspopup="menu" aria-expanded="false"` : '';
+    const dot = p['Show dot'] ? TDS.render('badge-dot', { Size: 'Small', Tone: p.Tone }).replace(' role="img"', ' aria-hidden="true"').replace(/ aria-label="[^"]*"/, '') : '';
+    const size = TDS.num(TDS.spec('status', 'Sizes', 'size', p.Size).icon); // Small 12, Medium 14
+    const lead = p['Show icon'] ? TDS.icon(p.Leading || 'Plus', size) : dot; // Leading: Figma'daki instance swap (ör. Stack, TabiiIcon)
+    return `<${tag}${menu} class="tds-status" data-tone="${TDS.slug(p.Tone)}" data-size="${TDS.slug(p.Size)}"${state}>`
+      + lead + `<span>${TDS.esc(p.Label)}</span>` + (interactive ? TDS.icon('CaretDown', size) : '') + `</${tag}>`;
+  },
+});
+
 // page
 // Stepper sayfasının playground'u: Section Nav Item (adım), Step Icon (durum ikonu) ve birlikte bir form stepper'ı.
 // "Form stepper": Back / Next ile veya bir bölüme tıklayarak adım adım geçilir. Öncekiler Complete, bulunulan Current,
 // sonrakiler Empty olur. Error ile seçilen bölüm (geçildiyse) Error görünür. Bölümler Figma Examples'taki gibi.
+// "Section Nav Item" sekmesinde Show Slot açılınca slot'a örnek olarak bir Status (Published) konur.
+TDS.register('section-nav-item-demo', {
+  render(p) {
+    const content = TDS.render('status', { Tone: 'Success', Label: 'Published', 'Show dot': false });
+    return TDS.render('section-nav-item', { ...p, content });
+  },
+});
 TDS.register('stepper-demo', {
   defaults: { Sections: 'Primary Information, Media & Visual Assets, Rights & Licensing, SEO & Metadata', Current: 1, Error: '', 'Show Counter': true },
   render(p) {
@@ -1037,13 +1233,15 @@ TDS.playground('#app', {
       ],
     },
     {
-      name: 'section-nav-item', label: 'Section Nav Item',
+      name: 'section-nav-item-demo', label: 'Section Nav Item',
       controls: [
         { key: 'Status', type: 'select', options: ['Empty', 'Current', 'Complete', 'Error'], default: 'Current' },
         { key: 'State', type: 'select', options: ['Live', 'Default', 'Hover'], default: 'Live' },
         { key: 'Label', type: 'text', default: 'Section' },
+        { key: 'Show Step', type: 'bool', default: true },
         { key: 'Show Counter', type: 'bool', default: true },
         { key: 'Counter', type: 'text', default: '0/4', when: (s) => s['Show Counter'] },
+        { key: 'Show Slot', type: 'bool', default: false },
       ],
     },
     {

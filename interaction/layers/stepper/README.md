@@ -4,4 +4,4 @@
 
 **Nasıl kullanılır?** `index.html` dosyasının içeriğini Figma'daki code layer'a yapıştır. Adımlar: [interaction/README.md](../../README.md).
 
-Komponentler: step-icon, section-nav-item, badge-count, button.
+Komponentler: step-icon, section-nav-item, badge-dot, menu-item, menu-group-label, menu-separator, badge-count, button, menu, status.

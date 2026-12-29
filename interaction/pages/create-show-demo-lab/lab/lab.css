@@ -1,0 +1,87 @@
+/* Lab'in kendi arayüzü. Renk adları tema.css'te kendi token'larımıza bağlanır; denenen renkler paneli etkilemez. Derleme: derle.mjs */
+@import "tailwindcss/theme";
+@custom-variant dark (&:is([data-theme="dark"] *));
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --color-destructive: var(--destructive);
+}
+*, ::before, ::after { box-sizing: border-box; border: 0 solid var(--border); }
+[data-theme="dark"] { color-scheme: dark; }
+body { @apply m-0 grid h-dvh overflow-hidden bg-background text-sm text-foreground antialiased; font-family: "Geist", ui-sans-serif, system-ui, sans-serif; grid-template: 56px minmax(0, 1fr) / 340px minmax(0, 1fr); }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+h2, p { margin: 0; }
+fieldset { @apply m-0 flex min-w-0 flex-col p-0; } fieldset:disabled > * { opacity: .5; }
+:is(button, input, select, textarea):focus-visible { @apply border-ring ring-[3px] ring-ring/50 outline-none; }
+
+.lab-top { @apply col-span-2 grid items-center gap-4 border-b px-4; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); > div { @apply flex min-w-0 items-center gap-2; &:last-child { justify-content: flex-end; } } }
+.lab-title { @apply font-semibold whitespace-nowrap; } .lab-sub { @apply truncate text-muted-foreground; }
+.lab-btn { @apply inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-solid border-border bg-background px-3 font-medium whitespace-nowrap shadow-xs hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50; }
+.lab-btn.lab-primary { @apply border-transparent bg-primary text-primary-foreground hover:bg-primary/90 dark:bg-primary dark:hover:bg-primary/90; }
+.lab-btn[aria-pressed="true"] { border-color: var(--lab-select, #2563eb); background: var(--lab-select, #2563eb); color: #fff; }
+.lab-icon { @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md bg-transparent hover:bg-accent disabled:pointer-events-none disabled:opacity-50; }
+.lab-icon.sm { @apply size-6 text-muted-foreground; }
+.lab-sep { @apply mx-1 h-5 w-px bg-border; }
+.tds-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.lab-dots { @apply inline-flex; > i { @apply size-4 rounded-full border border-solid border-border; & + i { margin-left: -5px; } } }
+.lab-seg, .lab-tabs { @apply flex shrink-0 rounded-lg bg-muted p-[3px]; > button { @apply inline-flex h-7 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-transparent px-3 font-medium whitespace-nowrap text-muted-foreground hover:text-foreground; &:is([aria-selected="true"], [aria-pressed="true"]) { @apply bg-background text-foreground shadow-sm dark:bg-input/60; } } }
+
+.lab-panel { @apply flex min-h-0 flex-col border-r; }
+.lab-tabs { @apply m-4 mb-3; > button { padding: 0; } }
+.lab-scroll { @apply flex min-h-0 flex-1 flex-col border-t overflow-y-auto; scrollbar-width: thin; }
+.lab-group { @apply flex flex-col gap-3 border-b p-4; &:last-child { border-bottom: 0; } > h2 { @apply flex h-6 items-center justify-between text-sm font-semibold; } > fieldset { @apply gap-3; } }
+.lab-select { @apply flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border border-solid border-input bg-transparent px-3 text-left shadow-xs hover:bg-accent dark:bg-input/30; > .t { @apply min-w-0 flex-1 truncate; } }
+.lab-line { @apply flex items-center gap-2; }
+.lab-cap { @apply flex justify-between gap-2; > output { @apply text-muted-foreground tabular-nums; } }
+.lab-range { @apply flex flex-col gap-2; > input { width: 100%; accent-color: var(--primary); cursor: pointer; } }
+
+/* Ton şeridi ve renk daireleri: seçili olan halkayla ayrılır */
+.lab-shade { @apply flex flex-col gap-2; > div:last-child { @apply flex gap-1; > button { @apply h-7 min-w-0 flex-1 cursor-pointer rounded-sm border border-solid border-border p-0; } } }
+.lab-hues { @apply grid justify-between gap-y-2; grid-template-columns: repeat(9, 28px); > button { @apply size-7 cursor-pointer rounded-full border border-solid border-border p-0; } }
+:is(.lab-shade, .lab-hues, .lab-ramp) button[aria-pressed="true"] { outline: 2px solid var(--foreground); outline-offset: 2px; }
+
+/* Tek satırlık ayar: solda ad, sağda renk kutusu + hex, en sağda sıfırlama */
+.lab-prop { @apply grid items-center gap-2; grid-template-columns: minmax(0, 1fr) 124px 48px; > label { @apply truncate; } > span { @apply flex justify-end; } }
+.lab-lock { opacity: .45; &:is(:hover, :focus-visible, [aria-pressed="true"]) { opacity: 1; } &[aria-pressed="true"] { @apply bg-accent text-foreground; } }
+.lab-hex { @apply flex h-8 items-center gap-2 rounded-md border border-solid border-input bg-transparent pl-1 shadow-xs dark:bg-input/30; &:focus-within { @apply border-ring ring-[3px] ring-ring/50; } &:has([aria-invalid="true"]) { @apply border-destructive ring-destructive/20; }
+  > :disabled { cursor: not-allowed; } .lab-prop > & > :disabled { opacity: .5; } fieldset:disabled & > :disabled { opacity: 1; }
+  > input { @apply h-full w-full min-w-0 bg-transparent p-0 font-mono text-xs outline-none placeholder:text-muted-foreground focus-visible:ring-0; } }
+/* Saydam renkler dama deseninin üstünde görünür */
+.lab-swatch { --c: transparent; @apply size-6 shrink-0 cursor-pointer rounded-sm border border-solid border-border p-0; background: linear-gradient(var(--c), var(--c)), repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
+
+/* Parça ayrıntısında değişken adı sığsın diye kutu geniştir */
+fieldset:not(.lab-group fieldset) .lab-prop { grid-template-columns: minmax(0, 1fr) 176px 24px; }
+/* Sayı kutuları: köşe, çizgi kalınlığı, gölgenin X ve Y'si */
+.lab-prop > .t { @apply justify-start truncate; display: block; }
+.lab-nums { @apply flex gap-1; } .lab-num { @apply flex h-8 min-w-0 flex-1 items-center gap-1 rounded-md border border-solid border-input bg-transparent px-2 text-xs shadow-xs dark:bg-input/30; &:focus-within { @apply border-ring ring-[3px] ring-ring/50; } > span { @apply text-muted-foreground; }
+  > input { @apply h-full w-full min-w-0 bg-transparent p-0 tabular-nums outline-none placeholder:text-muted-foreground focus-visible:ring-0; appearance: textfield; &::-webkit-inner-spin-button { display: none; } &:disabled { opacity: .5; cursor: not-allowed; } } }
+/* Figma'da olmayan palet */
+.lab-note { @apply flex items-center gap-1.5 text-xs text-muted-foreground; } .lab-new { @apply flex pr-1.5 text-muted-foreground; }
+.lab-huesets { @apply flex flex-col gap-3; } .lab-huesets > h3 { @apply m-0 text-xs font-medium text-muted-foreground; }
+.lab-outs { @apply flex; } .lab-files { @apply flex flex-wrap gap-1; > button { @apply h-7 cursor-pointer rounded-md bg-transparent px-2.5 text-muted-foreground hover:bg-accent; &[aria-pressed="true"] { @apply bg-accent font-medium text-foreground; } } }
+
+/* Parça listesi ve parça ayrıntısı */
+.lab-list { @apply flex flex-col border-b px-2 py-3; &:last-child { border-bottom: 0; } > h2 { @apply px-2 pb-1 text-xs font-medium text-muted-foreground; } }
+.lab-item { @apply flex min-h-9 w-full cursor-pointer items-center gap-3 rounded-md bg-transparent px-2 py-1.5 text-left hover:bg-accent; > .t { @apply min-w-0 flex-1 truncate; } > .h { @apply truncate text-xs text-muted-foreground; } > .tds-icon { @apply text-muted-foreground; } > .lab-swatch { @apply size-5; } &[data-off] > .lab-swatch { opacity: .35; } }
+.lab-edited { @apply size-1.5 shrink-0 rounded-full; background: var(--lab-select, #2563eb); }
+.lab-head { @apply sticky top-0 z-1 flex items-center gap-2 border-b bg-background px-4 py-3; > h2 { @apply min-w-0 flex-1 truncate text-base font-semibold; } }
+.lab-types { @apply grid grid-cols-3 gap-2; > button { @apply h-9 cursor-pointer rounded-md border border-solid border-border bg-transparent p-0 font-medium hover:bg-accent; &[aria-pressed="true"] { border-color: var(--lab-select, #2563eb); box-shadow: inset 0 0 0 1px var(--lab-select, #2563eb); } } }
+.lab-shadows { @apply grid grid-cols-4 gap-2; > button { @apply flex cursor-pointer flex-col items-center gap-2.5 rounded-md border border-solid border-border bg-muted px-0 pt-3 pb-1.5 text-xs hover:border-ring; > i { @apply h-6 w-9 rounded-sm bg-background; } &[aria-pressed="true"] { border-color: var(--lab-select, #2563eb); box-shadow: inset 0 0 0 1px var(--lab-select, #2563eb); } } }
+.lab-link { @apply inline-flex w-fit cursor-pointer items-center gap-1 bg-transparent p-0 text-muted-foreground hover:text-foreground; }
+
+.lab-stage { @apply min-w-0 bg-muted p-4; } .lab-stage > iframe { @apply block size-full rounded-lg border border-solid border-border bg-background; }
+.lab-stage:fullscreen { padding: 0; > iframe { border: 0; border-radius: 0; } }
+
+.lab-pop { @apply fixed m-0 max-h-[min(480px,80dvh)] overflow-y-auto rounded-md border border-solid border-border bg-popover p-1 text-popover-foreground shadow-md; inset: auto; }
+.lab-opt { @apply flex min-h-8 w-full cursor-pointer items-center gap-3 rounded-sm bg-transparent px-2 py-1.5 text-left hover:bg-accent disabled:pointer-events-none disabled:opacity-50; > .t { flex: 1; } }
+.lab-pop h3 { @apply m-0 px-2 pt-2 text-xs font-medium text-muted-foreground; }
+/* Renk penceresi: üstte elle giriş (renk, hex, opaklık), altında aranabilen değişkenler */
+.lab-custom { @apply flex flex-col gap-2 p-2; > div { @apply flex gap-2; } > label { @apply flex items-center gap-2 text-muted-foreground; } input { @apply h-8 rounded-md border border-solid border-input bg-transparent px-2 text-foreground; } [type="color"] { @apply w-11 shrink-0 cursor-pointer p-1; } [data-hex] { @apply min-w-0 flex-1 font-mono text-xs; } [type="range"] { @apply min-w-0 flex-1 border-0 p-0; accent-color: var(--primary); cursor: pointer; } [type="number"] { @apply w-14 text-right tabular-nums; appearance: textfield; } [aria-invalid="true"] { @apply border-destructive; } }
+.lab-find { @apply mx-2 mb-1 h-8 shrink-0 rounded-md border border-solid border-input bg-transparent px-2; }
+.lab-vars { @apply min-h-0 overflow-y-auto border-t pb-1; scrollbar-width: thin; .lab-opt { @apply min-h-7 py-1; &[hidden] { display: none; } &[aria-pressed="true"] { @apply bg-accent font-medium; } &:not([aria-pressed="true"]) > .tds-icon { display: none; } > .lab-swatch { @apply size-4; } } }
+.lab-pop:has(.lab-custom):popover-open { @apply flex w-80 flex-col overflow-hidden; }
+.lab-ramp { @apply flex items-center gap-2 px-2 py-0.5 text-xs; &[hidden] { display: none; } > span { @apply w-14 shrink-0 truncate text-muted-foreground; } > div { @apply flex flex-1 flex-wrap gap-0.5; > button { @apply size-[18px] cursor-pointer rounded-xs border border-solid border-border p-0; &[hidden] { display: none; } } } }
+
+.lab-dialog { @apply m-auto w-[min(640px,calc(100vw-2rem))] rounded-lg border border-solid border-border bg-background p-6 text-foreground shadow-lg; &::backdrop { background: rgb(0 0 0 / 50%); } &[open] { @apply flex flex-col gap-4; } h2 { @apply text-lg font-semibold; } textarea { @apply h-[50dvh] w-full resize-none rounded-md border border-solid border-input bg-muted p-3 font-mono text-xs; } }
+.lab-dialog-foot { @apply flex justify-end gap-2; }
+@media (max-width: 1180px) { .lab-top .w { display: none; } .lab-top .lab-btn:has(.w) { padding: 0 8px; } }

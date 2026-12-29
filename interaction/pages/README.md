@@ -10,7 +10,7 @@
 
 **Ne zaman dokunurum?** Bir komponente yeni bir property eklendiğinde kontrolü buraya eklemek için.
 
-**Demo:** [create-show-demo](create-show-demo/README.md) bir komponent sayfası değil; Create Show ekranlarının çalışan prototipi. Aynı build ile üretilir.
+**Demo:** [create-show-demo](create-show-demo/README.md) bir komponent sayfası değil; Create Show ekranlarının çalışan prototipi. Aynı build ile üretilir. [create-show-demo-lab](create-show-demo-lab/README.md) asıl demonun renk, köşe ve gölge deneme ekranıdır (Theme Lab); ekranları kopyalamaz, `page.json` → `from` ile asıl demodan alır.
 
 **İstisna:** `page.json` içinde `raw` alanı olan sayfa spec'ten üretilmez; o klasördeki elle yazılmış kod tek dosyada birleştirilir. Şu an sadece [sidebar](sidebar/README.md).
 

@@ -22,6 +22,8 @@ function colorToCss(value, prim) {
   throw new Error('Çözülemeyen renk: ' + JSON.stringify(value));
 }
 
+const shadowToCss = (s, prim) => s.$value.map((e) => `${e.inset ? 'inset ' : ''}${e.offsetX.value}px ${e.offsetY.value}px ${e.blur.value}px ${e.spread.value}px ${colorToCss(e.color, prim)}`).join(', ');
+
 // Figma adı → CSS değişken adı. "bg/interactive/hover" → "--bg-interactive-hover"
 export const colorVar = (name) => '--' + name.replace(/\//g, '-');
 
@@ -63,9 +65,25 @@ export function buildTokensCss(root) {
   const shadows = read(root, 'shadows.json').shadow || {};
   for (const [k, s] of Object.entries(shadows)) {
     if (k.startsWith('$')) continue;
-    const parts = s.$value.map((e) => `${e.inset ? 'inset ' : ''}${e.offsetX.value}px ${e.offsetY.value}px ${e.blur.value}px ${e.spread.value}px ${colorToCss(e.color, prim)}`);
-    lines.push(`--shadow-${k}: ${parts.join(', ')};`);
+    lines.push(`--shadow-${k}: ${shadowToCss(s, prim)};`);
   }
   const block = (pairs) => pairs.map(([k, v]) => `  ${k}: ${v};`).join('\n');
   return `/* tokens/ klasöründen üretildi. Elle düzenleme. */\n:root {\n${lines.map((l) => '  ' + l).join('\n')}\n${block(light)}\n}\n[data-theme="dark"] {\n${block(dark)}\n}\n`;
+}
+
+// Theme Lab için veri: ham palet ("neutral/900" → hex), anlamlı token'lar (Figma adı → { ref } ya da { hex }, bağ korunur), köşeler (px) ve gölgeler (CSS).
+export function tokenData(root) {
+  const prim = read(root, 'primitives.json');
+  const hex = (v) => v.hex + (v.alpha !== undefined && v.alpha < 1 ? Math.round(v.alpha * 255).toString(16).padStart(2, '0') : '');
+  const walk = (node, out, get) => {
+    for (const [k, v] of Object.entries(node)) {
+      if (k.startsWith('$')) continue;
+      if (v.$type === 'color') out[v.$extensions['com.figma'].name.replace(/^Colors\//, '')] = get(v.$value);
+      else walk(v, out, get);
+    }
+    return out;
+  };
+  const own = (o, get) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('$')).map(([k, v]) => [k, get(v)]));
+  const semantic = (f) => walk(read(root, f), {}, (v) => (typeof v === 'string' ? { ref: v.replace(/^\{color\.|\}$/g, '').replace(/\./g, '/') } : { hex: hex(v) }));
+  return { primitives: walk(prim.color, {}, hex), light: semantic('semantic.light.json'), dark: semantic('semantic.dark.json'), radius: own(prim.radius, (r) => r.$value.value), shadows: own(read(root, 'shadows.json').shadow, (s) => shadowToCss(s, prim)) };
 }

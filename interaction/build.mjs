@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildTokensCss } from './lib/tokens.mjs';
+import { buildTokensCss, tokenData } from './lib/tokens.mjs';
 import { readSpec, v } from './lib/spec.mjs';
 import { buildIconsJs } from './lib/icons.mjs';
 
@@ -41,7 +41,9 @@ const buildRaw = (cfg) => {
 };
 
 for (const page of pages) {
-  const cfg = JSON.parse(rd('pages', page, 'page.json'));
+  const own = JSON.parse(rd('pages', page, 'page.json'));
+  // "from": sayfa başka bir sayfanın kodunu olduğu gibi kullanır (kopyası tutulmaz); kendi page.css'i varsa üstüne eklenir.
+  const src = own.from || page, cfg = own.from ? { ...JSON.parse(rd('pages', src, 'page.json')), ...own } : own;
   if (cfg.raw) {
     const html = buildRaw(cfg);
     const out = join(here, 'layers', page, 'index.html');
@@ -75,12 +77,22 @@ for (const page of pages) {
     js += `\n// ${name}\n` + rd('components', name, 'component.js');
   }
   // Sayfaya özel stil (ör. demo ekranlarının iskeleti): pages/<sayfa>/page.css varsa en sona eklenir.
-  if (existsSync(join(here, 'pages', page, 'page.css'))) css += `\n/* page: pages/${page}/page.css */\n` + rd('pages', page, 'page.css');
+  for (const p of new Set([src, page])) if (existsSync(join(here, 'pages', p, 'page.css'))) css += `\n/* page: pages/${p}/page.css */\n` + rd('pages', p, 'page.css');
+  // Lab'de çizgi kalınlığı da değişebilsin: stillerdeki 1px çizgiler token'a bağlanır (token yoksa yine 1px). Lab'siz sayfalar aynı kalır.
+  if (cfg.lab) {
+    const w = 'var(--border-width-default, 1px)', neg = `calc(-1 * ${w})`;
+    css = css.replace(/inset 0 0 0 1px/g, `inset 0 0 0 ${w}`).replace(/inset 0 (-?)1px 0/g, (_, m) => `inset 0 ${m ? neg : w} 0`).replace(/inset (-?)1px 0 0/g, (_, m) => `inset ${m ? neg : w} 0 0`)
+      .replace(/(\bborder(?:-(?:top|right|bottom|left))?: ?)1px solid/g, `$1${w} solid`);
+  }
   js = `window.TDS_SPEC = ${JSON.stringify(specData)};\n` + js;
-  js += `\n// page\n` + rd('pages', page, 'page.js');
+  js += `\n// page\n` + rd('pages', src, 'page.js');
+  // "lab": Theme Lab. Kodu sayfanın lab/ klasöründedir; listedeki dosyalar lab.js'ten önce yüklenir.
+  const lab = cfg.lab && ((f) => rd('pages', page, 'lab', f));
+  if (lab) js += `\n// lab köprüsü\n` + lab('kopru.js');
   // İkonlar SVG olarak gömülür (Phosphor, Figma Icons sayfasıyla aynı geometri). Sadece bu sayfada geçenler.
-  const iconFiles = [...order.map((n) => join(here, 'components', n, 'component.js')), join(here, 'shared', 'playground.js'), join(here, 'pages', page, 'page.js')];
+  const iconFiles = [...order.map((n) => join(here, 'components', n, 'component.js')), join(here, 'shared', 'playground.js'), join(here, 'pages', src, 'page.js')];
   js = (await buildIconsJs(here, iconFiles, { fillAll: !!cfg.fillIcons })) + js;
+  const labJs = lab && (await buildIconsJs(here, [join(here, 'pages', page, 'lab', 'lab.js')])) + rd('shared', 'icons.js') + rd('shared', 'core.js') + `window.TDS_TOKENS = ${JSON.stringify(tokenData(root))};\n` + cfg.lab.map(lab).join('') + lab('parcalar.js') + lab('projeler.js') + lab('lab.js');
   const html = `<!doctype html>
 <!-- Bu dosya \`node interaction/build.mjs\` ile üretilir. Elle düzenleme. Kaynak: interaction/ ve components/*/spec.md -->
 <html lang="en" data-theme="light">
@@ -104,13 +116,19 @@ ${js}
 </html>
 `;
   const out = join(here, 'layers', page, 'index.html');
+  // "lab": sayfanın yanına renk deneme ekranı (lab.html) üretilir; sayfayı içinde önizler.
+  const labOut = join(here, 'layers', page, 'lab.html');
+  const labHtml = lab && lab('lab.html')
+    .replace('/* lab.css */', () => `${tokensCss}${lab('lab.derlenmis.css')}\n${lab('tema.css')}`)
+    .replace('/* lab.js */', () => labJs);
   if (check) {
-    if (!existsSync(out) || readFileSync(out, 'utf8') !== html) stale.push(page);
+    if (!existsSync(out) || readFileSync(out, 'utf8') !== html || (lab && (!existsSync(labOut) || readFileSync(labOut, 'utf8') !== labHtml))) stale.push(page);
     continue;
   }
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
-  writeFileSync(join(dirname(out), 'README.md'), `# ${cfg.title} code layer\n\n**Bu klasör ne?** Figma'daki "${cfg.figmaPage}" sayfasının Interaction frame'ine konan dosya. \`node interaction/build.mjs\` ile üretilir, elle düzenlenmez.\n\n**Nasıl kullanılır?** \`index.html\` dosyasının içeriğini Figma'daki code layer'a yapıştır. Adımlar: [interaction/README.md](../../README.md).\n\nKomponentler: ${order.join(', ')}.\n`);
+  if (lab) writeFileSync(labOut, labHtml);
+  writeFileSync(join(dirname(out), 'README.md'), `# ${cfg.title} code layer\n\n**Bu klasör ne?** Figma'daki "${cfg.figmaPage}" sayfasının Interaction frame'ine konan dosya. \`node interaction/build.mjs\` ile üretilir, elle düzenlenmez.${lab ? ` \`lab.html\` renk deneme ekranıdır, bu sayfayı içinde açar ([nasıl kullanılır](../../pages/${page}/lab/README.md)).` : ''}\n\n**Nasıl kullanılır?** \`index.html\` dosyasının içeriğini Figma'daki code layer'a yapıştır. Adımlar: [interaction/README.md](../../README.md).\n\nKomponentler: ${order.join(', ')}.\n`);
   console.log(`✓ interaction/layers/${page}/index.html (${order.join(', ')})`);
 }
 

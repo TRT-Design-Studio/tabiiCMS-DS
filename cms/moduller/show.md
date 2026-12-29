@@ -2,7 +2,7 @@
 modul: Show
 durum: incelendi
 kaynaklar: [staging, figma, bilgi-mimarisi]
-guncellendi: 2026-11-23
+guncellendi: 2026-12-29
 ---
 
 # Show
@@ -93,7 +93,7 @@ Her görsel için **Insert from Media** (AssetHQ'dan seç) veya **Upload** (bilg
 
 ### Master: alanlar (sağ sütun, ekrandaki sırayla)
 
-Kaynak: Series, Movie ve Game için staging; Live Event için bilgi mimarisi.
+Kaynak: staging. Series, Movie ve Live Event alanları 2026-12-29'da var olan kayıtlarda yeniden kontrol edildi. Tür filtresinde artık **Short** da var; sadece test ortamında, incelenmedi.
 
 | Alan | Series | Movie | Game *(test)* | Live Event |
 |---|---|---|---|---|

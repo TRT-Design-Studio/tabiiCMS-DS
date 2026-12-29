@@ -1,5 +1,5 @@
 // Create Show demo: product manager'lara göstermek için çalışan bir prototip. Veri tabanı yok; her şey bellekte.
-// Ekranlar: Figma Playground → Interactive bölümü (Create Show: Master, Localization, Country Overrides, Episodes, Trailers, Schedule).
+// Ekranlar: Figma Playground → Interactive bölümü (Create Show: Master, Localization, Country Overrides, Episodes, Trailers, Schedule). Ekranlar Series'e göre çizildi; Movie ve Live Event aynı ekranların türe göre kısalan hali (TYPES).
 // Akış kuralları: cms/moduller/show.md ve cms/kararlar/001-002. Add (Episode/Trailer) bilerek çalışmaz; yükleme taklittir.
 (function () {
   const R = (n, p) => TDS.render(n, p);
@@ -86,6 +86,21 @@
     ] },
   ];
   const MFIELDS = SECTIONS.flatMap((s) => s.fields);
+  // Show türleri. Kaynak: mevcut CMS (cms/moduller/show.md → "Sekmeler ve alanlar"). Bölümler Series'e göre yazılıdır; diğer türlerde
+  // omit'teki alanlar yoktur, alanı kalmayan bölüm listeden düşer. videos: bölümlerin durduğu sekmenin adı (null: sekme yok).
+  // full: alan çıkınca satırlar boş kalmasın diye o türde genişliği değişen alanlar (true: satırı tek başına kaplar). order: sırası değişen alanlar.
+  const TYPES = {
+    live: { label: 'Live Event', icon: 'Broadcast', videos: null, trailers: false, omit: ['license', 'madeYear', 'mainTrailer', 'event', 'age', 'subs', 'offlineDays', 'offline', 'cast', 'directors', 'writers', 'audio', 'subtitles', 'similar'],
+      full: { title: true, tags: false, badges: false, parental: true, kids: true } },
+    movie: { label: 'Movie', icon: 'FilmSlate', videos: 'Videos', trailers: true, omit: ['event'], full: { mainTrailer: false }, order: ['mainTrailer', 'priority', 'badges'] },
+    series: { label: 'Series', icon: 'FilmStrip', videos: 'Episodes', trailers: true, omit: [] },
+  };
+  const type = () => TYPES[D.type];
+  const sections = () => {
+    const { omit, full = {}, order = [] } = type();
+    const fit = (f) => ({ ...f, full: full[f.k] ?? f.full, desc: f.k === 'badges' && D.type === 'live' ? '' : f.desc }); // Live Event'te ayrı Badge ve Exclusive Badge yok
+    return SECTIONS.map((s) => ({ ...s, fields: s.fields.filter((f) => !omit.includes(f.k)).map(fit).sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k)) })).filter((s) => s.media || s.fields.length);
+  };
   const LFIELDS = [
     { k: 'displayTitle', label: 'Display Title', type: 'input', req: true, max: 80, ph: 'Enter a display title' },
     { k: 'spot', label: 'Spot', type: 'input', ph: 'Enter a spot' },
@@ -114,8 +129,8 @@
   const emptyLang = () => ({ status: 'Draft', f: {} });
   // Satır listeleri (Cast, Audio, Subtitles) bir boş satırla başlar.
   const newRow = (k) => Object.fromEntries(MFIELDS.find((f) => f.k === k).cols.map((c) => [c.k, '']));
-  const blank = () => ({
-    saved: false, pg: '', created: 0, cms: 'Draft', tabii: 'Not on tabii',
+  const blank = (type = 'series') => ({
+    type, saved: false, pg: '', created: 0, cms: 'Draft', tabii: 'Not on tabii',
     m: { genres: [], tags: [], badges: [], cast: [newRow('cast')], audio: [newRow('audio')], subtitles: [newRow('subtitles')], directors: [], writers: [], similar: [], parental: [], event: 'None', kids: false, offline: false },
     langs: Object.fromEntries(LANGS.map(([c]) => [c, emptyLang()])),
     cb: {}, // { TR: { Master: { displayTitle: '…' }, EN: {…} } }
@@ -129,15 +144,30 @@
   const BY = ['Ayşe Çavdar', 'Merve Ceylan'];
   const UPD = (i) => { const t = new Date(Date.now() - (i + 1) * 864e5); return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const demoLists = (d, title) => {
-    d.episodes = Array.from({ length: 14 }, (_, i) => {
+    if (d.type === 'live') return; // Live Event'te video ve fragman yok
+    d.episodes = d.type === 'movie' ? [{ id: 'mv0', season: 1, type: 'Single Video', name: title, cid: 'PGMV37503001', cms: 'Published', tabii: true, langs: 4, countries: 44, queues: 1, lists: 2, upd: UPD(0), by: BY[0] }] : Array.from({ length: 14 }, (_, i) => {
       const s = i < 8 ? 1 : 2; const e = s === 1 ? i + 1 : i - 7; const draft = i >= 12;
       return { id: `ep${i}`, season: s, ep: e, name: `${title} · ${i + 1}. Bölüm`, cid: `PGQW3750${String(1001 + i).slice(-4)}`, cms: draft ? 'Draft' : STAT[i % STAT.length], tabii: !draft && STAT[i % STAT.length] === 'Published', langs: 4 + (i % 2), countries: 44, queues: 1 + (i % 3), lists: 2, upd: UPD(i), by: BY[i % 2] };
     });
     const types = ['Main Trailer', 'Trailer', 'Teaser', 'Clip-Up'];
     d.trailers = Array.from({ length: 6 }, (_, i) => ({ id: `tr${i}`, season: i < 4 ? 1 : 2, type: types[i % 4], name: i === 0 ? `${title} · Main Trailer` : `${title} · ${types[i % 4]} ${Math.floor(i / 4) + 1}`, cid: `PGTR3750${String(2001 + i).slice(-4)}`, cms: STAT[(i + 3) % STAT.length], tabii: STAT[(i + 3) % STAT.length] === 'Published', langs: 3, countries: 44, queues: 1, lists: 1, upd: UPD(i + 2), by: BY[(i + 1) % 2] }));
   };
-  const sample = () => {
-    const d = blank();
+  // Örnek Show bir dizi; film ve canlı etkinlikte bölümden söz eden metinler o türe göre değişir.
+  const RETELL = {
+    movie: { category: 'Movie', badges: ['New'], tr: 'Şimdi tabii’de', langs: { EN: { announcement: 'Now on tabii' }, AR: { announcement: 'الآن على tabii' }, ES: {} } },
+    live: { category: 'Live Event', badges: ['New'], tr: 'Cumartesi 20:00’de canlı', genres: ['Music'], tags: ['Canlı'], spot: 'Bu özel gece canlı yayında.', longDesc: 'Sahneden canlı yayınlanan özel bir gece. Yayın 20:00’de başlar.',
+      langs: { EN: { announcement: 'Live on Saturday at 20:00', spot: 'A special night, live.', longDesc: 'A special night, live from the stage. The broadcast starts at 20:00.', tags: ['Live'] }, AR: { announcement: 'مباشر يوم السبت 20:00', spot: 'ليلة خاصة على الهواء مباشرة.', longDesc: 'ليلة خاصة تبث مباشرة من المسرح.', tags: ['مباشر'] }, ES: { spot: 'Una noche especial, en directo.' } } },
+  };
+  function retell(d, title) {
+    const { tr, langs, ...m } = RETELL[d.type]; const seo = { seoTitle: `${title} | tabii`, seoDesc: m.spot || d.m.seoDesc };
+    Object.assign(d.m, m, seo, { announcement: tr, originalTitle: title });
+    Object.assign(d.langs.TR.f, seo, { announcement: tr, tags: d.m.tags, spot: d.m.spot, longDesc: d.m.longDesc });
+    Object.entries(langs).forEach(([c, f]) => { const o = d.langs[c].f; Object.assign(o, f, { displayTitle: title }); delete o.seoTitle; delete o.seoDesc; });
+    d.cb = { TR: { Master: { announcement: tr, badges: 'Top 10' } }, DE: { Master: { badges: 'Exclusive' } } };
+    d.cbStat = { TR: { Master: 'Published' } };
+  }
+  const sample = (type = 'series', title = 'Kış Masalı') => {
+    const d = blank(type);
     Object.assign(d, { saved: true, pg: 'PG0000011604', created: Date.now() - 2 * 864e5, cms: 'Published', tabii: 'On tabii' });
     Object.assign(d.m, {
       title: 'Kış Masalı', license: 'Standard VOD - TR package', displayTitle: 'Kış Masalı', originalTitle: 'Kış Masalı', priority: '8',
@@ -146,7 +176,7 @@
       category: 'Series', badges: ['New episode'], event: 'None', genres: ['Drama', 'Family'], tags: ['Karadeniz', 'Kış'], age: '13+', subs: 'AVOD + SVOD', kids: false, offline: true, offlineDays: '30 days',
       cast: [{ person: 'Ayşe Yılmaz', character: 'Elif' }, { person: 'Mehmet Kaya', character: 'Kemal' }, { person: 'Deniz Arslan', character: 'Zeynep' }],
       audio: [{ lang: 'Turkish', type: 'Stereo', orig: 'Yes' }], subtitles: [{ lang: 'English', type: 'Subtitle' }, { lang: 'Arabic', type: 'Subtitle' }],
-      directors: ['Selin Demir'], writers: ['Can Öztürk'], channel: 'TRT 1', mainTrailer: 'Kış Masalı · Main Trailer',
+      directors: ['Selin Demir'], writers: ['Can Öztürk'], channel: 'TRT 1', mainTrailer: `${title} · Main Trailer`,
       similar: [], parental: [], seoTitle: 'Kış Masalı | tabii', seoDesc: "Karadeniz'de geçen bir kış hikâyesi.",
     });
     d.langs.TR = { status: 'Published', f: { displayTitle: 'Kış Masalı', spot: "Karadeniz'de bir kış, üç hayatı değiştirir.", longDesc: d.m.longDesc, tags: ['Dram'], announcement: 'Yeni bölüm her cuma', seoTitle: 'Kış Masalı | tabii', seoDesc: "Karadeniz'de geçen bir kış hikâyesi." } };
@@ -163,7 +193,9 @@
     d.pm.RU = null; d.pm.CN = null; d.pm.KE = null;
     d.media = { 'm:0': TDS.get('upload').sample('16:9'), 'm:1': TDS.get('upload').sample('3:1') };
     d.cbStat = { TR: { Master: 'Published', EN: 'Published' } };
-    demoLists(d, 'Kış Masalı');
+    d.m.title = d.m.displayTitle = d.langs.TR.f.displayTitle = title;
+    if (type !== 'series') retell(d, title);
+    demoLists(d, title);
     // parent: yanıtlanan yorumun id'si (yanıtlar tek kademe)
     d.comments = [
       { id: 'c1', who: 'Merve Ceylan', when: Date.now() - 190 * 6e4, text: 'English texts are ready for review.' },
@@ -194,14 +226,14 @@
   // ---------- Yardımcılar ----------
   const filled = (v) => Array.isArray(v) ? v.some((x) => (x && typeof x === 'object' ? Object.values(x).every(filled) : true)) : typeof v === 'boolean' ? v : v != null && String(v).trim() !== '';
   const secCount = (s) => (s.media ? { done: mediaCount('m'), total: mediaIdx('m').length } : { done: s.fields.filter((f) => filled(D.m[f.k])).length, total: s.fields.length });
-  const allCount = () => SECTIONS.reduce((a, s) => { const c = secCount(s); return { done: a.done + c.done, total: a.total + c.total }; }, { done: 0, total: 0 });
+  const allCount = () => sections().reduce((a, s) => { const c = secCount(s); return { done: a.done + c.done, total: a.total + c.total }; }, { done: 0, total: 0 });
   const langCount = (c) => LFIELDS.filter((f) => filled(D.langs[c].f[f.k])).length;
   const showTitle = () => (D.m.title || '').trim();
   const status = (Label, Tone, extra = {}) => R('status', { Label, Tone, Size: 'Small', ...extra });
   const CMS_TONE = { Published: 'Success', Draft: 'Neutral', Unpublished: 'Warning', Error: 'Danger' };
   const btn = (Label, Variant = 'Secondary', Size = 'Small', attrs = '', extra = {}) => R('button', { Label, Variant, Size, attrs, ...extra });
   // Build bu sayfadaki ikonları metinden toplar (lib/icons.mjs); değişkenle verilenler burada açıkça yazılır.
-  const ICONS_USED = [{ Icon: 'SidebarSimple' }, { Icon: 'MagnifyingGlass' }, { Icon: 'Bell' }, { Icon: 'Plus' }, { Icon: 'UploadSimple' }, { Icon: 'Copy' }, { Icon: 'CaretDown' }, { Icon: 'CaretRight' }, { Icon: 'LockSimple' }, { Icon: 'CaretUpDown' }, { Icon: 'ArrowUp' }, { Icon: 'ArrowDown' }, { Icon: 'CalendarBlank' }, { Icon: 'Rows' }, { Icon: 'ListBullets' }, { Icon: 'Globe' }, { Icon: 'Translate' }, { Icon: 'CheckCircle' }, { Icon: 'EyeSlash' }, { Icon: 'Trash' }, { Icon: 'FileText' }, { Icon: 'Translate' }, { Icon: 'Globe' }, { Icon: 'FilmStrip' }, { Icon: 'PlayCircle' }, { Icon: 'CalendarCheck' }, { Icon: 'Clock' }, { Icon: 'DotsThreeVertical' }, { Icon: 'CaretUp' }, { Icon: 'Broadcast' }, { Icon: 'PaperPlaneRight' }, { Icon: 'LockSimple' }, { Icon: 'ArrowRight' }, { Icon: 'X' }, { Icon: 'Image' }];
+  const ICONS_USED = [{ Icon: 'SidebarSimple' }, { Icon: 'MagnifyingGlass' }, { Icon: 'Bell' }, { Icon: 'Plus' }, { Icon: 'UploadSimple' }, { Icon: 'Copy' }, { Icon: 'CaretDown' }, { Icon: 'CaretRight' }, { Icon: 'LockSimple' }, { Icon: 'CaretUpDown' }, { Icon: 'ArrowUp' }, { Icon: 'ArrowDown' }, { Icon: 'CalendarBlank' }, { Icon: 'Rows' }, { Icon: 'ListBullets' }, { Icon: 'Globe' }, { Icon: 'Translate' }, { Icon: 'CheckCircle' }, { Icon: 'EyeSlash' }, { Icon: 'Trash' }, { Icon: 'FileText' }, { Icon: 'Translate' }, { Icon: 'Globe' }, { Icon: 'FilmStrip' }, { Icon: 'PlayCircle' }, { Icon: 'CalendarCheck' }, { Icon: 'Clock' }, { Icon: 'DotsThreeVertical' }, { Icon: 'CaretUp' }, { Icon: 'Broadcast' }, { Icon: 'PaperPlaneRight' }, { Icon: 'LockSimple' }, { Icon: 'ArrowRight' }, { Icon: 'X' }, { Icon: 'Image' }, { Icon: 'FilmSlate' }];
   void ICONS_USED;
   const iconBtn = (Icon, label, attrs = '', Variant = 'Ghost', Size = 'Small') => R('icon-button', { Icon, label, Variant, Size }).replace('<button', `<button ${attrs}`);
   const toast = (text, tone = 'info') => {
@@ -317,8 +349,8 @@
   const topbar = () => `<header class="ds-topbar">${iconBtn('SidebarSimple', 'Toggle sidebar (⌘B)', 'data-act="sbtoggle"')}`
     + (ui.screen === 'show' ? `<nav class="ds-crumbs" aria-label="Breadcrumb"><a data-act="dash">Show Dashboard</a>${TDS.icon('CaretRight', 12)}<span class="cur">${E(pageTitle())}</span></nav>` : '')
     + `<span class="sp"></span>${demoBox()}${iconBtn('MagnifyingGlass', 'Search', 'data-act="nav"')}${iconBtn('Bell', 'Notifications', 'data-act="nav"')}</header>`;
-  // Kaydedilmiş Show'da başlık Show'un kayıtlı adıdır; yeni Show'da ilk kayda kadar "Create Show".
-  const pageTitle = () => (D.saved ? (SNAP.m.title || '').trim() : 'Create Show');
+  // Kaydedilmiş Show'da başlık Show'un kayıtlı adıdır; yeni Show'da ilk kayda kadar türüyle "Create Series", "Create Movie" veya "Create Live Event".
+  const pageTitle = () => (D.saved ? (SNAP.m.title || '').trim() : `Create ${type().label}`);
   // Adın altında o anki durum (CMS ve tabii). Ana görsel yüklüyse solda, bu iki satırın yüksekliğinde ve 16:9.
   const phId = () => {
     const img = D.media['m:0']; const on = D.tabii === 'On tabii';
@@ -376,17 +408,17 @@
   // Üç nokta: Open Preview ve Delete. Manage publication Publishing penceresini açar (aşağıda).
   TDS.defineMenu('ds-more', () => ({ label: 'More actions', Width: 200, Items: [{ Label: 'Open Preview', Icon: 'ArrowSquareOut', value: 'preview' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] }));
   // Sekme adları ve ikonlar şimdilik (adlar sonra yeniden konuşulacak).
-  const TABS = [['master', 'Master', 'FileText'], ['languages', 'Localization', 'Translate'], ['country', 'Country Overrides', 'Globe'], ['episodes', 'Episodes', 'FilmStrip'], ['trailers', 'Trailers', 'PlayCircle'], ['publish', 'Schedule', 'CalendarCheck']];
+  const tabs = () => [['master', 'Master', 'FileText'], ['languages', 'Localization', 'Translate'], ['country', 'Country Overrides', 'Globe'], ...(type().videos ? [['episodes', type().videos, 'FilmStrip']] : []), ...(type().trailers ? [['trailers', 'Trailers', 'PlayCircle']] : []), ['publish', 'Schedule', 'CalendarCheck']];
   const tabsHtml = () => {
-    const sel = TABS.findIndex(([k]) => k === ui.tab) + 1;
-    const locked = D.saved ? '' : '2, 3, 4, 5, 6';
+    const TABS = tabs(); const sel = TABS.findIndex(([k]) => k === ui.tab) + 1;
+    const locked = D.saved ? '' : TABS.slice(1).map((_, i) => i + 2).join(', ');
     return `<div class="ds-tabs-row" data-tabs="main">${R('tabs', { Type: 'Underline', Motion: 'Slide', Gap: 'Spacing/6', 'Row Padding': 'Spacing/0', Labels: TABS.map((t) => t[1]).join(', '), icons: TABS.map((t) => t[2]).join(', '), Selected: sel, Locked: locked, label: 'Show sections' })}</div>`;
   };
 
   // ---------- Master ----------
   const navHtml = () => {
     const c = allCount();
-    const items = SECTIONS.map((s) => {
+    const items = sections().map((s) => {
       const n = secCount(s);
       const st = s.id === 'primary' && ui.titleError ? 'Error' : n.done === n.total ? 'Complete' : s.id === ui.section ? 'Current' : 'Empty';
       return R('section-nav-item', { Label: s.title, 'Show Counter': false, Status: st }).replace('<button', `<button data-sec="${s.id}"`);
@@ -438,7 +470,7 @@
   }
   // Master: soldan seçilen bölümün kartı tek başına görünür.
   const master = () => {
-    const s = SECTIONS.find((x) => x.id === ui.section) || SECTIONS[0];
+    const list = sections(); const s = list.find((x) => x.id === ui.section) || list[0];
     const c = s.media ? uploadCard('m', 'id="sec-media"') : card(secHead(s), `<div class="ds-grid2">${s.fields.map((f) => {
       const err = f.k === 'title' && ui.titleError;
       const msg = err ? 'Enter a title to save the show.' : f.k === 'displayTitle' && !filled(D.m.displayTitle) && showTitle() ? `Empty: viewers see "${showTitle()}".` : '';
@@ -579,6 +611,8 @@
   TDS.defineMenu('ds-bulk', (t) => ({ label: 'Bulk actions', Width: 200, Items: [{ Label: 'Publish', Icon: 'CheckCircle', value: 'publish' }, { Label: 'Unpublish', Icon: 'EyeSlash', value: 'unpublish' }, { separator: true }, { Label: 'Delete', Icon: 'Trash', Destructive: true, value: 'delete' }] }));
   // Published In ikonları interaction/pages/table (Figma'daki Table code layer'ı) ile aynı.
   const PUBIN = [{ Icon: 'Rows', tip: 'Queues' }, { Icon: 'ListBullets', tip: 'Lists' }, { Icon: 'Globe', tip: 'Countries' }, { Icon: 'Translate', tip: 'Languages' }];
+  // Satırların adı: Series'te episode, Movie'de video. Sezon sadece Series'te var.
+  const itemName = (key) => (key === 'trailers' ? 'trailer' : D.type === 'movie' ? 'video' : 'episode');
   const tableView = (key) => {
     const T = ui.tables[key]; const isEp = key === 'episodes';
     const q = T.q.trim().toLowerCase();
@@ -587,18 +621,18 @@
     const pages = Math.max(1, Math.ceil(list.length / T.per)); if (T.page > pages) T.page = pages;
     const rows = list.slice((T.page - 1) * T.per, T.page * T.per);
     const selN = list.filter((x) => T.sel.has(x.id)).length;
-    const title = isEp ? 'Episodes' : 'Trailers';
+    const title = isEp ? type().videos : 'Trailers'; const one = itemName(key); const hasSeasons = D.type === 'series';
     const seasons = new Set(all.map((x) => x.season)).size;
-    const subtitle = all.length ? `${all.length} ${isEp ? 'episodes' : 'trailers'} in ${seasons} season${seasons > 1 ? 's' : ''}` : `No ${isEp ? 'episodes' : 'trailers'} yet`;
+    const subtitle = all.length ? `${all.length} ${one}${all.length > 1 ? 's' : ''}${hasSeasons ? ` in ${seasons} season${seasons > 1 ? 's' : ''}` : ''}` : `No ${one}s yet`;
     const filterOn = T.season !== 'All seasons';
     const toolbar = `${R('input', { Size: 'Small', 'Leading Icon': true, 'Leading Icon Swap': 'MagnifyingGlass', placeholder: 'Search title or PG code', value: T.q, width: '100%', label: 'Search', attrs: `data-tsearch="${key}"` })}`
-      + btn(filterOn ? T.season : 'Filters', 'Secondary', 'Small', `data-table="${key}"`, { 'Icon Left': true, iconLeft: 'Funnel', menu: 'ds-season', 'Show Count': filterOn, Count: '1' })
+      + (hasSeasons ? btn(filterOn ? T.season : 'Filters', 'Secondary', 'Small', `data-table="${key}"`, { 'Icon Left': true, iconLeft: 'Funnel', menu: 'ds-season', 'Show Count': filterOn, Count: '1' }) : '')
       + colsBtn(key)
       + (selN && !RO() ? btn(`Bulk actions · ${selN}`, 'Secondary', 'Small', `data-table="${key}"`, { 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-bulk', align: 'end' }) : '');
     // Oluşturma düğmeleri kart başlığıyla aynı satırda, aramanın üstünde.
     const lock = { State: RO() ? 'Disabled' : 'Live' };
     const actions = btn('Bulk Import', 'Secondary', 'Small', 'data-act="bulkimport"', { 'Icon Left': true, iconLeft: 'Stack', ...lock })
-      + btn(isEp ? 'Create new episode' : 'Create new trailer', 'Primary', 'Small', 'data-act="add"', { 'Icon Left': true, iconLeft: 'Plus', ...lock });
+      + btn(`Create new ${one}`, 'Primary', 'Small', 'data-act="add"', { 'Icon Left': true, iconLeft: 'Plus', ...lock });
     const { head, body } = gridRows(key, rows);
     const empty = `<div class="ds-empty"><b>${all.length ? 'No results' : `No ${title.toLowerCase()} yet`}</b>${all.length ? 'Try another search or filter.' : `Adding ${title.toLowerCase()} isn't part of this demo. Load the sample show from the Demo menu to see a full list.`}</div>`;
     const foot = list.length > T.per || list.length ? `<div class="tds-card-footer">${R('pagination', { 'Total Items': String(list.length), Page: T.page, 'Per Page': String(T.per), 'Show Go To': false })}</div>` : '';
@@ -755,16 +789,16 @@
   ];
   // Episodes ve Trailers: aynı sütunlar; ilk sütun bölüm / fragman (Link, en az 296 px), Actions salt okunurda kilitli.
   const itemCols = (key) => [
-    { k: 'item', label: key === 'episodes' ? 'Episode' : 'Trailer', head: key === 'episodes' ? 'EPISODE' : 'TRAILER', lock: true, w: 'minmax(296px, 1fr)',
-      cell: (x, on) => R('table-cell', { Type: 'Two Line', Interactive: 'Link', Overline: key === 'episodes' ? `S${pad(x.season)} · E${pad(x.ep)}` : `S${pad(x.season)} · ${x.type}`, Value: x.name, 'Show Image': true, image: `https://picsum.photos/seed/kis-${x.id}/170/96`, selected: on }).replace('<a class', '<a data-act="edititem" class') },
+    { k: 'item', label: itemName(key)[0].toUpperCase() + itemName(key).slice(1), head: itemName(key).toUpperCase(), lock: true, w: 'minmax(296px, 1fr)',
+      cell: (x, on) => R('table-cell', { Type: 'Two Line', Interactive: 'Link', Overline: D.type === 'movie' ? x.type : key === 'episodes' ? `S${pad(x.season)} · E${pad(x.ep)}` : `S${pad(x.season)} · ${x.type}`, Value: x.name, 'Show Image': true, image: `https://picsum.photos/seed/kis-${x.id}/170/96`, selected: on }).replace('<a class', '<a data-act="edititem" class') },
     ...LIB_COLS.slice(1, -1).map((c) => (c.k === 'pub' ? { ...c, cell: (x, on) => c.cell({ ...x, pub: [x.queues, x.lists, x.countries, x.langs] }, on) } : c)),
     { ...LIB_COLS[LIB_COLS.length - 1], cell: (x, on) => R('table-cell', { Type: 'Slot', selected: on, slot: btn('Actions', 'Secondary', 'XSmall', `data-table="${key}" data-row="${x.id}"`, { 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-row', align: 'end', State: RO() ? 'Disabled' : 'Live' }) }) },
   ];
-  const COLSETS = { shows: LIB_COLS, episodes: itemCols('episodes'), trailers: itemCols('trailers') };
-  const colBy = (t) => Object.fromEntries(COLSETS[t].map((c) => [c.k, c]));
-  const colMid = (t) => COLSETS[t].filter((c) => !c.lock).map((c) => c.k);
+  const colSet = (t) => (t === 'shows' ? LIB_COLS : itemCols(t)); // ilk sütunun adı Show'un türüne göre değişir
+  const colBy = (t) => Object.fromEntries(colSet(t).map((c) => [c.k, c]));
+  const colMid = (t) => colSet(t).filter((c) => !c.lock).map((c) => c.k);
   // Görünümler: Default sabittir. My view'da sütunlar açılıp kapanır ve sürüklenerek sıralanır; değişiklik hemen uygulanır.
-  const colKeys = (t) => { const C = COLSETS[t]; return [C[0].k, ...(ui.colsBy[t].view === 'default' ? colMid(t) : ui.colsBy[t].order), C[C.length - 1].k]; };
+  const colKeys = (t) => { const C = colSet(t); return [C[0].k, ...(ui.colsBy[t].view === 'default' ? colMid(t) : ui.colsBy[t].order), C[C.length - 1].k]; };
   const colShown = (t, k) => ui.colsBy[t].view === 'default' || !ui.colsBy[t].hidden.has(k);
   const colsBtn = (t) => btn('Columns', 'Secondary', 'Small', `data-colbtn data-table="${t}"`, { 'Icon Left': true, iconLeft: 'Columns', 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-cols', align: 'end' });
   // Tablo tek grid: ilk sütunun en küçük genişliği var ve boşluğu o alır, diğerleri içerikleri kadar; sığmazsa yatay kayar.
@@ -813,6 +847,8 @@
     redrawCols(t, v);
   }
   const moveCol = (t, k, to) => { const C = ui.colsBy[t]; const o = C.order.filter((x) => x !== k); o.splice(Math.max(0, Math.min(to, o.length)), 0, k); C.order = o; };
+  // Create New: önce tür seçilir (mevcut CMS'teki tip penceresinin yerine). Demo panelindeki "Start a new show" da aynı menüyü açar.
+  TDS.defineMenu('ds-create', () => ({ label: 'Show type', Width: 180, Items: Object.entries(TYPES).map(([value, t]) => ({ Label: t.label, Icon: t.icon, value })) }));
   const dashboard = () => {
     const T = ui.tables.shows; const q = T.q.trim().toLowerCase();
     const list = LIB.shows.filter((x) => !q || x.name.toLowerCase().includes(q) || x.cid.toLowerCase().includes(q) || x.by.toLowerCase().includes(q));
@@ -827,7 +863,7 @@
       + btn('Bulk Actions', 'Secondary', 'Small', 'data-table="shows"', { 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-bulk', align: 'end', State: selN ? 'Live' : 'Disabled' });
     const pub = LIB.shows.filter((x) => x.cms === 'Published').length;
     const ph = `<div class="ds-ph"><div class="ds-ph-text"><h1 class="ds-ph-title">Shows</h1><span class="ds-ph-desc">${LIB.shows.length} titles • ${pub} published • 23 scheduled this week</span></div>`
-      + `<div class="ds-ph-actions">${btn('Create New', 'Primary', 'Medium', 'data-act="create"', { 'Icon Left': true, iconLeft: 'Plus' })}</div></div>`;
+      + `<div class="ds-ph-actions">${btn('Create New', 'Primary', 'Medium', '', { 'Icon Left': true, iconLeft: 'Plus', 'Icon Right': true, iconRight: 'CaretDown', menu: 'ds-create', align: 'end' })}</div></div>`;
     const foot = `<div class="tds-card-footer">${R('pagination', { 'Total Items': String(list.length), Page: T.page, 'Per Page': String(T.per) })}</div>`;
     // Sayfalama tablonun kayan alanında: tablonun genişliğine göre ortalanır, dar ekranda tabloyla birlikte kayar.
     const table = `<div class="ds-tablewrap"><div class="ds-lib-scroll">${gridTable('shows', 'Show library', head, body)}${body ? '' : '<div class="ds-empty"><b>No results</b>Try another search.</div>'}${foot}</div></div>`;
@@ -844,7 +880,7 @@
   // Show'un verisini yükler. Listeden Manage publication ile değişen dil ve ülke durumları x.pubs'ta saklanır, tekrar açınca durur.
   function loadShow(id) {
     const x = LIB.shows.find((s) => s.id === id); if (!x) return false;
-    D = sample(); D.m.title = D.m.displayTitle = D.langs.TR.f.displayTitle = x.name;
+    D = sample(/MOVIE/.test(x.type) ? 'movie' : /LIVE/.test(x.type) ? 'live' : 'series', x.name);
     if (x.pubs) { Object.entries(x.pubs.langs).forEach(([c, st]) => { D.langs[c].status = st; }); D.cbStat = clone(x.pubs.cb); }
     D.cms = x.cms === 'Error' ? 'Draft' : x.cms; D.tabii = x.tabii ? 'On tabii' : 'Not on tabii';
     SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; return true;
@@ -942,7 +978,7 @@
   });
   const listed = (a) => (a.length > 4 ? `${a.slice(0, 3).join(', ')} +${a.length - 3}` : a.join(', '));
   const qsText = (name, what) => `<span class="ds-qs-text"><b>${E(name)}</b><span>${E(what)}</span></span>`;
-  const qsList = () => TABS.map(([k, name, icon]) => {
+  const qsList = () => tabs().map(([k, name, icon]) => {
     const v = QS.ch[k]; if (!v.length) return '';
     const kids = k === 'languages' || k === 'country'; const open = kids && QS.open[k];
     const inner = `<span class="ds-qs-icon">${TDS.icon(icon, 20)}</span>${qsText(name, kids ? listed(v.map((x) => x.name)) : k === 'master' ? v.join(', ') : listed(v))}`;
@@ -977,7 +1013,7 @@
   const VIEWS = { master, languages, country, episodes: () => tableView('episodes'), trailers: () => tableView('trailers'), publish };
   const viewNow = () => (ui.screen === 'dashboard' ? dashboard() : VIEWS[ui.tab]());
   // Demo düğmesi üst çubukta (sağ altta Netlify rozetinin altında kalıyordu); paneli düğmenin altında açılır.
-  const demoBox = () => `<div class="ds-demo">${btn('Demo', 'Secondary', 'Small', 'data-act="demo"', { 'Icon Left': true, iconLeft: 'Info' })}${ui.demoOpen ? `<div class="ds-demo-panel" role="dialog" aria-label="Demo"><p>This is a demo. Nothing is stored; reloading the page starts over.</p>${btn('Load sample show', 'Secondary', 'Small', 'data-act="sample"')}${btn('Start a new show', 'Secondary', 'Small', 'data-act="new"')}${btn('Simulate tabii approval', 'Secondary', 'Small', 'data-act="tabii"')}</div>` : ''}</div>`;
+  const demoBox = () => `<div class="ds-demo">${btn('Demo', 'Secondary', 'Small', 'data-act="demo"', { 'Icon Left': true, iconLeft: 'Info' })}${ui.demoOpen ? `<div class="ds-demo-panel" role="dialog" aria-label="Demo"><p>This is a demo. Nothing is stored; reloading the page starts over.</p>${btn('Load sample show', 'Secondary', 'Small', 'data-act="sample"')}${btn('Start a new show', 'Secondary', 'Small', '', { menu: 'ds-create' })}${btn('Simulate tabii approval', 'Secondary', 'Small', 'data-act="tabii"')}</div>` : ''}</div>`;
   // Sidebar bir kez çizilir; ekranın geri kalanı her değişiklikte yeniden çizilir.
   function render() {
     fid = 0;
@@ -1023,7 +1059,7 @@
     swap('[data-r="nav"]', navHtml());
     swap('[data-r="langs"]', langList());
     const sv = $('.ds-ph-actions [data-act="save"]'); if (sv && sv.disabled === hasChanges()) sv.outerHTML = saveBtn();
-    SECTIONS.forEach((s) => swap(`[data-r="head-${s.id}"]`, secHead(s)));
+    sections().forEach((s) => swap(`[data-r="head-${s.id}"]`, secHead(s)));
     const mh = $('[data-r="media-head"]'); if (mh) swap('[data-r="media-head"]', mediaHead(mh.dataset.scope));
     if (ui.tab === 'languages') swap('[data-r="lang-head"]', langHead());
     if (ui.tab === 'country') { swap('[data-r="cblist"]', cbList()); swap('[data-r="cbreset"]', cbResetBtn()); }
@@ -1037,7 +1073,7 @@
   const overrideCount = () => COUNTRIES.filter((c) => cbEdited(c.code)).length;
   function paintTabBadges() {
     const r = $('[data-tabs="main"] .tds-tabs'); if (!r || ui.screen !== 'show') return;
-    const b = r.querySelectorAll('[role="tab"]')[TABS.findIndex(([k]) => k === 'country')]; const n = overrideCount();
+    const b = r.querySelectorAll('[role="tab"]')[tabs().findIndex(([k]) => k === 'country')]; const n = overrideCount();
     const old = b.querySelector('.tds-badge-count'); if ((old ? old.textContent : '') === (n ? String(n) : '')) return; // aynıysa dokunma: yazarken titremesin
     old?.remove();
     if (n) { b.insertAdjacentHTML('beforeend', R('badge-count', { Tone: 'Neutral', Count: String(n) })); b.querySelector('.tds-badge-count').setAttribute('aria-label', `${n} ${n > 1 ? 'countries' : 'country'} with overrides`); }
@@ -1074,7 +1110,7 @@
     SNAP = clone(D);
     ui.cbSel.clear(); // kaydedince ülke seçimi sıfırlanır
     render();
-    if (!silent) toast(first ? 'Show saved as Draft. Localization, Country Overrides, Episodes, Trailers and Schedule are now open.' : 'Changes saved.');
+    if (!silent) toast(first ? 'Show saved as Draft. The other tabs are now open.' : 'Changes saved.');
     return true;
   }
   function resetUi() { if (ui.commentsOpen) closeComments(); ui.commentDraft = ''; ui.tab = 'master'; ui.section = 'primary'; ui.titleError = false; ui.dirty = false; ui.pmDirty.clear(); ui.pmSel = new Set(); ui.pmModal = false; pmFillForm();
@@ -1084,7 +1120,7 @@
 
   // Üç nokta menüsündeki Delete: Show'u siler (kaydedilmemişse vazgeçer) ve listeye döner.
   function cmsAction(v) {
-    if (v === 'delete') confirmBox(D.saved ? 'Delete this show?' : 'Discard this show?', D.saved ? 'The show and its episodes, trailers and settings are removed.' : 'Nothing has been saved yet. Everything you entered will be removed.', D.saved ? 'Delete' : 'Discard', () => { const was = D.saved; D = blank(); SNAP = clone(D); resetUi(); ui.dirty = false; go('dashboard'); toast(was ? 'Show deleted.' : 'Show discarded.'); }, true);
+    if (v === 'delete') confirmBox(D.saved ? 'Delete this show?' : 'Discard this show?', D.saved ? 'The show and everything in it are removed.' : 'Nothing has been saved yet. Everything you entered will be removed.', D.saved ? 'Delete' : 'Discard', () => { const was = D.saved; D = blank(); SNAP = clone(D); resetUi(); ui.dirty = false; go('dashboard'); toast(was ? 'Show deleted.' : 'Show discarded.'); }, true);
   }
 
   // ---------- Olaylar ----------
@@ -1103,6 +1139,7 @@
   document.addEventListener('tds-menu-select', (e) => {
     const v = e.detail.value; const t = e.target;
     if (t.dataset && t.dataset.tdsMenu === 'ds-pub') { const k = t.dataset.pubkey; if (v === pubCur(k)) delete PUB.ch[k]; else PUB.ch[k] = v; drawPub(); return; }
+    if (t.dataset && t.dataset.tdsMenu === 'ds-create') { D = blank(v); SNAP = clone(D); resetUi(); ui.demoOpen = false; go('show'); return; }
     if (t.dataset && t.dataset.tdsMenu === 'ds-more') { if (v === 'preview') toast('Preview is not set up for this content type.'); else cmsAction('delete'); return; }
     if (t.dataset && t.dataset.tdsMenu === 'ds-season') { const k = t.dataset.table; ui.tables[k].season = v; ui.tables[k].page = 1; render(); return; }
     if (t.dataset && t.dataset.tdsMenu === 'ds-row') {
@@ -1110,7 +1147,7 @@
       const dirty = () => { if (k !== 'shows') ui.dirty = true; };
       if (v === 'edit' && k === 'shows') openShow(it.id);
       else if (v === 'managepub') { loadShow(it.id); pubOpen(); PUB.row = it.id; }
-      else if (v === 'edit') toast(`Editing ${k === 'episodes' ? 'an episode' : 'a trailer'} isn't part of this demo.`);
+      else if (v === 'edit') toast(`Editing ${k === 'episodes' && D.type === 'series' ? 'an' : 'a'} ${itemName(k)} isn't part of this demo.`);
       else if (v === 'publish' || v === 'unpublish') { it.cms = v === 'publish' ? 'Published' : 'Unpublished'; if (v === 'unpublish') it.tabii = false; dirty(); render(); toast(`${it.name} is now ${it.cms}.`); }
       else if (v === 'delete') confirmBox(`Delete ${it.name}?`, k === 'shows' ? 'The show is removed from the library.' : 'It is removed from this show. You can undo it with Cancel before saving.', 'Delete', () => { S[k] = S[k].filter((x) => x !== it); ui.tables[k].sel.delete(it.id); dirty(); render(); toast(`${it.name} deleted.`); }, true);
       return;
@@ -1169,7 +1206,7 @@
     if (tab && !tab.disabled) {
       const box = tab.closest('[data-tabs]'); const i = Number(tab.dataset.index);
       const ind0 = box && box.querySelector('.tds-tabs-indicator'); if (ind0) ui.indFrom = { [box.dataset.tabs]: { t: ind0.style.transform, w: ind0.style.width } };
-      if (box && box.dataset.tabs === 'main') { ui.tab = TABS[i - 1][0]; if (ui.tab === 'publish') { ui.pmModal = false; ui.pmSel = new Set(pmSetup() ? COUNTRIES.map((c) => c.code) : []); pmFillForm(); } setTimeout(render); return; }
+      if (box && box.dataset.tabs === 'main') { ui.tab = tabs()[i - 1][0]; if (ui.tab === 'publish') { ui.pmModal = false; ui.pmSel = new Set(pmSetup() ? COUNTRIES.map((c) => c.code) : []); pmFillForm(); } setTimeout(render); return; }
       if (box && box.dataset.tabs === 'pub') { PUB.tab = i === 1 ? 'loc' : 'cty'; setTimeout(drawPub); return; }
 
       if (box && box.dataset.tabs === 'cbtab') { ui.cbTab = i === 1 ? 'master' : 'lang'; setTimeout(render); return; }
@@ -1221,12 +1258,11 @@
     else if (a === 'pubapply') pubApply();
     else if (a === 'edit') { D.cms = 'Draft'; SNAP.cms = 'Draft'; render(); toast('The show is now Draft. Publish it again when you are done.'); }
     else if (a === 'preview') toast('Preview is not set up for this content type.');
-    else if (a === 'edititem') toast("Opening an episode or trailer isn't part of this demo.");
+    else if (a === 'edititem') toast(`Opening ${D.type === 'movie' ? 'a video' : 'an episode'} or trailer isn't part of this demo.`);
     else if (a === 'add') toast("Adding isn't part of this demo.");
     else if (a === 'bulkimport') toast("Bulk Import isn't part of this demo.");
     else if (a === 'nav') toast('Only Shows is part of this demo.');
     else if (a === 'dash') goDash();
-    else if (a === 'create') { D = blank(); SNAP = clone(D); resetUi(); go('show'); }
     else if (a === 'filters' || a === 'sort') toast(`${a === 'filters' ? 'Filters' : 'Sort'} isn't part of this demo.`);
     else if (a === 'sbtoggle') sbToggle();
     else if (a === 'comment') {
@@ -1263,7 +1299,6 @@
     }
     else if (a === 'demo') { ui.demoOpen = !ui.demoOpen; render(); }
     else if (a === 'sample') { D = sample(); SNAP = clone(D); resetUi(); ui.savedAt = Date.now() - 2 * 6e4; ui.demoOpen = false; ui.screen = 'show'; render(); toast('Sample show loaded: Kış Masalı.'); }
-    else if (a === 'new') { D = blank(); SNAP = clone(D); resetUi(); ui.demoOpen = false; ui.screen = 'show'; render(); }
     else if (a === 'tabii') { if (D.cms !== 'Published') { toast('Publish the show first; tabii only reviews published content.', 'error'); return; } D.tabii = 'On tabii'; SNAP.tabii = 'On tabii'; ui.demoOpen = false; render(); toast('tabii team approved it: the show is on tabii.'); }
   }, true);
 

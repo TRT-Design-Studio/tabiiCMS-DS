@@ -9,5 +9,4 @@ Burada yapılan hiçbir şey asıl demoyu, `tokens/` klasörünü veya Figma'yı
 | Dosya | Ne işe yarar? |
 |---|---|
 | `page.json` | `from`: ekranların alındığı sayfa. `lab`: `lab.js`'ten önce yüklenen dosyalar, sırayla |
-| `page.css` | Sadece logo: koyu modda kaybolmasın diye rengi token'a bağlanır |
 | `lab/` | Lab'in kodu |

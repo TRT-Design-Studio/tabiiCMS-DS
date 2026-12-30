@@ -1,3 +1,0 @@
-/* Asıl demonun stilinden sonra gelir. Logo demoda sabit renklidir; burada token'a bağlanır ki koyu modda kaybolmasın (açık modda aynı renk). */
-.ds-sb path[fill="#171717"] { fill: var(--bg-inverse); }
-.ds-sb path[fill="#FAFAFA"] { fill: var(--text-inverse); }

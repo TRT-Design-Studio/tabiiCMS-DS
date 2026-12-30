@@ -1,0 +1,2571 @@
+<!doctype html>
+<!-- Bu dosya `node interaction/build.mjs` ile üretilir. Elle düzenleme. Kaynak: interaction/pages/create-show-demo-lab/lab/ -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Lab · Tabii CMS Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* tokens/ klasöründen üretildi. Elle düzenleme. */
+:root {
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-10: 40px;
+  --spacing-11: 44px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-28: 112px;
+  --spacing-32: 128px;
+  --spacing-36: 144px;
+  --spacing-40: 160px;
+  --spacing-44: 176px;
+  --spacing-48: 192px;
+  --spacing-52: 208px;
+  --spacing-56: 224px;
+  --spacing-60: 240px;
+  --spacing-64: 256px;
+  --spacing-72: 288px;
+  --spacing-80: 320px;
+  --spacing-96: 384px;
+  --spacing-px: 1px;
+  --spacing-0-5: 2px;
+  --spacing-1-5: 6px;
+  --spacing-2-5: 10px;
+  --spacing-3-5: 14px;
+  --spacing-4-5: 18px;
+  --rounded-none: 0px;
+  --rounded-xs: 2px;
+  --rounded-sm: 4px;
+  --rounded-md: 6px;
+  --rounded-lg: 8px;
+  --rounded-xl: 12px;
+  --rounded-2xl: 16px;
+  --rounded-3xl: 24px;
+  --rounded-4xl: 32px;
+  --rounded-full: 9999px;
+  --border-width-0: 0px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+  --border-width-8: 8px;
+  --border-width-default: 1px;
+  --opacity-50: 0.5;
+  --font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --text-xs-thin: 100 12px/16px var(--font-family);
+  --text-xs-extralight: 200 12px/16px var(--font-family);
+  --text-xs-light: 300 12px/16px var(--font-family);
+  --text-xs-regular: 400 12px/16px var(--font-family);
+  --text-xs-medium: 500 12px/16px var(--font-family);
+  --text-xs-semibold: 600 12px/16px var(--font-family);
+  --text-xs-bold: 700 12px/16px var(--font-family);
+  --text-xs-extrabold: 800 12px/16px var(--font-family);
+  --text-xs-black: 900 12px/16px var(--font-family);
+  --text-sm-thin: 100 14px/20px var(--font-family);
+  --text-sm-extralight: 200 14px/20px var(--font-family);
+  --text-sm-light: 300 14px/20px var(--font-family);
+  --text-sm-regular: 400 14px/20px var(--font-family);
+  --text-sm-medium: 500 14px/20px var(--font-family);
+  --text-sm-semibold: 600 14px/20px var(--font-family);
+  --text-sm-bold: 700 14px/20px var(--font-family);
+  --text-sm-extrabold: 800 14px/20px var(--font-family);
+  --text-sm-black: 900 14px/20px var(--font-family);
+  --text-base-thin: 100 16px/24px var(--font-family);
+  --text-base-extralight: 200 16px/24px var(--font-family);
+  --text-base-light: 300 16px/24px var(--font-family);
+  --text-base-regular: 400 16px/24px var(--font-family);
+  --text-base-medium: 500 16px/24px var(--font-family);
+  --text-base-semibold: 600 16px/24px var(--font-family);
+  --text-base-bold: 700 16px/24px var(--font-family);
+  --text-base-extrabold: 800 16px/24px var(--font-family);
+  --text-base-black: 900 16px/24px var(--font-family);
+  --text-lg-thin: 100 18px/28px var(--font-family);
+  --text-lg-extralight: 200 18px/28px var(--font-family);
+  --text-lg-light: 300 18px/28px var(--font-family);
+  --text-lg-regular: 400 18px/28px var(--font-family);
+  --text-lg-medium: 500 18px/28px var(--font-family);
+  --text-lg-semibold: 600 18px/28px var(--font-family);
+  --text-lg-bold: 700 18px/28px var(--font-family);
+  --text-lg-extrabold: 800 18px/28px var(--font-family);
+  --text-lg-black: 900 18px/28px var(--font-family);
+  --text-xl-thin: 100 20px/28px var(--font-family);
+  --text-xl-extralight: 200 20px/28px var(--font-family);
+  --text-xl-light: 300 20px/28px var(--font-family);
+  --text-xl-regular: 400 20px/28px var(--font-family);
+  --text-xl-medium: 500 20px/28px var(--font-family);
+  --text-xl-semibold: 600 20px/28px var(--font-family);
+  --text-xl-bold: 700 20px/28px var(--font-family);
+  --text-xl-extrabold: 800 20px/28px var(--font-family);
+  --text-xl-black: 900 20px/28px var(--font-family);
+  --text-2xl-thin: 100 24px/32px var(--font-family);
+  --text-2xl-extralight: 200 24px/32px var(--font-family);
+  --text-2xl-light: 300 24px/32px var(--font-family);
+  --text-2xl-regular: 400 24px/32px var(--font-family);
+  --text-2xl-medium: 500 24px/32px var(--font-family);
+  --text-2xl-semibold: 600 24px/32px var(--font-family);
+  --text-2xl-bold: 700 24px/32px var(--font-family);
+  --text-2xl-extrabold: 800 24px/32px var(--font-family);
+  --text-2xl-black: 900 24px/32px var(--font-family);
+  --text-3xl-thin: 100 30px/36px var(--font-family);
+  --text-3xl-extralight: 200 30px/36px var(--font-family);
+  --text-3xl-light: 300 30px/36px var(--font-family);
+  --text-3xl-regular: 400 30px/36px var(--font-family);
+  --text-3xl-medium: 500 30px/36px var(--font-family);
+  --text-3xl-semibold: 600 30px/36px var(--font-family);
+  --text-3xl-bold: 700 30px/36px var(--font-family);
+  --text-3xl-extrabold: 800 30px/36px var(--font-family);
+  --text-3xl-black: 900 30px/36px var(--font-family);
+  --text-4xl-thin: 100 36px/40px var(--font-family);
+  --text-4xl-extralight: 200 36px/40px var(--font-family);
+  --text-4xl-light: 300 36px/40px var(--font-family);
+  --text-4xl-regular: 400 36px/40px var(--font-family);
+  --text-4xl-medium: 500 36px/40px var(--font-family);
+  --text-4xl-semibold: 600 36px/40px var(--font-family);
+  --text-4xl-bold: 700 36px/40px var(--font-family);
+  --text-4xl-extrabold: 800 36px/40px var(--font-family);
+  --text-4xl-black: 900 36px/40px var(--font-family);
+  --shadow-2xs: 0px 1px 0px 0px rgba(0, 0, 0, 0.05);
+  --shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --bg-base: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --bg-raised: #ffffff;
+  --bg-inverse: #171717;
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-disabled: #f5f5f5;
+  --bg-interactive-hover: rgba(0, 0, 0, 0.05);
+  --bg-interactive-pressed: rgba(0, 0, 0, 0.1);
+  --bg-interactive-selected: rgba(0, 0, 0, 0.04);
+  --bg-inverse-overlay: rgba(23, 23, 23, 0.6);
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #a1a1a1;
+  --text-inverse: #fafafa;
+  --text-on-color: #ffffff;
+  --text-disabled: #a1a1a1;
+  --border-subtle: #f5f5f5;
+  --border-default: #e8e8e8;
+  --border-strong: #d4d4d4;
+  --border-selected: #171717;
+  --border-focus: #2474ff;
+  --border-disabled: #f5f5f5;
+  --border-danger: #ff0000;
+  --border-control: #737373;
+  --border-success: #009b68;
+  --border-warning: #d2a500;
+  --border-ring: #d4d4d4;
+  --border-ring-danger: #ffbfbf;
+  --border-field-focus: #a1a1a1;
+  --action-primary-default: #171717;
+  --action-primary-hover: #212121;
+  --action-primary-pressed: #404040;
+  --action-secondary-default: #ffffff;
+  --action-secondary-hover: #f5f5f5;
+  --action-secondary-pressed: #e8e8e8;
+  --action-danger-default: #db0000;
+  --action-danger-hover: #af0000;
+  --action-danger-pressed: #940808;
+  --action-soft-default: #f5f5f5;
+  --action-soft-hover: #e8e8e8;
+  --action-soft-pressed: #d4d4d4;
+  --feedback-success-bg: #ebfef5;
+  --feedback-success-text: #007a55;
+  --feedback-success-border: rgba(0, 155, 104, 0.1);
+  --feedback-success-dot: #0abf80;
+  --feedback-warning-bg: #fefee8;
+  --feedback-warning-text: #875a0c;
+  --feedback-warning-border: rgba(164, 116, 4, 0.1);
+  --feedback-warning-dot: #efcf03;
+  --feedback-danger-bg: #ffefef;
+  --feedback-danger-text: #db0000;
+  --feedback-danger-border: rgba(255, 146, 146, 0.2);
+  --feedback-danger-dot: #ff1f1f;
+  --feedback-info-bg: #eef6ff;
+  --feedback-info-text: #1447e1;
+  --feedback-info-border: rgba(27, 92, 245, 0.1);
+  --feedback-info-dot: #2474ff;
+  --feedback-neutral-bg: #f5f5f5;
+  --feedback-neutral-text: #525252;
+  --feedback-neutral-border: #e8e8e8;
+  --feedback-neutral-dot: #737373;
+  --avatar-blue-bg: #d9e9ff;
+  --avatar-blue-text: #1447e1;
+  --avatar-purple-bg: #ede7ff;
+  --avatar-purple-text: #6d3fd8;
+  --avatar-teal-bg: #ccfbf1;
+  --avatar-teal-text: #0f766e;
+  --avatar-pink-bg: #fce7f3;
+  --avatar-pink-text: #be185d;
+  --illustration-folder-back-from: #a1a1a1;
+  --illustration-folder-back-to: #8a8a8a;
+  --illustration-folder-front-from: #dcdcdc;
+  --illustration-folder-front-to: #b4b4b4;
+  --illustration-folder-highlight: rgba(255, 255, 255, 0.6);
+  --illustration-folder-brand-back-from: #00a862;
+  --illustration-folder-brand-back-to: #007a47;
+  --illustration-folder-brand-front-from: #00d686;
+  --illustration-folder-brand-front-to: #00a060;
+  --illustration-folder-brand-highlight: #00ff99;
+}
+[data-theme="dark"] {
+  --bg-base: #0a0a0a;
+  --bg-surface: #171717;
+  --bg-subtle: #212121;
+  --bg-raised: #212121;
+  --bg-inverse: #fafafa;
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --bg-disabled: #212121;
+  --bg-interactive-hover: rgba(255, 255, 255, 0.06);
+  --bg-interactive-pressed: rgba(255, 255, 255, 0.12);
+  --bg-interactive-selected: rgba(255, 255, 255, 0.06);
+  --bg-inverse-overlay: rgba(250, 250, 250, 0.6);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #737373;
+  --text-inverse: #171717;
+  --text-on-color: #ffffff;
+  --text-disabled: #737373;
+  --border-subtle: #212121;
+  --border-default: #404040;
+  --border-strong: #525252;
+  --border-selected: #fafafa;
+  --border-focus: #59a2ff;
+  --border-disabled: #212121;
+  --border-danger: #ff1f1f;
+  --border-control: #737373;
+  --border-success: #0abf80;
+  --border-warning: #efcf03;
+  --border-ring: #404040;
+  --border-ring-danger: #940808;
+  --border-field-focus: #737373;
+  --action-primary-default: #fafafa;
+  --action-primary-hover: #e8e8e8;
+  --action-primary-pressed: #d4d4d4;
+  --action-secondary-default: #171717;
+  --action-secondary-hover: #212121;
+  --action-secondary-pressed: #404040;
+  --action-danger-default: #db0000;
+  --action-danger-hover: #af0000;
+  --action-danger-pressed: #940808;
+  --action-soft-default: #212121;
+  --action-soft-hover: #404040;
+  --action-soft-pressed: #525252;
+  --feedback-success-bg: #012d22;
+  --feedback-success-text: #6aebb6;
+  --feedback-success-border: rgba(4, 80, 59, 0.5);
+  --feedback-success-dot: #2fd897;
+  --feedback-warning-bg: #432705;
+  --feedback-warning-text: #fff743;
+  --feedback-warning-border: rgba(115, 74, 16, 0.5);
+  --feedback-warning-dot: #ffe910;
+  --feedback-danger-bg: #520000;
+  --feedback-danger-text: #ff9292;
+  --feedback-danger-border: rgba(148, 8, 8, 0.5);
+  --feedback-danger-dot: #ff5454;
+  --feedback-info-bg: #142257;
+  --feedback-info-text: #8ec3ff;
+  --feedback-info-border: rgba(23, 58, 182, 0.5);
+  --feedback-info-dot: #59a2ff;
+  --feedback-neutral-bg: #212121;
+  --feedback-neutral-text: #a1a1a1;
+  --feedback-neutral-border: #404040;
+  --feedback-neutral-dot: #a1a1a1;
+  --avatar-blue-bg: #19358f;
+  --avatar-blue-text: #bcdaff;
+  --avatar-purple-bg: #4c1d95;
+  --avatar-purple-text: #ddd6fe;
+  --avatar-teal-bg: #134e4a;
+  --avatar-teal-text: #99f6e4;
+  --avatar-pink-bg: #831843;
+  --avatar-pink-text: #fbcfe8;
+  --illustration-folder-back-from: #6b6b6b;
+  --illustration-folder-back-to: #525252;
+  --illustration-folder-front-from: #969696;
+  --illustration-folder-front-to: #6e6e6e;
+  --illustration-folder-highlight: rgba(255, 255, 255, 0.25);
+  --illustration-folder-brand-back-from: #008a51;
+  --illustration-folder-brand-back-to: #005c36;
+  --illustration-folder-brand-front-from: #00b874;
+  --illustration-folder-brand-front-to: #007f4c;
+  --illustration-folder-brand-highlight: rgba(0, 255, 153, 0.5);
+}
+:root { --tds-motion-duration: 120ms; --tds-motion-easing: ease-out;
+  --tds-transition: background-color var(--tds-motion-duration) var(--tds-motion-easing), color var(--tds-motion-duration) var(--tds-motion-easing), box-shadow var(--tds-motion-duration) var(--tds-motion-easing), border-color var(--tds-motion-duration) var(--tds-motion-easing), opacity var(--tds-motion-duration) var(--tds-motion-easing), text-decoration-color var(--tds-motion-duration) var(--tds-motion-easing); }
+/* derle.mjs üretir, elle düzenleme */
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --spacing: 0.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+*, ::before, ::after {
+  box-sizing: border-box;
+  border: 0 solid var(--border);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  margin: 0px;
+  display: grid;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--background);
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  grid-template: 56px minmax(0, 1fr) / 340px minmax(0, 1fr);
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+h2, p {
+  margin: 0;
+}
+fieldset {
+  margin: 0px;
+  display: flex;
+  min-width: 0px;
+  flex-direction: column;
+  padding: 0px;
+}
+fieldset:disabled > * {
+  opacity: .5;
+}
+:is(button, input, select, textarea):focus-visible {
+  border-color: var(--ring);
+  --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  --tw-ring-color: var(--ring);
+  @supports (color: color-mix(in lab, red, red)) {
+    --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  --tw-outline-style: none;
+  outline-style: none;
+}
+.lab-top {
+  grid-column: span 2 / span 2;
+  display: grid;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+  padding-inline: calc(var(--spacing) * 4);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  > div {
+    display: flex;
+    min-width: 0px;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    &:last-child {
+      justify-content: flex-end;
+    }
+  }
+}
+.lab-title {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+.lab-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.lab-btn {
+  display: inline-flex;
+  height: calc(var(--spacing) * 8);
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--border);
+  background-color: var(--background);
+  padding-inline: calc(var(--spacing) * 3);
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--accent);
+    }
+  }
+  &:hover {
+    @media (hover: hover) {
+      color: var(--accent-foreground);
+    }
+  }
+  &:disabled {
+    pointer-events: none;
+  }
+  &:disabled {
+    opacity: 50%;
+  }
+  &:is([data-theme="dark"] *) {
+    border-color: var(--input);
+  }
+  &:is([data-theme="dark"] *) {
+    background-color: var(--input);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+  }
+  &:is([data-theme="dark"] *) {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--input);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--input) 50%, transparent);
+        }
+      }
+    }
+  }
+}
+.lab-btn.lab-primary {
+  border-color: transparent;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--primary);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+      }
+    }
+  }
+  &:is([data-theme="dark"] *) {
+    background-color: var(--primary);
+  }
+  &:is([data-theme="dark"] *) {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--primary);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+        }
+      }
+    }
+  }
+}
+.lab-btn[aria-pressed="true"] {
+  border-color: var(--lab-select, #2563eb);
+  background: var(--lab-select, #2563eb);
+  color: #fff;
+}
+.lab-icon {
+  display: inline-flex;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--accent);
+    }
+  }
+  &:disabled {
+    pointer-events: none;
+  }
+  &:disabled {
+    opacity: 50%;
+  }
+}
+.lab-icon.sm {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  color: var(--muted-foreground);
+}
+.lab-sep {
+  margin-inline: var(--spacing);
+  height: calc(var(--spacing) * 5);
+  width: 1px;
+  background-color: var(--border);
+}
+.tds-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.lab-dots {
+  display: inline-flex;
+  > i {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: solid;
+    border-style: solid;
+    border-color: var(--border);
+    & + i {
+      margin-left: -5px;
+    }
+  }
+}
+.lab-seg, .lab-tabs {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--muted);
+  padding: 3px;
+  > button {
+    display: inline-flex;
+    height: calc(var(--spacing) * 7);
+    flex: 1;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    padding-inline: calc(var(--spacing) * 3);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    &:hover {
+      @media (hover: hover) {
+        color: var(--foreground);
+      }
+    }
+    &:is([aria-selected="true"], [aria-pressed="true"]) {
+      background-color: var(--background);
+      color: var(--foreground);
+      --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+      &:is([data-theme="dark"] *) {
+        background-color: var(--input);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--input) 60%, transparent);
+        }
+      }
+    }
+  }
+}
+.lab-panel {
+  display: flex;
+  min-height: 0px;
+  flex-direction: column;
+  border-right-style: var(--tw-border-style);
+  border-right-width: 1px;
+}
+.lab-tabs {
+  margin: calc(var(--spacing) * 4);
+  margin-bottom: calc(var(--spacing) * 3);
+  > button {
+    padding: 0;
+  }
+}
+.lab-scroll {
+  display: flex;
+  min-height: 0px;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+  scrollbar-width: thin;
+}
+.lab-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+  padding: calc(var(--spacing) * 4);
+  &:last-child {
+    border-bottom: 0;
+  }
+  > h2 {
+    display: flex;
+    height: calc(var(--spacing) * 6);
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  > fieldset {
+    gap: calc(var(--spacing) * 3);
+  }
+}
+.lab-select {
+  display: flex;
+  height: calc(var(--spacing) * 9);
+  width: 100%;
+  min-width: 0px;
+  cursor: pointer;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--input);
+  background-color: transparent;
+  padding-inline: calc(var(--spacing) * 3);
+  text-align: left;
+  --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--accent);
+    }
+  }
+  &:is([data-theme="dark"] *) {
+    background-color: var(--input);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+  }
+  > .t {
+    min-width: 0px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.lab-line {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+.lab-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  > output {
+    color: var(--muted-foreground);
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+}
+.lab-range {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  > input {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+}
+.lab-shade {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  > div:last-child {
+    display: flex;
+    gap: var(--spacing);
+    > button {
+      height: calc(var(--spacing) * 7);
+      min-width: 0px;
+      flex: 1;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+      --tw-border-style: solid;
+      border-style: solid;
+      border-color: var(--border);
+      padding: 0px;
+    }
+  }
+}
+.lab-hues {
+  display: grid;
+  justify-content: space-between;
+  row-gap: calc(var(--spacing) * 2);
+  grid-template-columns: repeat(9, 28px);
+  > button {
+    width: calc(var(--spacing) * 7);
+    height: calc(var(--spacing) * 7);
+    cursor: pointer;
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: solid;
+    border-style: solid;
+    border-color: var(--border);
+    padding: 0px;
+  }
+}
+:is(.lab-shade, .lab-hues, .lab-ramp) button[aria-pressed="true"] {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+.lab-prop {
+  display: grid;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  grid-template-columns: minmax(0, 1fr) 124px 48px;
+  > label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  > span {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+.lab-lock {
+  opacity: .45;
+  &:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    opacity: 1;
+  }
+  &[aria-pressed="true"] {
+    background-color: var(--accent);
+    color: var(--foreground);
+  }
+}
+.lab-hex {
+  display: flex;
+  height: calc(var(--spacing) * 8);
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--input);
+  background-color: transparent;
+  padding-left: var(--spacing);
+  --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  &:is([data-theme="dark"] *) {
+    background-color: var(--input);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+  }
+  &:focus-within {
+    border-color: var(--ring);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--ring);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+  &:has([aria-invalid="true"]) {
+    border-color: var(--destructive);
+    --tw-ring-color: var(--destructive);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+    }
+  }
+  > :disabled {
+    cursor: not-allowed;
+  }
+  .lab-prop > & > :disabled {
+    opacity: .5;
+  }
+  fieldset:disabled & > :disabled {
+    opacity: 1;
+  }
+  > input {
+    height: 100%;
+    width: 100%;
+    min-width: 0px;
+    background-color: transparent;
+    padding: 0px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-outline-style: none;
+    outline-style: none;
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+    &:focus-visible {
+      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+}
+.lab-swatch {
+  --c: transparent;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--border);
+  padding: 0px;
+  background: linear-gradient(var(--c), var(--c)), repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+}
+fieldset:not(.lab-group fieldset) .lab-prop {
+  grid-template-columns: minmax(0, 1fr) 176px 24px;
+}
+.lab-prop > .t {
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.lab-nums {
+  display: flex;
+  gap: var(--spacing);
+}
+.lab-num {
+  display: flex;
+  height: calc(var(--spacing) * 8);
+  min-width: 0px;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing);
+  border-radius: var(--radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--input);
+  background-color: transparent;
+  padding-inline: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+  --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  &:is([data-theme="dark"] *) {
+    background-color: var(--input);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+  }
+  &:focus-within {
+    border-color: var(--ring);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--ring);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+  > span {
+    color: var(--muted-foreground);
+  }
+  > input {
+    height: 100%;
+    width: 100%;
+    min-width: 0px;
+    background-color: transparent;
+    padding: 0px;
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+    --tw-outline-style: none;
+    outline-style: none;
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+    &:focus-visible {
+      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    appearance: textfield;
+    &::-webkit-inner-spin-button {
+      display: none;
+    }
+    &:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+  }
+}
+.lab-note {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+  color: var(--muted-foreground);
+}
+.lab-new {
+  display: flex;
+  padding-right: calc(var(--spacing) * 1.5);
+  color: var(--muted-foreground);
+}
+.lab-huesets {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+.lab-huesets > h3 {
+  margin: 0px;
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+  color: var(--muted-foreground);
+}
+.lab-outs {
+  display: flex;
+}
+.lab-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing);
+  > button {
+    height: calc(var(--spacing) * 7);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    padding-inline: calc(var(--spacing) * 2.5);
+    color: var(--muted-foreground);
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--accent);
+      }
+    }
+    &[aria-pressed="true"] {
+      background-color: var(--accent);
+      --tw-font-weight: var(--font-weight-medium);
+      font-weight: var(--font-weight-medium);
+      color: var(--foreground);
+    }
+  }
+}
+.lab-list {
+  display: flex;
+  flex-direction: column;
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+  padding-inline: calc(var(--spacing) * 2);
+  padding-block: calc(var(--spacing) * 3);
+  &:last-child {
+    border-bottom: 0;
+  }
+  > h2 {
+    padding-inline: calc(var(--spacing) * 2);
+    padding-bottom: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--muted-foreground);
+  }
+}
+.lab-item {
+  display: flex;
+  min-height: calc(var(--spacing) * 9);
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  padding-inline: calc(var(--spacing) * 2);
+  padding-block: calc(var(--spacing) * 1.5);
+  text-align: left;
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--accent);
+    }
+  }
+  > .t {
+    min-width: 0px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  > .h {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--muted-foreground);
+  }
+  > .tds-icon {
+    color: var(--muted-foreground);
+  }
+  > .lab-swatch {
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+  }
+  &[data-off] > .lab-swatch {
+    opacity: .35;
+  }
+}
+.lab-edited {
+  width: calc(var(--spacing) * 1.5);
+  height: calc(var(--spacing) * 1.5);
+  flex-shrink: 0;
+  border-radius: calc(infinity * 1px);
+  background: var(--lab-select, #2563eb);
+}
+.lab-head {
+  position: sticky;
+  top: 0px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+  background-color: var(--background);
+  padding-inline: calc(var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 3);
+  > h2 {
+    min-width: 0px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+.lab-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 2);
+  > button {
+    height: calc(var(--spacing) * 9);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: solid;
+    border-style: solid;
+    border-color: var(--border);
+    background-color: transparent;
+    padding: 0px;
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--accent);
+      }
+    }
+    &[aria-pressed="true"] {
+      border-color: var(--lab-select, #2563eb);
+      box-shadow: inset 0 0 0 1px var(--lab-select, #2563eb);
+    }
+  }
+}
+.lab-shadows {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 2);
+  > button {
+    display: flex;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 2.5);
+    border-radius: var(--radius-md);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: solid;
+    border-style: solid;
+    border-color: var(--border);
+    background-color: var(--muted);
+    padding-inline: 0px;
+    padding-top: calc(var(--spacing) * 3);
+    padding-bottom: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--ring);
+      }
+    }
+    > i {
+      height: calc(var(--spacing) * 6);
+      width: calc(var(--spacing) * 9);
+      border-radius: var(--radius-sm);
+      background-color: var(--background);
+    }
+    &[aria-pressed="true"] {
+      border-color: var(--lab-select, #2563eb);
+      box-shadow: inset 0 0 0 1px var(--lab-select, #2563eb);
+    }
+  }
+}
+.lab-link {
+  display: inline-flex;
+  width: fit-content;
+  cursor: pointer;
+  align-items: center;
+  gap: var(--spacing);
+  background-color: transparent;
+  padding: 0px;
+  color: var(--muted-foreground);
+  &:hover {
+    @media (hover: hover) {
+      color: var(--foreground);
+    }
+  }
+}
+.lab-stage {
+  min-width: 0px;
+  background-color: var(--muted);
+  padding: calc(var(--spacing) * 4);
+}
+.lab-stage > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--border);
+  background-color: var(--background);
+}
+.lab-stage:fullscreen {
+  padding: 0;
+  > iframe {
+    border: 0;
+    border-radius: 0;
+  }
+}
+.lab-pop {
+  position: fixed;
+  margin: 0px;
+  max-height: min(480px, 80dvh);
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--border);
+  background-color: var(--popover);
+  padding: var(--spacing);
+  color: var(--popover-foreground);
+  --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  inset: auto;
+}
+.lab-opt {
+  display: flex;
+  min-height: calc(var(--spacing) * 8);
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  padding-inline: calc(var(--spacing) * 2);
+  padding-block: calc(var(--spacing) * 1.5);
+  text-align: left;
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--accent);
+    }
+  }
+  &:disabled {
+    pointer-events: none;
+  }
+  &:disabled {
+    opacity: 50%;
+  }
+  > .t {
+    flex: 1;
+  }
+}
+.lab-pop h3 {
+  margin: 0px;
+  padding-inline: calc(var(--spacing) * 2);
+  padding-top: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+  color: var(--muted-foreground);
+}
+.lab-custom {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2);
+  > div {
+    display: flex;
+    gap: calc(var(--spacing) * 2);
+  }
+  > label {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    color: var(--muted-foreground);
+  }
+  input {
+    height: calc(var(--spacing) * 8);
+    border-radius: var(--radius-md);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: solid;
+    border-style: solid;
+    border-color: var(--input);
+    background-color: transparent;
+    padding-inline: calc(var(--spacing) * 2);
+    color: var(--foreground);
+  }
+  [type="color"] {
+    width: calc(var(--spacing) * 11);
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: var(--spacing);
+  }
+  [data-hex] {
+    min-width: 0px;
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  [type="range"] {
+    min-width: 0px;
+    flex: 1;
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+    padding: 0px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  [type="number"] {
+    width: calc(var(--spacing) * 14);
+    text-align: right;
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+    appearance: textfield;
+  }
+  [aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+}
+.lab-find {
+  margin-inline: calc(var(--spacing) * 2);
+  margin-bottom: var(--spacing);
+  height: calc(var(--spacing) * 8);
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--input);
+  background-color: transparent;
+  padding-inline: calc(var(--spacing) * 2);
+}
+.lab-vars {
+  min-height: 0px;
+  overflow-y: auto;
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+  padding-bottom: var(--spacing);
+  scrollbar-width: thin;
+  .lab-opt {
+    min-height: calc(var(--spacing) * 7);
+    padding-block: var(--spacing);
+    &[hidden] {
+      display: none;
+    }
+    &[aria-pressed="true"] {
+      background-color: var(--accent);
+      --tw-font-weight: var(--font-weight-medium);
+      font-weight: var(--font-weight-medium);
+    }
+    &:not([aria-pressed="true"]) > .tds-icon {
+      display: none;
+    }
+    > .lab-swatch {
+      width: calc(var(--spacing) * 4);
+      height: calc(var(--spacing) * 4);
+    }
+  }
+}
+.lab-pop:has(.lab-custom):popover-open {
+  display: flex;
+  width: calc(var(--spacing) * 80);
+  flex-direction: column;
+  overflow: hidden;
+}
+.lab-ramp {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  padding-inline: calc(var(--spacing) * 2);
+  padding-block: calc(var(--spacing) * 0.5);
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+  &[hidden] {
+    display: none;
+  }
+  > span {
+    width: calc(var(--spacing) * 14);
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+  > div {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 0.5);
+    > button {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      border-radius: var(--radius-xs);
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+      --tw-border-style: solid;
+      border-style: solid;
+      border-color: var(--border);
+      padding: 0px;
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+}
+.lab-dialog {
+  margin: auto;
+  width: min(640px, calc(100vw - 2rem));
+  border-radius: var(--radius-lg);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: solid;
+  border-style: solid;
+  border-color: var(--border);
+  background-color: var(--background);
+  padding: calc(var(--spacing) * 6);
+  color: var(--foreground);
+  --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  &::backdrop {
+    background: rgb(0 0 0 / 50%);
+  }
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+  }
+  h2 {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  textarea {
+    height: 50dvh;
+    width: 100%;
+    resize: none;
+    border-radius: var(--radius-md);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    --tw-border-style: solid;
+    border-style: solid;
+    border-color: var(--input);
+    background-color: var(--muted);
+    padding: calc(var(--spacing) * 3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+}
+.lab-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--spacing) * 2);
+}
+@media (max-width: 1180px) {
+  .lab-top .w {
+    display: none;
+  }
+  .lab-top .lab-btn:has(.w) {
+    padding: 0 8px;
+  }
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-border-style: solid;
+      --tw-font-weight: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+    }
+  }
+}
+
+/* Lab'in arayüzü de kendi token'larımızı kullanır: lab.css'teki renk adları burada bizimkilere bağlanır. */
+:root, [data-theme="dark"] {
+  --background: var(--bg-surface); --foreground: var(--text-primary); --popover: var(--bg-raised); --popover-foreground: var(--text-primary);
+  --primary: var(--action-primary-default); --primary-foreground: var(--text-inverse); --muted: var(--bg-subtle); --muted-foreground: var(--text-secondary);
+  --accent: var(--bg-interactive-hover); --accent-foreground: var(--text-primary); --border: var(--border-default); --input: var(--border-default); --ring: var(--border-focus); --destructive: var(--border-danger);
+  --lab-select: var(--border-focus);
+}
+.lab-btn, .lab-select, .lab-hex:not(:focus-within) { box-shadow: none; }
+
+</style>
+</head>
+<body>
+<header class="lab-top" id="top"></header>
+<aside class="lab-panel" aria-label="Theme controls">
+  <div class="lab-tabs" role="tablist"><button type="button" role="tab" data-tab="theme">Theme</button><button type="button" role="tab" data-tab="components">Components</button><button type="button" role="tab" data-tab="colors">Colors</button></div>
+  <div class="lab-scroll" id="panel"></div>
+</aside>
+<main class="lab-stage"><iframe id="view" title="Preview" allow="clipboard-write"></iframe></main>
+<div class="lab-pop" id="pop" popover></div>
+<dialog class="lab-dialog" id="export" aria-labelledby="export-title"></dialog>
+<script>
+window.TDS_PHOSPHOR = {"Regular":{"ArrowClockwise":"<path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"/>","ArrowCounterClockwise":"<path d=\"M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z\"/>","ArrowsOut":"<path d=\"M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z\"/>","Bell":"<path d=\"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z\"/>","CalendarBlank":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"/>","CaretDown":"<path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/>","CaretLeft":"<path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/>","CaretRight":"<path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/>","CaretUp":"<path d=\"M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z\"/>","Check":"<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>","CheckCircle":"<path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>","Clock":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/>","Copy":"<path d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z\"/>","CursorClick":"<path d=\"M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z\"/>","DotsThree":"<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/>","Eye":"<path d=\"M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z\"/>","FloppyDisk":"<path d=\"M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z\"/>","FolderSimple":"<path d=\"M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z\"/>","Funnel":"<path d=\"M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z\"/>","Gear":"<path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z\"/>","Heart":"<path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/>","Info":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/>","Lock":"<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z\"/>","LockSimple":"<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"/>","MagnifyingGlass":"<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>","Minus":"<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z\"/>","Moon":"<path d=\"M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z\"/>","PencilSimple":"<path d=\"M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z\"/>","Plus":"<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>","Question":"<path d=\"M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>","Shuffle":"<path d=\"M237.66,178.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L212.69,192H200.94a72.12,72.12,0,0,1-58.59-30.15l-41.72-58.4A56.1,56.1,0,0,0,55.06,80H32a8,8,0,0,1,0-16H55.06a72.12,72.12,0,0,1,58.59,30.15l41.72,58.4A56.1,56.1,0,0,0,200.94,176h11.75l-10.35-10.34a8,8,0,0,1,11.32-11.32ZM143,107a8,8,0,0,0,11.16-1.86l1.2-1.67A56.1,56.1,0,0,1,200.94,80h11.75L202.34,90.34a8,8,0,0,0,11.32,11.32l24-24a8,8,0,0,0,0-11.32l-24-24a8,8,0,0,0-11.32,11.32L212.69,64H200.94a72.12,72.12,0,0,0-58.59,30.15l-1.2,1.67A8,8,0,0,0,143,107Zm-30,42a8,8,0,0,0-11.16,1.86l-1.2,1.67A56.1,56.1,0,0,1,55.06,176H32a8,8,0,0,0,0,16H55.06a72.12,72.12,0,0,0,58.59-30.15l1.2-1.67A8,8,0,0,0,113,149Z\"/>","SquaresFour":"<path d=\"M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z\"/>","Star":"<path d=\"M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z\"/>","Sun":"<path d=\"M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z\"/>","Trash":"<path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/>","User":"<path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"/>","Warning":"<path d=\"M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z\"/>","WarningCircle":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/>","X":"<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>"},"Fill":{}};
+// Phosphor paketinde olmayan özel ikonlar (Figma → Icons sayfası → Custom Icons).
+// Phosphor ikonları buraya yazılmaz; build onları lib/icons.mjs ile gömer.
+// Yeni özel ikon: Figma'dan 32×32 SVG olarak dışa aktar, sadece <path> kısımlarını fill'siz yaz (currentColor ile boyanır).
+window.TDS_ICONS = {
+  // tabii işareti (Figma → Icons → Custom Icons → tabiiIcon). Status'ta "On tabii / Not on tabii" kaynağı.
+  TabiiIcon: '<path d="M27.2679 16.0315L29.3337 10.7991L23.5121 8.52968L21.1959 2.66675L16.0003 4.74715L10.7421 2.66675L8.48859 8.46661L2.66699 10.7991L4.73272 16.0315L2.66699 21.2641L8.48859 23.5335L10.7421 29.3334L15.9378 27.253L21.1334 29.3334L23.3869 23.5335L29.2085 21.2641L27.2679 16.0315ZM17.1271 19.9402L16.0003 22.777L14.8735 19.9402L10.3039 21.7683L12.1193 17.1663L9.30232 16.0315L12.1193 14.8969L10.3039 10.2947L14.8735 12.123L16.0003 9.28608L17.1271 12.123L21.6967 10.2947L19.8814 14.8969L22.6983 16.0315L19.8814 17.1663L21.6967 21.7683L17.1271 19.9402Z"/>',
+};
+// Tarayıcı tarafı temel: komponent kayıt defteri, ikonlar, spec okuma ve açılır menü.
+// Kurallar: rules/core/interaction/code-layer.md
+(function () {
+  const comps = {};
+  const menus = {};
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  const TDS = {
+    esc,
+    slug,
+    register(name, def) { comps[name] = def; },
+    get(name) { return comps[name]; },
+    // HTML string döndürür. İç içe komponentler birbirini bununla çağırır.
+    render(name, props) {
+      if (!comps[name]) throw new Error(`"${name}" komponenti bu sayfaya eklenmemiş (page.json → components)`);
+      return comps[name].render({ ...comps[name].defaults, ...props });
+    },
+
+    // İkon: Figma'daki Icons sayfasıyla aynı paket (Phosphor), build sırasında SVG olarak gömülür.
+    // Weight: "Regular" veya "Fill". Boyut verilmezse komponentin CSS'i (spec'teki Icon sütunu) belirler.
+    // SVG'nin kendi boyutu 1em'dir: CSS yüklenmese bile ikon yazı boyutunu aşmaz.
+    // attrs: ikonun kendisine eklenecek nitelikler (ör. 'data-part="submenu"'). İkon ekstra bir kutuya sarılmaz,
+    // yoksa satır yüksekliği yüzünden 16×16 ikon 16×20 kutuda durur.
+    icon(name, size, weight = 'Regular', attrs = '') {
+      const st = size ? ` style="font-size:${size}px"` : '';
+      const custom = (window.TDS_ICONS || {})[name];
+      const paths = custom || ((window.TDS_PHOSPHOR || {})[weight] || {})[name];
+      if (!paths) {
+        console.warn(`TDS.icon: "${name}" (${weight}) bu sayfaya gömülmemiş. interaction/shared/icon-list.json dosyasına ekleyip build'i çalıştır.`);
+        return `<span class="tds-icon" aria-hidden="true"${st} title="${esc(name)}"></span>`;
+      }
+      const viewBox = custom ? '0 0 32 32' : '0 0 256 256';
+      // Boyut verildiyse SVG'ye px olarak yazılır: CSS'ten bağımsız, Figma'daki ikon boyutuyla birebir.
+      const dim = size ? `${size}px` : '1em';
+      const box = size ? ` style="width:${size}px;height:${size}px;font-size:${size}px"` : '';
+      return `<span class="tds-icon"${attrs ? " " + attrs : ""} aria-hidden="true"${box}><svg width="${dim}" height="${dim}" viewBox="${viewBox}" fill="currentColor" focusable="false">${paths}</svg></span>`;
+    },
+    // Spec tablosu satırı: TDS.spec('button', 'Sizes', 'size', 'Medium') → { size, height, icon, ... }
+    // Komponentler ikon boyutunu buradan alır, böylece Figma'daki komponentle aynı olur.
+    spec(name, heading, key, value, index = 0) {
+      const t = ((window.TDS_SPEC || {})[name] || {})[heading];
+      const rows = (t && t[index]) || [];
+      return key ? (rows.find((r) => String(r[key]).toLowerCase() === String(value).toLowerCase()) || {}) : rows;
+    },
+    // "16 (`Spacing/4`)" → 16, "`Spacing/3` (12)" → 12 (lib/spec.mjs → v.num ile aynı)
+    num(cell) { const n = ((cell) => { const s = String(cell == null ? '' : cell).trim(); const lead = /^-?\d+(?:\.\d+)?/.exec(s); if (lead) return parseFloat(lead[0]); const par = /\((\d+(?:\.\d+)?)\)/.exec(s); if (par) return parseFloat(par[1]); const any = /\d+(?:\.\d+)?/.exec(s); return any ? parseFloat(any[0]) : NaN; })(cell); return Number.isFinite(n) ? n : undefined; },
+    iconNames(weight = 'Regular') { return Object.keys((window.TDS_PHOSPHOR || {})[weight] || {}); },
+    // Bayrak: Figma'daki Flags (circle-flags). Kod: "TR", "DE"…
+    flag(code, size = 14) {
+      return `<img class="tds-flag" src="https://hatscripts.github.io/circle-flags/flags/${String(code).toLowerCase()}.svg" width="${size}" height="${size}" alt="">`;
+    },
+
+    // Açılır menü. Bir tetikleyiciye data-tds-menu="<isim>" verilir; menü içeriği TDS.menus ile tanımlanır.
+    menus,
+    defineMenu(name, props) { menus[name] = props; },
+    closeMenu(returnFocus) {
+      const all = document.querySelectorAll('.tds-popover');
+      if (!all.length) return;
+      const trigger = all[0]._trigger;
+      all.forEach((p) => p.remove());
+      if (trigger) { trigger.setAttribute('aria-expanded', 'false'); if (returnFocus) trigger.focus(); }
+    },
+    // Alt menü: data-tds-submenu="<isim>" olan satırın üzerine gelince, tıklayınca veya → ile yanında açılır.
+    // ← veya Escape alt menüyü kapatır ve odağı satıra geri verir.
+    closeSubmenu(returnFocus) {
+      const sub = document.querySelector('.tds-popover[data-submenu]');
+      if (!sub) return;
+      const item = sub._item;
+      sub.remove();
+      if (item) { item.setAttribute('aria-expanded', 'false'); if (returnFocus) item.focus(); }
+    },
+    openSubmenu(item, focusFirst) {
+      const open = document.querySelector('.tds-popover[data-submenu]');
+      if (open && open._item === item) return;
+      TDS.closeSubmenu();
+      const name = item.dataset.tdsSubmenu;
+      const props = typeof menus[name] === 'function' ? menus[name](item) : menus[name];
+      if (!props) return;
+      const parent = item.closest('.tds-popover');
+      const pop = document.createElement('div');
+      pop.className = 'tds-popover';
+      pop.dataset.submenu = '';
+      pop._trigger = parent._trigger;
+      pop._item = item;
+      pop.innerHTML = TDS.render('menu', props);
+      const gap = 4; // Menu spec: menünün tetikleyiciye uzaklığı
+      const { top, left } = TDS.place(item, pop, (r) => ({ top: r.top - gap, left: r.right + gap }));
+      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`;
+      item.setAttribute('aria-expanded', 'true');
+      if (focusFirst) pop.querySelector('[role="menuitem"]:not([aria-disabled="true"])')?.focus({ preventScroll: true });
+    },
+    // Açılan katmanı (menü, tooltip) tetikleyicinin yanına koyar. Tetikleyici yakınlaştırılmış sahnedeyse
+    // ([data-tds-layer]) katman da sahnenin içine girer, böylece aynı ölçekte durur ve yerinden kaymaz.
+    place(trigger, el, fn) {
+      const layer = trigger.closest('[data-tds-layer]');
+      const box = layer || document.body;
+      box.appendChild(el);
+      const c = layer ? layer.getBoundingClientRect() : { top: -window.scrollY, left: -window.scrollX };
+      const s = layer && layer.offsetWidth ? c.width / layer.offsetWidth : 1;
+      const t = trigger.getBoundingClientRect();
+      const r = { top: (t.top - c.top) / s, bottom: (t.bottom - c.top) / s, left: (t.left - c.left) / s, right: (t.right - c.left) / s, width: t.width / s, height: t.height / s };
+      const pos = fn(r, { width: el.offsetWidth, height: el.offsetHeight });
+      if (!layer) pos.left = Math.max(8, pos.left);
+      return pos;
+    },
+    openMenu(trigger) {
+      TDS.closeMenu();
+      const name = trigger.dataset.tdsMenu;
+      const props = typeof menus[name] === 'function' ? menus[name](trigger) : menus[name];
+      if (!props) return;
+      const pop = document.createElement('div');
+      pop.className = 'tds-popover';
+      pop._trigger = trigger;
+      pop.innerHTML = TDS.render('menu', props);
+      const gap = 4; // Menu spec: "Opens 4 px below its trigger"
+      const align = trigger.dataset.tdsAlign || 'start';
+      // Altta yer yoksa (ve üstte varsa) menü tetikleyicinin üstüne açılır; sayfa aşağı uzamaz.
+      const t = trigger.getBoundingClientRect();
+      const { top, left } = TDS.place(trigger, pop, (r, p) => ({
+        top: t.bottom + gap + p.height > window.innerHeight && t.top - gap - p.height >= 0 ? r.top - gap - p.height : r.bottom + gap,
+        left: align === 'end' ? r.right - p.width : r.left }));
+      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`;
+      trigger.setAttribute('aria-expanded', 'true');
+      const first = pop.querySelector('[role="menuitem"]:not([aria-disabled="true"])');
+      // preventScroll: menü açılınca sahne kendiliğinden kaymasın; taşan menüye kullanıcı kaydırarak ulaşır.
+      if (first) first.focus({ preventScroll: true });
+    },
+
+    // Durumlu komponentler (takvim, filtre grubu, tag input…): kök elemanda data-tds-comp ve data-tds-props durur.
+    // TDS.update(el, { ... }) props'u değiştirip komponenti yeniden çizer ve odağı aynı parçaya geri verir.
+    props(p) { return ` data-tds-props="${esc(JSON.stringify(p))}"`; },
+    read(el) { return JSON.parse(el.dataset.tdsProps || '{}'); },
+    update(el, patch, focus) {
+      const name = el.dataset.tdsComp;
+      const next = { ...TDS.read(el), ...patch };
+      const tmp = document.createElement('div');
+      tmp.innerHTML = TDS.render(name, next);
+      const fresh = tmp.firstElementChild;
+      el.replaceWith(fresh);
+      if (focus) { const f = fresh.querySelector(focus); if (f) { f.focus(); if (f.setSelectionRange && f.value != null) f.setSelectionRange(f.value.length, f.value.length); } }
+      return fresh;
+    },
+
+    // Tooltip: tetikleyiciye data-tds-tooltip="Metin" verilir. Üzerinde ~500 ms durunca veya klavye odağında açılır
+    // (components/tooltip/spec.md). Çizimi tooltip komponenti yapar.
+    tooltipDelay: 500,
+
+    // Playground arayüzü shared/playground.js dosyasında: TDS.playground(mount, page).
+  };
+
+  // Tooltip davranışı.
+  let tipTimer = null;
+  const hideTip = () => { clearTimeout(tipTimer); document.querySelectorAll('.tds-tooltip-layer').forEach((t) => t.remove()); };
+  const showTip = (trigger) => {
+    hideTip();
+    if (!comps.tooltip) return;
+    const layer = document.createElement('div');
+    layer.className = 'tds-tooltip-layer';
+    const placement = trigger.dataset.tdsPlacement || 'Top';
+    layer.innerHTML = TDS.render('tooltip', { Text: trigger.dataset.tdsTooltip, 'Show Shortcut': false, Placement: placement });
+    const gap = 4;
+    const pos = TDS.place(trigger, layer, (r, t) => ({
+      Top: { left: r.left + r.width / 2 - t.width / 2, top: r.top - t.height - gap },
+      Bottom: { left: r.left + r.width / 2 - t.width / 2, top: r.bottom + gap },
+      Left: { left: r.left - t.width - gap, top: r.top + r.height / 2 - t.height / 2 },
+      Right: { left: r.right + gap, top: r.top + r.height / 2 - t.height / 2 },
+    }[placement]));
+    layer.style.left = `${pos.left}px`;
+    layer.style.top = `${pos.top}px`;
+    requestAnimationFrame(() => layer.classList.add('is-open'));
+  };
+  document.addEventListener('pointerover', (e) => {
+    const t = e.target.closest('[data-tds-tooltip]');
+    if (!t) return;
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => showTip(t), TDS.tooltipDelay);
+  });
+  document.addEventListener('pointerout', (e) => { if (e.target.closest('[data-tds-tooltip]')) hideTip(); });
+  document.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-tds-tooltip]'); if (t && t.matches(':focus-visible')) showTip(t); });
+  document.addEventListener('focusout', (e) => { if (e.target.closest && e.target.closest('[data-tds-tooltip]')) hideTip(); });
+
+  // Menü davranışı: tıklama, klavye (oklar, Enter, Escape, Tab) ve dışarı tıklama.
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-tds-menu]');
+    if (trigger && !trigger.disabled) {
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      if (isOpen) TDS.closeMenu(); else TDS.openMenu(trigger);
+      return;
+    }
+    const item = e.target.closest('.tds-popover [role="menuitem"]');
+    if (item) {
+      if (item.getAttribute('aria-disabled') === 'true') return;
+      if (item.dataset.tdsSubmenu) { TDS.openSubmenu(item, true); return; }
+      // Seçilen satır tetikleyiciye bildirilir (Select, Phone Field, takvim başlığı değeri buradan alır).
+      const trigger = item.closest('.tds-popover')._trigger;
+      const value = item.dataset.value || item.querySelector('.tds-menu-item-label')?.textContent || '';
+      TDS.closeMenu(true);
+      if (trigger && trigger.isConnected) trigger.dispatchEvent(new CustomEvent('tds-menu-select', { bubbles: true, detail: { value } }));
+      return;
+    }
+    if (!e.target.closest('.tds-popover')) TDS.closeMenu();
+  });
+  // Alt menü üzerine gelince açılır; menüde başka bir satıra geçince kapanır.
+  let subTimer = null;
+  document.addEventListener('pointerover', (e) => {
+    const item = e.target.closest && e.target.closest('.tds-popover:not([data-submenu]) [role="menuitem"]');
+    if (!item) return;
+    clearTimeout(subTimer);
+    subTimer = setTimeout(() => { if (item.dataset.tdsSubmenu) TDS.openSubmenu(item, false); else TDS.closeSubmenu(); }, 150);
+  });
+  document.addEventListener('keydown', (e) => {
+    const pops = document.querySelectorAll('.tds-popover');
+    if (!pops.length) return;
+    const pop = (document.activeElement && document.activeElement.closest && document.activeElement.closest('.tds-popover')) || pops[pops.length - 1];
+    const items = [...pop.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])')];
+    const i = items.indexOf(document.activeElement);
+    const inSub = pop.hasAttribute('data-submenu');
+    if ((e.key === 'Escape' || e.key === 'ArrowLeft') && inSub) { e.preventDefault(); TDS.closeSubmenu(true); }
+    else if (e.key === 'ArrowRight' && i >= 0 && items[i].dataset.tdsSubmenu) { e.preventDefault(); TDS.openSubmenu(items[i], true); }
+    else if (e.key === 'Escape') { e.preventDefault(); TDS.closeMenu(true); }
+    else if (e.key === 'Tab') TDS.closeMenu();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0])?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1])?.focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0]?.focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1]?.focus(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && i >= 0) { e.preventDefault(); items[i].click(); }
+  });
+
+  window.TDS = TDS;
+})();
+window.TDS_TOKENS = {"primitives":{"neutral/50":"#fafafa","neutral/100":"#f5f5f5","neutral/200":"#e8e8e8","neutral/300":"#d4d4d4","neutral/400":"#a1a1a1","neutral/500":"#737373","neutral/600":"#525252","neutral/700":"#404040","neutral/800":"#212121","neutral/900":"#171717","neutral/950":"#0a0a0a","gray/50":"#f6f6f5","gray/100":"#e7e7e6","gray/200":"#d1d2cf","gray/300":"#b1b2ae","gray/400":"#8a8b85","gray/500":"#6a6b66","gray/600":"#5e5f5b","gray/700":"#50514d","gray/800":"#464644","gray/900":"#3d3d3c","gray/950":"#262725","yellow/50":"#fefee8","yellow/100":"#fdffc2","yellow/200":"#ffff88","yellow/300":"#fff743","yellow/400":"#ffe910","yellow/500":"#efcf03","yellow/600":"#d2a500","yellow/700":"#a47404","yellow/800":"#875a0c","yellow/900":"#734a10","yellow/950":"#432705","blue/50":"#eef6ff","blue/100":"#d9e9ff","blue/200":"#bcdaff","blue/300":"#8ec3ff","blue/400":"#59a2ff","blue/500":"#2474ff","blue/600":"#1b5cf5","blue/700":"#1447e1","blue/800":"#173ab6","blue/900":"#19358f","blue/950":"#142257","red/50":"#ffefef","red/100":"#ffdcdc","red/200":"#ffbfbf","red/300":"#ff9292","red/400":"#ff5454","red/500":"#ff1f1f","red/600":"#ff0000","red/700":"#db0000","red/800":"#af0000","red/900":"#940808","red/950":"#520000","green/50":"#ebfef5","green/100":"#d0fbe4","green/200":"#a4f6ce","green/300":"#6aebb6","green/400":"#2fd897","green/500":"#0abf80","green/600":"#009b68","green/700":"#007a55","green/800":"#036245","green/900":"#04503b","green/950":"#012d22","white":"#ffffff","black":"#000000"},"light":{"bg/base":{"ref":"neutral/50"},"bg/surface":{"ref":"white"},"bg/subtle":{"ref":"neutral/100"},"bg/raised":{"ref":"white"},"bg/inverse":{"ref":"neutral/900"},"bg/overlay":{"hex":"#00000080"},"bg/disabled":{"ref":"neutral/100"},"bg/interactive/hover":{"hex":"#0000000d"},"bg/interactive/pressed":{"hex":"#0000001a"},"bg/interactive/selected":{"hex":"#0000000a"},"bg/inverse-overlay":{"hex":"#17171799"},"text/primary":{"ref":"neutral/900"},"text/secondary":{"ref":"neutral/600"},"text/tertiary":{"ref":"neutral/400"},"text/inverse":{"ref":"neutral/50"},"text/on-color":{"ref":"white"},"text/disabled":{"ref":"neutral/400"},"border/subtle":{"ref":"neutral/100"},"border/default":{"ref":"neutral/200"},"border/strong":{"ref":"neutral/300"},"border/selected":{"ref":"neutral/900"},"border/focus":{"ref":"blue/500"},"border/disabled":{"ref":"neutral/100"},"border/danger":{"ref":"red/600"},"border/control":{"ref":"neutral/500"},"border/success":{"ref":"green/600"},"border/warning":{"ref":"yellow/600"},"border/ring":{"ref":"neutral/300"},"border/ring-danger":{"ref":"red/200"},"border/field-focus":{"ref":"neutral/400"},"action/primary/default":{"ref":"neutral/900"},"action/primary/hover":{"ref":"neutral/800"},"action/primary/pressed":{"ref":"neutral/700"},"action/secondary/default":{"ref":"white"},"action/secondary/hover":{"ref":"neutral/100"},"action/secondary/pressed":{"ref":"neutral/200"},"action/danger/default":{"ref":"red/700"},"action/danger/hover":{"ref":"red/800"},"action/danger/pressed":{"ref":"red/900"},"action/soft/default":{"ref":"neutral/100"},"action/soft/hover":{"ref":"neutral/200"},"action/soft/pressed":{"ref":"neutral/300"},"feedback/success/bg":{"ref":"green/50"},"feedback/success/text":{"ref":"green/700"},"feedback/success/border":{"hex":"#009b681a"},"feedback/success/dot":{"ref":"green/500"},"feedback/warning/bg":{"ref":"yellow/50"},"feedback/warning/text":{"ref":"yellow/800"},"feedback/warning/border":{"hex":"#a474041a"},"feedback/warning/dot":{"ref":"yellow/500"},"feedback/danger/bg":{"ref":"red/50"},"feedback/danger/text":{"ref":"red/700"},"feedback/danger/border":{"hex":"#ff929233"},"feedback/danger/dot":{"ref":"red/500"},"feedback/info/bg":{"ref":"blue/50"},"feedback/info/text":{"ref":"blue/700"},"feedback/info/border":{"hex":"#1b5cf51a"},"feedback/info/dot":{"ref":"blue/500"},"feedback/neutral/bg":{"ref":"neutral/100"},"feedback/neutral/text":{"ref":"neutral/600"},"feedback/neutral/border":{"ref":"neutral/200"},"feedback/neutral/dot":{"ref":"neutral/500"},"avatar/blue/bg":{"ref":"blue/100"},"avatar/blue/text":{"ref":"blue/700"},"avatar/purple/bg":{"hex":"#ede7ff"},"avatar/purple/text":{"hex":"#6d3fd8"},"avatar/teal/bg":{"hex":"#ccfbf1"},"avatar/teal/text":{"hex":"#0f766e"},"avatar/pink/bg":{"hex":"#fce7f3"},"avatar/pink/text":{"hex":"#be185d"},"illustration/folder/back-from":{"hex":"#a1a1a1"},"illustration/folder/back-to":{"hex":"#8a8a8a"},"illustration/folder/front-from":{"hex":"#dcdcdc"},"illustration/folder/front-to":{"hex":"#b4b4b4"},"illustration/folder/highlight":{"hex":"#ffffff99"},"illustration/folder-brand/back-from":{"hex":"#00a862"},"illustration/folder-brand/back-to":{"hex":"#007a47"},"illustration/folder-brand/front-from":{"hex":"#00d686"},"illustration/folder-brand/front-to":{"hex":"#00a060"},"illustration/folder-brand/highlight":{"hex":"#00ff99"}},"dark":{"bg/base":{"ref":"neutral/950"},"bg/surface":{"ref":"neutral/900"},"bg/subtle":{"ref":"neutral/800"},"bg/raised":{"ref":"neutral/800"},"bg/inverse":{"ref":"neutral/50"},"bg/overlay":{"hex":"#000000b3"},"bg/disabled":{"ref":"neutral/800"},"bg/interactive/hover":{"hex":"#ffffff0f"},"bg/interactive/pressed":{"hex":"#ffffff1f"},"bg/interactive/selected":{"hex":"#ffffff0f"},"bg/inverse-overlay":{"hex":"#fafafa99"},"text/primary":{"ref":"neutral/50"},"text/secondary":{"ref":"neutral/400"},"text/tertiary":{"ref":"neutral/500"},"text/inverse":{"ref":"neutral/900"},"text/on-color":{"ref":"white"},"text/disabled":{"ref":"neutral/500"},"border/subtle":{"ref":"neutral/800"},"border/default":{"ref":"neutral/700"},"border/strong":{"ref":"neutral/600"},"border/selected":{"ref":"neutral/50"},"border/focus":{"ref":"blue/400"},"border/disabled":{"ref":"neutral/800"},"border/danger":{"ref":"red/500"},"border/control":{"ref":"neutral/500"},"border/success":{"ref":"green/500"},"border/warning":{"ref":"yellow/500"},"border/ring":{"ref":"neutral/700"},"border/ring-danger":{"ref":"red/900"},"border/field-focus":{"ref":"neutral/500"},"action/primary/default":{"ref":"neutral/50"},"action/primary/hover":{"ref":"neutral/200"},"action/primary/pressed":{"ref":"neutral/300"},"action/secondary/default":{"ref":"neutral/900"},"action/secondary/hover":{"ref":"neutral/800"},"action/secondary/pressed":{"ref":"neutral/700"},"action/danger/default":{"ref":"red/700"},"action/danger/hover":{"ref":"red/800"},"action/danger/pressed":{"ref":"red/900"},"action/soft/default":{"ref":"neutral/800"},"action/soft/hover":{"ref":"neutral/700"},"action/soft/pressed":{"ref":"neutral/600"},"feedback/success/bg":{"ref":"green/950"},"feedback/success/text":{"ref":"green/300"},"feedback/success/border":{"hex":"#04503b80"},"feedback/success/dot":{"ref":"green/400"},"feedback/warning/bg":{"ref":"yellow/950"},"feedback/warning/text":{"ref":"yellow/300"},"feedback/warning/border":{"hex":"#734a1080"},"feedback/warning/dot":{"ref":"yellow/400"},"feedback/danger/bg":{"ref":"red/950"},"feedback/danger/text":{"ref":"red/300"},"feedback/danger/border":{"hex":"#94080880"},"feedback/danger/dot":{"ref":"red/400"},"feedback/info/bg":{"ref":"blue/950"},"feedback/info/text":{"ref":"blue/300"},"feedback/info/border":{"hex":"#173ab680"},"feedback/info/dot":{"ref":"blue/400"},"feedback/neutral/bg":{"ref":"neutral/800"},"feedback/neutral/text":{"ref":"neutral/400"},"feedback/neutral/border":{"ref":"neutral/700"},"feedback/neutral/dot":{"ref":"neutral/400"},"avatar/blue/bg":{"ref":"blue/900"},"avatar/blue/text":{"ref":"blue/200"},"avatar/purple/bg":{"hex":"#4c1d95"},"avatar/purple/text":{"hex":"#ddd6fe"},"avatar/teal/bg":{"hex":"#134e4a"},"avatar/teal/text":{"hex":"#99f6e4"},"avatar/pink/bg":{"hex":"#831843"},"avatar/pink/text":{"hex":"#fbcfe8"},"illustration/folder/back-from":{"hex":"#6b6b6b"},"illustration/folder/back-to":{"hex":"#525252"},"illustration/folder/front-from":{"hex":"#969696"},"illustration/folder/front-to":{"hex":"#6e6e6e"},"illustration/folder/highlight":{"hex":"#ffffff40"},"illustration/folder-brand/back-from":{"hex":"#008a51"},"illustration/folder-brand/back-to":{"hex":"#005c36"},"illustration/folder-brand/front-from":{"hex":"#00b874"},"illustration/folder-brand/front-to":{"hex":"#007f4c"},"illustration/folder-brand/highlight":{"hex":"#00ff9980"}},"radius":{"none":0,"xs":2,"sm":4,"md":6,"lg":8,"xl":12,"2xl":16,"3xl":24,"4xl":32,"full":9999},"shadows":{"2xs":"0px 1px 0px 0px rgba(0, 0, 0, 0.05)","xs":"0px 1px 2px 0px rgba(0, 0, 0, 0.05)","sm":"0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1)","md":"0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1)","lg":"0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1)","xl":"0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1)","2xl":"0px 25px 50px -12px rgba(0, 0, 0, 0.25)"}};
+// tabii.js ve lab.js'in ortak hesapları.
+(function () {
+  const lin = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  const toLab = (hex) => {
+    const [r, g, b] = lin(hex);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  };
+  const fromLab = ([L, a, b]) => {
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return `#${[4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
+      .map((x) => Math.min(1, Math.max(0, x))).map((x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)).map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('')}`;
+  };
+  // Açıklık (0–1): üstündeki yazı açık mı koyu mu olacak
+  const lightness = (hex) => toLab(hex)[0];
+  // Tek renkten palet: verilen renk en yakın tona aynen oturur; ötekiler beyaza veya siyaha karışarak örnek paletin (like) açıklığına gelir.
+  function ramp(hex, like) {
+    const [L, a, b] = toLab(hex), steps = Object.keys(like), goal = steps.map((s) => lightness(like[s]));
+    const at = goal.reduce((best, g, i) => (Math.abs(g - L) < Math.abs(goal[best] - L) ? i : best), 0);
+    const colors = Object.fromEntries(steps.map((s, i) => {
+      if (i === at) return [s, hex];
+      const k = i < at ? (1 - goal[i]) / (1 - L) : goal[i] / L; // rengin payı
+      return [s, fromLab([goal[i], a * k, b * k])];
+    }));
+    return { colors, step: steps[at] };
+  }
+  // Gölgenin ilk katmanı x, y'ye taşınır; alttaki katmanlar aynı oranda izler.
+  const layers = (css) => css.split(/,\s*(?![^(]*\))/).map((l) => l.match(/^(-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)? (.*)$/).slice(1)).map(([x, y, rest]) => [Number(x), Number(y), rest]);
+  const offset = (css) => layers(css)[0].slice(0, 2);
+  function moveShadow(css, x, y) {
+    const ls = layers(css), y0 = ls[0][1], n = (v) => Math.round(v * 10) / 10;
+    return ls.map(([, ly, rest]) => { const k = y0 ? ly / y0 : 1; return `${n(x * k)}px ${n(y * k)}px ${rest}`; }).join(', ');
+  }
+  window.LAB_KIT = { lightness, ramp, offset, moveShadow };
+})();
+// derle.mjs üretir, elle düzenleme. Kaynak: tailwindcss@4.3.5
+window.LAB_PALETTES = {"red":{"50":"#fef2f2","100":"#ffe2e2","200":"#ffc9c9","300":"#ffa2a2","400":"#ff6467","500":"#fb2c36","600":"#e7000b","700":"#c10007","800":"#9f0712","900":"#82181a","950":"#460809"},"orange":{"50":"#fff7ed","100":"#ffedd4","200":"#ffd6a7","300":"#ffb86a","400":"#ff8904","500":"#ff6900","600":"#f54900","700":"#ca3500","800":"#9f2d00","900":"#7e2a0c","950":"#441306"},"amber":{"50":"#fffbeb","100":"#fef3c6","200":"#fee685","300":"#ffd230","400":"#ffb900","500":"#fe9a00","600":"#e17100","700":"#bb4d00","800":"#973c00","900":"#7b3306","950":"#461901"},"yellow":{"50":"#fefce8","100":"#fef9c2","200":"#fff085","300":"#ffdf20","400":"#fdc700","500":"#f0b100","600":"#d08700","700":"#a65f00","800":"#894b00","900":"#733e0a","950":"#432004"},"lime":{"50":"#f7fee7","100":"#ecfcca","200":"#d8f999","300":"#bbf451","400":"#9ae600","500":"#7ccf00","600":"#5ea500","700":"#497d00","800":"#3c6300","900":"#35530e","950":"#192e03"},"green":{"50":"#f0fdf4","100":"#dcfce7","200":"#b9f8cf","300":"#7bf1a8","400":"#05df72","500":"#00c950","600":"#00a63e","700":"#008236","800":"#016630","900":"#0d542b","950":"#032e15"},"emerald":{"50":"#ecfdf5","100":"#d0fae5","200":"#a4f4cf","300":"#5ee9b5","400":"#00d492","500":"#00bc7d","600":"#009966","700":"#007a55","800":"#006045","900":"#004f3b","950":"#002c22"},"teal":{"50":"#f0fdfa","100":"#cbfbf1","200":"#96f7e4","300":"#46ecd5","400":"#00d5be","500":"#00bba7","600":"#009689","700":"#00786f","800":"#005f5a","900":"#0b4f4a","950":"#022f2e"},"cyan":{"50":"#ecfeff","100":"#cefafe","200":"#a2f4fd","300":"#53eafd","400":"#00d3f2","500":"#00b8db","600":"#0092b8","700":"#007595","800":"#005f78","900":"#104e64","950":"#053345"},"sky":{"50":"#f0f9ff","100":"#dff2fe","200":"#b8e6fe","300":"#74d4ff","400":"#00bcff","500":"#00a6f4","600":"#0084d1","700":"#0069a8","800":"#00598a","900":"#024a70","950":"#052f4a"},"blue":{"50":"#eff6ff","100":"#dbeafe","200":"#bedbff","300":"#8ec5ff","400":"#51a2ff","500":"#2b7fff","600":"#155dfc","700":"#1447e6","800":"#193cb8","900":"#1c398e","950":"#162456"},"indigo":{"50":"#eef2ff","100":"#e0e7ff","200":"#c6d2ff","300":"#a3b3ff","400":"#7c86ff","500":"#615fff","600":"#4f39f6","700":"#432dd7","800":"#372aac","900":"#312c85","950":"#1e1a4d"},"violet":{"50":"#f5f3ff","100":"#ede9fe","200":"#ddd6ff","300":"#c4b4ff","400":"#a684ff","500":"#8e51ff","600":"#7f22fe","700":"#7008e7","800":"#5d0ec0","900":"#4d179a","950":"#2f0d68"},"purple":{"50":"#faf5ff","100":"#f3e8ff","200":"#e9d4ff","300":"#dab2ff","400":"#c27aff","500":"#ad46ff","600":"#9810fa","700":"#8200db","800":"#6e11b0","900":"#59168b","950":"#3c0366"},"fuchsia":{"50":"#fdf4ff","100":"#fae8ff","200":"#f6cfff","300":"#f4a8ff","400":"#ed6aff","500":"#e12afb","600":"#c800de","700":"#a800b7","800":"#8a0194","900":"#721378","950":"#4b004f"},"pink":{"50":"#fdf2f8","100":"#fce7f3","200":"#fccee8","300":"#fda5d5","400":"#fb64b6","500":"#f6339a","600":"#e60076","700":"#c6005c","800":"#a3004c","900":"#861043","950":"#510424"},"rose":{"50":"#fff1f2","100":"#ffe4e6","200":"#ffccd3","300":"#ffa1ad","400":"#ff637e","500":"#ff2056","600":"#ec003f","700":"#c70036","800":"#a50036","900":"#8b0836","950":"#4d0218"},"slate":{"50":"#f8fafc","100":"#f1f5f9","200":"#e2e8f0","300":"#cad5e2","400":"#90a1b9","500":"#62748e","600":"#45556c","700":"#314158","800":"#1d293d","900":"#0f172b","950":"#020618"},"gray":{"50":"#f9fafb","100":"#f3f4f6","200":"#e5e7eb","300":"#d1d5dc","400":"#99a1af","500":"#6a7282","600":"#4a5565","700":"#364153","800":"#1e2939","900":"#101828","950":"#030712"},"zinc":{"50":"#fafafa","100":"#f4f4f5","200":"#e4e4e7","300":"#d4d4d8","400":"#9f9fa9","500":"#71717b","600":"#52525c","700":"#3f3f46","800":"#27272a","900":"#18181b","950":"#09090b"},"neutral":{"50":"#fafafa","100":"#f5f5f5","200":"#e5e5e5","300":"#d4d4d4","400":"#a1a1a1","500":"#737373","600":"#525252","700":"#404040","800":"#262626","900":"#171717","950":"#0a0a0a"},"stone":{"50":"#fafaf9","100":"#f5f5f4","200":"#e7e5e4","300":"#d6d3d1","400":"#a6a09b","500":"#79716b","600":"#57534d","700":"#44403b","800":"#292524","900":"#1c1917","950":"#0c0a09"},"mauve":{"50":"#fafafa","100":"#f3f1f3","200":"#e7e4e7","300":"#d7d0d7","400":"#a89ea9","500":"#79697b","600":"#594c5b","700":"#463947","800":"#2a212c","900":"#1d161e","950":"#0c090c"},"olive":{"50":"#fbfbf9","100":"#f4f4f0","200":"#e8e8e3","300":"#d8d8d0","400":"#abab9c","500":"#7c7c67","600":"#5b5b4b","700":"#474739","800":"#2b2b22","900":"#1d1d16","950":"#0c0c09"},"mist":{"50":"#f9fbfb","100":"#f1f3f3","200":"#e3e7e8","300":"#d0d6d8","400":"#9ca8ab","500":"#67787c","600":"#4b585b","700":"#394447","800":"#22292b","900":"#161b1d","950":"#090b0c"},"taupe":{"50":"#fbfaf9","100":"#f3f1f1","200":"#e8e4e3","300":"#d8d2d0","400":"#aba09c","500":"#7c6d67","600":"#5b4f4b","700":"#473c39","800":"#2b2422","900":"#1d1816","950":"#0c0a09"}};
+// tabii renk sistemi. Veri tokens/ klasöründen gelir (TDS_TOKENS, build.mjs koyar): anlamlı token'lar ham palete bağlıdır, lab bu bağı korur.
+// Token değeri ya palet adıdır ("gray/50") ya da elle girilen hex (#17171780 = %50 saydam).
+// Sistemde olmayan paletler: Tailwind'inkiler (paletler.js) ve elle verilen renkten üretilenler (custom-base, custom-primary). Kullanılınca lab ve Export bunu söyler.
+(function () {
+  const T = window.TDS_TOKENS, TW = window.LAB_PALETTES, { lightness, ramp, moveShadow } = window.LAB_KIT, MODES = ['light', 'dark'];
+  const paths = Object.keys(T.light), cssName = (p) => p.replace(/\//g, '-');
+  const varOf = Object.fromEntries(paths.map((p) => [p, cssName(p)])), nameOf = Object.fromEntries(paths.map((p) => [cssName(p), p]));
+  const STEPS = ['white', 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950, 'black'];
+  const palettes = { base: {} };
+  for (const [n, hex] of Object.entries(T.primitives)) { const [p, step] = n.split('/'); if (step) (palettes[p] ||= {})[step] = hex; else palettes.base[n] = hex; }
+  const outside = Object.fromEntries(Object.entries(TW).filter(([p]) => !palettes[p]));
+  const flat = (set) => Object.fromEntries(Object.entries(set).flatMap(([p, steps]) => Object.entries(steps).map(([n, hex]) => [`${p}/${n}`, hex])));
+  const primitives = { ...T.primitives, ...flat(outside) };
+  const isGrey = (p) => ['neutral', 'gray', 'slate', 'zinc', 'stone', 'mauve', 'olive', 'mist', 'taupe'].includes(p), GREYS = Object.keys(palettes).filter(isGrey), HUES = Object.keys(palettes).filter((p) => p !== 'base' && !isGrey(p));
+  const moreGreys = Object.keys(outside).filter(isGrey), moreHues = Object.keys(outside).filter((p) => !isGrey(p));
+
+  // Elle verilen renkten palet: açıklıklar bizim neutral ve blue paletlerimizden alınır.
+  const made = {};
+  const custom = (s, key) => (made[key + s.custom[key]] ||= ramp(s.custom[key], palettes[key === 'base' ? 'neutral' : 'blue']));
+  const customOf = (s) => Object.fromEntries(['base', 'primary'].filter((k) => s.custom[k]).map((k) => [`custom-${k}`, custom(s, k).colors]));
+  const all = (s) => ({ ...primitives, ...flat(customOf(s)) });
+
+  const ref = (p, i) => (typeof STEPS[i] === 'number' ? `${p}/${STEPS[i]}` : STEPS[i]);
+  const indexOf = (r) => STEPS.findIndex((s) => String(s) === r.split('/').pop());
+  const SURFACES = ['bg/surface', 'bg/base', 'bg/subtle', 'bg/raised'], RANGE = { light: [0, 4], dark: [8, 12] };
+  const LINE = 'border/default', LINE_RANGE = { light: [2, 6], dark: [6, 10] }, WIDTH = 'border-width-default';
+  // Ana renk değişince hover ve pressed, action/danger'daki gibi birer ton koyulaşır. Koyu modda butonun yazısı da koyudur, o yüzden daha açık tondan başlar.
+  const PRIMARY = ['action/primary/default', 'action/primary/hover', 'action/primary/pressed'], SHADE = { light: 7, dark: 5 };
+  // Elle verilen ana renk açık modda aynen kullanılır.
+  const shadeOf = (s, m) => s[m].primary ?? (s.primary !== 'custom-primary' ? SHADE[m] : m === 'light' ? indexOf(custom(s, 'primary').step) : Math.min(SHADE.dark, indexOf(custom(s, 'primary').step)));
+  const RADII = Object.keys(T.radius).filter((k) => !['none', 'full'].includes(k)); // tam yuvarlak ve sıfır köşe ölçeklenmez
+  // sizes: tek tek değiştirilen köşe ("rounded-md") ve gölge konumu ("shadow-lg.x"). radius: köşe ölçeği (%), border: çizgi kalınlığı (px).
+  const initial = { base: 'neutral', primary: 'default', custom: { base: null, primary: null }, radius: 100, border: 1, sizes: {}, light: {}, dark: {}, overrides: { light: {}, dark: {} } };
+
+  const sizes = (s) => ({
+    ...Object.fromEntries(RADII.map((k) => [`rounded-${k}`, `${s.sizes[`rounded-${k}`] ?? Math.round((T.radius[k] * s.radius) / 100)}px`])),
+    [WIDTH]: `${s.border}px`,
+    ...Object.fromEntries(Object.entries(T.shadows).map(([k, css]) => { const n = `shadow-${k}`, [x, y] = window.LAB_KIT.offset(css), nx = s.sizes[`${n}.x`] ?? x, ny = s.sizes[`${n}.y`] ?? y; return [n, nx === x && ny === y ? css : moveShadow(css, nx, ny)]; })),
+  });
+  // Her token'ın değeri: palet adı ya da hex; ölçüler px.
+  const raw = (s) => Object.fromEntries(MODES.map((m) => {
+    const v = Object.fromEntries(paths.map((p) => { const t = T[m][p]; return [cssName(p), t.ref ? t.ref.replace(/^neutral\//, `${s.base}/`) : t.hex]; }));
+    for (const p of [...SURFACES, LINE]) if (s[m][cssName(p)] != null) v[cssName(p)] = ref(s.base, s[m][cssName(p)]);
+    if (s.primary !== 'default') PRIMARY.forEach((p, i) => { v[cssName(p)] = ref(s.primary, Math.min(11, shadeOf(s, m) + i)); });
+    return [m, { ...v, ...sizes(s), ...s.overrides[m] }];
+  }));
+  const build = (s) => { const r = raw(s), prim = all(s); for (const m of MODES) for (const n in r[m]) r[m][n] = prim[r[m][n]] || r[m][n]; return r; };
+
+  const preset = (name, patch) => ({ name, state: { ...structuredClone(initial), ...patch } });
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const between = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const title = (t) => t[0].toUpperCase() + t.slice(1);
+  const group = {};
+  for (const p of paths) (group[p.slice(0, p.lastIndexOf('/'))] ||= []).push(cssName(p)); // "action/primary" → default, hover, pressed
+
+  // ---------- Dışa aktarma ----------
+  const was = raw(initial);
+  const changed = (now, m) => paths.filter((p) => now[m][cssName(p)] !== was[m][cssName(p)]);
+  const newSizes = (now) => Object.keys(sizes(initial)).filter((n) => now.light[n] !== was.light[n]);
+  // Kullanılan ama Figma'da olmayan paletler
+  const missing = (now) => [...new Set(MODES.flatMap((m) => changed(now, m).map((p) => now[m][cssName(p)])).filter((v) => !v.startsWith('#') && !(v in T.primitives)).map((v) => v.split('/')[0]))];
+
+  window.LAB_SYSTEMS = { ...window.LAB_SYSTEMS, tabii: {
+    name: 'tabii', tab: 'Tokens', initial, raw, build, varOf, primitives, palettes, outside, all,
+    isOutside: (v) => !!v && !v.startsWith('#') && /\//.test(v) && !(v in T.primitives) && !(v in varOf),
+    label: (n) => (nameOf[n] || n).split('/').pop(),
+    shadows: { none: ['None', 'none'], ...Object.fromEntries(Object.keys(T.shadows).map((k) => [k, [k.toUpperCase(), `var(--shadow-${k})`]])) },
+    edge: 'var(--border-default)', // çizgiler bizde border değil, iç gölgedir
+    ink: '--text-primary',
+    scope: { light: ':root:not([data-theme="dark"]) ', dark: '[data-theme="dark"] ' },
+    presets: [preset('tabii', {}), preset('Gray', { base: 'gray' }), ...HUES.map((h) => preset(title(h), { primary: h }))],
+    controls(s, mode) {
+      const sets = { ...palettes, ...outside, ...customOf(s) };
+      const strip = (p) => [200, 400, 600, 800].map((n) => sets[p][n]);
+      const opt = (p) => ({ value: p, label: p.startsWith('custom') ? 'Custom' : title(p), colors: strip(p), outside: !palettes[p] });
+      const shade = (key, label, p, now, [min, max]) => ({ type: 'shade', path: [mode, key], label, value: now, text: ref(p, now), options: Array.from({ length: max - min + 1 }, (_, i) => ({ value: min + i, label: ref(p, min + i), color: all(s)[ref(p, min + i)] })) });
+      const tone = (p, range) => shade(cssName(p), p, s.base, s[mode][cssName(p)] ?? indexOf(T[mode][p].ref), range[mode]);
+      const own = (key) => ({ type: 'custom', path: ['custom', key], name: key, label: 'Custom' });
+      const greys = [...GREYS, ...moreGreys, ...(s.custom.base ? ['custom-base'] : [])];
+      return [
+        { title: 'Base color', items: [{ type: 'palette', path: ['base'], label: 'Base color', value: s.base, options: greys.map(opt) }, own('base')] },
+        { title: 'Surfaces', items: SURFACES.map((p) => tone(p, RANGE)) },
+        { title: 'Primary color', items: [{ type: 'hues', path: ['primary'], label: 'Primary color', value: s.primary, options: [{ value: 'default', label: 'Default', dot: build(initial)[mode]['action-primary-default'], colors: strip(s.base) }, ...[...HUES, ...moreHues].map(opt), ...(s.custom.primary ? [{ ...opt('custom-primary'), dot: s.custom.primary }] : [])] }, own('primary'),
+          ...(s.primary === 'default' ? [] : [shade('primary', 'Shade', s.primary, shadeOf(s, mode), [1, 11])])] },
+        { title: 'Border', items: [tone(LINE, LINE_RANGE), { type: 'range', path: ['border'], label: 'Width', value: s.border, min: 0, max: 4, step: 0.5, text: `${s.border}px` }] },
+        { title: 'Radius', sizes: 'rounded-', items: [{ type: 'range', path: ['radius'], label: 'Scale', value: s.radius, min: 0, max: 300, step: 25, text: `${s.radius}%` }] },
+      ];
+    },
+    swatches: ['bg-base', 'action-primary-default', 'bg-subtle', 'border-default'],
+    groups: Object.entries(group),
+    sizes: [['radius', RADII.map((k) => `rounded-${k}`)], ['shadow', Object.keys(T.shadows).map((k) => `shadow-${k}`)]],
+    // Sistemdeki ve sistemde olmayan paletlerden seçer; bazen de rastgele bir renkten yepyeni palet üretir.
+    random() {
+      const s = structuredClone(initial), hex = (h, c, l) => { const f = (n) => { const k = (n + h / 30) % 12, a = c * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return `#${f(0)}${f(8)}${f(4)}`; };
+      s.base = pick([...GREYS, ...moreGreys]); s.primary = pick(['default', ...HUES, ...moreHues]);
+      if (Math.random() < 0.25) { s.custom.base = hex(between(0, 359), 0.12, 0.45); s.base = 'custom-base'; }
+      if (Math.random() < 0.35) { s.custom.primary = hex(between(0, 359), 0.75, 0.45); s.primary = 'custom-primary'; }
+      s.light = { 'bg-surface': between(0, 1), 'bg-base': between(0, 2), 'bg-subtle': between(2, 3), 'border-default': 3 };
+      s.dark = { 'bg-surface': between(10, 12), 'bg-base': between(10, 12), 'bg-subtle': between(8, 9), 'border-default': between(8, 9) };
+      if (s.primary !== 'default') {
+        // Buton yazısı beyazdır: sarı gibi açık renklerde daha koyu tondan başlanır.
+        const light = Math.max(between(6, 8), STEPS.findIndex((n, i) => i > 0 && i < 12 && lightness(all(s)[ref(s.primary, i)]) < 0.64));
+        s.light.primary = Math.min(light, 9); s.dark.primary = between(4, 5);
+      }
+      s.radius = pick([0, 50, 100, 150, 200]); s.border = pick([1, 1, 1, 1.5, 2]);
+      return s;
+    },
+    // Sadece değişen token'lar: CSS değişkeni, yanında Figma'daki adı ve eski → yeni değer.
+    css(now, s) {
+      const prim = all(s), line = (n, value, note) => `  --${n}: ${value}; /* ${note} */`;
+      const block = (m, sel) => {
+        const lines = changed(now, m).map((p) => { const n = cssName(p), v = now[m][n]; return line(n, prim[v] || v, `${p}: ${was[m][n]} → ${v}`); });
+        if (m === 'light') for (const n of newSizes(now)) lines.push(line(n, now[m][n], n.startsWith('shadow-') ? 'x, y changed' : `${was[m][n]} → ${now[m][n]}`));
+        return lines.length ? `${sel} {\n${lines.join('\n')}\n}\n` : '';
+      };
+      const lost = missing(now);
+      return (lost.length ? `/* Not primitives in Figma yet: ${lost.join(', ')} */\n` : '') + block('light', ':root') + block('dark', '[data-theme="dark"]') || '/* No token changes */\n';
+    },
+    // Figma'nın "Import mode" JSON'u: her mod ayrı dosya, sadece değişenler. Token'lar Primitives'teki değişkene adıyla bağlanır.
+    figma(now, s) {
+      const prim = all(s), names = paths.filter((p) => MODES.some((m) => now[m][cssName(p)] !== was[m][cssName(p)])), sets = { ...outside, ...customOf(s) };
+      const mode = (m) => names.map((name) => { const v = now[m][cssName(name)]; return { name, color: prim[v] || v, alias: prim[v] && { targetVariableName: `Colors/${v}`, targetVariableSetName: 'Primitives' } }; });
+      const px = newSizes(now).filter((n) => !n.startsWith('shadow-')).map((n) => ({ name: n === WIDTH ? 'Border/border-width/border' : `Border/border-radius/${n}`, px: parseFloat(now.light[n]) }));
+      const added = missing(now).flatMap((p) => Object.entries(sets[p]).map(([step, color]) => ({ name: `Colors/${p}/${step}`, color })));
+      const shadows = newSizes(now).filter((n) => n.startsWith('shadow-')).map((n) => ({ name: `Shadow/${n}`, shadow: now.light[n] }));
+      return [{ label: 'Primitives', file: 'primitives.json', tokens: [...added, ...px] }, { label: 'Light Mode', file: 'themes.light.json', tokens: mode('light') }, { label: 'Dark Mode', file: 'themes.dark.json', tokens: mode('dark') }, { label: 'Shadows', file: 'shadows.json', tokens: shadows }].filter((f) => f.tokens.length);
+    },
+  } };
+})();
+// Asıl demonun parçaları: Components sekmesinde tek tek ayarlanan, sayfada tıklanarak seçilen yerler.
+// props: [ayar, etiket, (parçadan farklıysa) seçici]. Ayar adının başı ne değiştiğini söyler: bg, text, border, line (alt çizgi), shadow, hover, radius (köşe), width (çizgi kalınlığı).
+// Parça elle değiştirilmediyse hiçbir stil yazılmaz, temadaki rengi izler. shadow: başlangıç gölgesi. pick: false → tıklanarak seçilmez.
+// edge: bizim komponentlerde çizgi border değil iç gölgedir; varsayılan çizgi token'ı burada yazar ('' = normalde çizgisi yok).
+(function () {
+  const field = ':is(.tds-input, .tds-select, .tds-textarea, .tds-tag-input)';
+  const LINE = 'var(--border-default)';
+  const ring = ':focus-visible, :focus-within, [aria-expanded="true"], [data-state="error"], [data-invalid], [data-over]'; // odak halkası ve hata çizgisi de box-shadow'dur, ezilmesin
+  const BG = ['bg', 'Background'], TEXT = ['text', 'Text'], BORDER = ['border', 'Border'], SHADOW = ['shadow', 'Shadow'], HOVER = ['hover', 'Hover'], WIDTH = ['width', 'Border width'], RADIUS = ['radius', 'Radius'];
+  const btn = (id, name, shadow = 'none') => ({ id: `button-${id}`, name, sel: `.tds-button[data-variant="${id}"]`, ring: ':focus-visible', shadow, style: true, pick: false, props: [BG, HOVER, TEXT, ...(id === 'secondary' ? [BORDER, WIDTH] : []), RADIUS, SHADOW], edge: id === 'secondary' ? LINE : '' });
+  const badge = (tone, name, hint) => ({ id: `badge-${tone}`, name, hint, sel: `.tds-status[data-tone="${tone}"]`, edge: `var(--feedback-${tone}-border)`, props: [BG, TEXT, BORDER, WIDTH, RADIUS] });
+  window.LAB_PARTS = { 'create-show': [
+    ['Page', [
+      { id: 'page-body', name: 'Page background', sel: 'body', props: [['bg', 'Background', 'body, .ds-shead']] }, // sayfanın üst şeridi de aynı zemindir
+      { id: 'topbar', name: 'Top bar', sel: '.ds-topbar', props: [BG, BORDER, WIDTH] },
+      { id: 'page-header', name: 'Page header', sel: '.ds-shead', props: [BG] },
+      { id: 'sidebar', name: 'Sidebar', sel: '.sidebar', props: [BG, ['border', 'Lines', '.sidebar, .sb-header, .sb-footer']] },
+      { id: 'sidebar-selected', name: 'Sidebar selected item', sel: '.sidebar .item.selected', props: [BG, TEXT, RADIUS] },
+      { id: 'panel', name: 'Side panel', sel: '.ds-panel', shadow: 'none', props: [BG, BORDER, WIDTH, RADIUS, SHADOW] },
+      { id: 'section', name: 'Section item', sel: '.tds-section-nav-item:not([data-status="current"])', edge: LINE, props: [BG, TEXT, BORDER, WIDTH, RADIUS] },
+      { id: 'section-current', name: 'Section item selected', sel: '.tds-section-nav-item[data-status="current"]', edge: 'var(--border-selected)', props: [BG, TEXT, BORDER, WIDTH, RADIUS] },
+      { id: 'banner', name: 'Info banner', sel: '.ds-banner[data-tone="info"]', props: [BG, TEXT, BORDER, WIDTH, RADIUS] },
+      { id: 'progress', name: 'Progress bar', sel: '.ds-bar, .tds-progress-bar', props: [['bg-fill', 'Fill', ':is(.ds-bar, .tds-progress-bar) > span'], ['bg', 'Track'], RADIUS] },
+    ]],
+    ['Card', [
+      { id: 'card', name: 'Card', sel: '.tds-card', shadow: 'none', props: [BG, BORDER, WIDTH, RADIUS, SHADOW] },
+      { id: 'card-header', name: 'Card header', sel: '.tds-card-header', props: [BG, ['text', 'Title', '.tds-card-header-title'], ['text-sub', 'Subtitle', '.tds-card-header-subtitle'], ['line', 'Bottom line']] },
+      { id: 'card-body', name: 'Card body', sel: '.tds-card-body', props: [BG] },
+      { id: 'card-footer', name: 'Card footer', sel: '.tds-card-footer', props: [BG] },
+    ]],
+    ['Table', [
+      { id: 'table-head', name: 'Header row', sel: '.tds-table-header-cell', props: [BG, TEXT, ['line', 'Bottom line']] },
+      { id: 'table-row', name: 'Row', sel: '.ds-tr:not(.ds-region) > .tds-table-cell', props: [['bg', 'Background', '.ds-tr:not(.ds-region, :hover) > .tds-table-cell:not([aria-selected="true"])'], TEXT, ['line', 'Bottom line']] },
+      { id: 'table-hover', name: 'Row on hover', sel: '.ds-tr:not(.ds-region):hover > .tds-table-cell', pick: false, props: [BG] },
+      { id: 'table-selected', name: 'Row selected', sel: '.tds-table-cell[aria-selected="true"]', props: [BG] },
+      { id: 'page', name: 'Page number', sel: '.tds-pagination-item:not([aria-current="page"])', props: [BG, TEXT] },
+      { id: 'page-current', name: 'Page number selected', sel: '.tds-pagination-item[aria-current="page"]', props: [BG, TEXT] },
+      { id: 'table-group', name: 'Group row', sel: '.ds-region', props: [BG, ['text', 'Text', '.ds-region-name']] },
+    ]],
+    ['Buttons', [btn('primary', 'Primary'), btn('secondary', 'Secondary'), btn('tertiary', 'Tertiary'), btn('ghost', 'Ghost'), btn('danger', 'Danger')]],
+    ['Tabs', [
+      { id: 'tab', name: 'Tab', sel: '.tds-tab-underline', props: [['text', 'Text', '.tds-tab-underline[aria-selected="false"]'], ['text-on', 'Selected text', '.tds-tab-underline[aria-selected="true"]'], ['bg-line', 'Selected line', '.tds-tabs[data-type="underline"] .tds-tabs-indicator']] },
+      { id: 'segment', name: 'Segmented tab', sel: '.tds-tabs[data-type="segmented"]', shadow: 'none', edge: LINE, props: [BG, ['bg-on', 'Selected', '.tds-tabs[data-type="segmented"] .tds-tabs-indicator, .tds-tabs[data-type="segmented"]:not([data-motion="slide"]) .tds-tab-segment[aria-selected="true"]'], ['text', 'Text', '.tds-tab-segment[aria-selected="false"]'], ['text-on', 'Selected text', '.tds-tab-segment[aria-selected="true"]'], ['border', 'Selected border', '.tds-tabs[data-type="segmented"] .tds-tabs-indicator, .tds-tabs[data-type="segmented"]:not([data-motion="slide"]) .tds-tab-segment[aria-selected="true"]'], ['width', 'Selected border width', '.tds-tabs[data-type="segmented"] .tds-tabs-indicator, .tds-tabs[data-type="segmented"]:not([data-motion="slide"]) .tds-tab-segment[aria-selected="true"]'], RADIUS, ['radius-on', 'Selected radius', '.tds-tabs[data-type="segmented"] .tds-tabs-indicator, .tds-tabs[data-type="segmented"]:not([data-motion="slide"]) .tds-tab-segment[aria-selected="true"]'], ['shadow', 'Selected shadow', '.tds-tabs[data-type="segmented"] .tds-tabs-indicator, .tds-tabs[data-type="segmented"]:not([data-motion="slide"]) .tds-tab-segment[aria-selected="true"]']] },
+    ]],
+    ['Form', [
+      { id: 'field', name: 'Input', sel: `${field}:not([data-state="read-only"])`, ring, shadow: 'none', edge: LINE, props: [BG, ['text', 'Text', '.tds-input-field, .tds-textarea-field, .tds-tag-input-field, .tds-select[data-filled] .tds-select-value'], BORDER, WIDTH, RADIUS, SHADOW] },
+      { id: 'field-readonly', name: 'Input read-only', sel: `${field}[data-state="read-only"]`, edge: LINE, props: [BG, ['text', 'Text', '[data-state="read-only"] :is(.tds-input-field, .tds-textarea-field, .tds-tag-input-field, .tds-select-value)'], BORDER, WIDTH, RADIUS] },
+      { id: 'label', name: 'Label', sel: '.tds-label', props: [['text', 'Text', '.tds-label-text']] },
+      { id: 'checkbox', name: 'Checkbox', sel: '.tds-checkbox[aria-checked="false"]', edge: LINE, props: [BG, BORDER, WIDTH, RADIUS] },
+      { id: 'checkbox-on', name: 'Checkbox checked', sel: '.tds-checkbox:not([aria-checked="false"])', edge: '', props: [BG, ['text', 'Mark'], BORDER, WIDTH, RADIUS] },
+    ]],
+    ['Badges', [
+      badge('success', 'Success', 'Published, On tabii'), badge('neutral', 'Neutral', 'Draft, Not on tabii'), badge('warning', 'Warning', 'Unpublished'), badge('danger', 'Danger', 'Error'), badge('info', 'Info', 'Scheduled'),
+      { id: 'tag', name: 'Tag', sel: '.tds-tag', edge: '', props: [BG, TEXT, BORDER, WIDTH, RADIUS] },
+      { id: 'count', name: 'Count', sel: '.tds-badge-count', props: [BG, TEXT, RADIUS] },
+    ]],
+    ['Overlays', [
+      { id: 'menu', name: 'Menu', sel: '.tds-menu', shadow: 'lg', edge: LINE, props: [BG, ['text', 'Text', '.tds-menu-item:not([data-destructive="true"])'], BORDER, WIDTH, RADIUS, SHADOW] },
+      { id: 'menu-hover', name: 'Menu item on hover', sel: '.tds-menu-item:is(:hover, :focus-visible):not([aria-disabled="true"])', pick: false, props: [BG, TEXT] },
+      { id: 'window', name: 'Window', sel: '.ds-modal-box, .ds-pub-box, .ds-pm-box .tds-card', shadow: 'xl', props: [BG, RADIUS, SHADOW] },
+      { id: 'comments', name: 'Comments', sel: '.ds-comments', shadow: 'lg', props: [BG, BORDER, WIDTH, RADIUS, SHADOW] },
+      { id: 'calendar', name: 'Calendar', sel: '.tds-calendar', shadow: 'lg', edge: '', props: [BG, TEXT, BORDER, WIDTH, RADIUS, SHADOW] },
+      { id: 'toast', name: 'Toast', sel: '.ds-toast', shadow: 'lg', edge: '', props: [BG, TEXT, RADIUS, SHADOW] },
+      { id: 'tooltip', name: 'Tooltip', sel: '.tds-tooltip-bubble', props: [['bg', 'Background', '.tds-tooltip-bubble, .tds-tooltip-arrow'], TEXT, RADIUS] },
+    ]],
+  ] };
+})();
+// Bu lab'de önizlenen proje: asıl Create Show demosu, kendi token'larımızla.
+window.LAB_PROJECTS = [
+  { id: 'create-show', name: 'Create Show', src: 'index.html', system: 'tabii' },
+];
+// Lab: soldaki panel renk sisteminin (tabii.js) kontrollerini ve projenin parçalarını (parcalar.js) çizer, sonucu önizlenen projeye (projeler.js) gönderir.
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const E = TDS.esc;
+  const view = $('#view'), pop = $('#pop');
+  const KEY = 'theme-lab';
+  const TYPES = { primary: 'Primary', secondary: 'Secondary', tertiary: 'Tertiary', ghost: 'Ghost', link: 'Link', danger: 'Danger' };
+
+  // ---------- Renk yardımcıları ----------
+  const valid = (c) => CSS.supports('color', c);
+  const ctx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const rgba = (c) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data]; };
+  // Yazılan her CSS rengi hex'e çevrilir; saydamsa son iki hane saydamlıktır.
+  const toHex = (c) => { const a = rgba(c)[3]; return `#${[...rgba(`rgb(from ${c} r g b / 1)`).slice(0, 3), ...(a < 255 ? [a] : [])].map((n) => n.toString(16).padStart(2, '0')).join('')}`; };
+
+  // ---------- Durum ----------
+  // parts: parçalarda elle değiştirilenler. Renkler moda göre (light / dark), gölge ve buton tipi ortak (all). Anahtar: "card-header.bg".
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const noParts = () => ({ light: {}, dark: {}, all: {} });
+  // locks: kilitliler. theme: bölüm başlıkları; vars ve parts: kilitlendiği andaki renkler, iki mod için ({ light, dark }).
+  const noLocks = () => ({ theme: [], vars: {}, parts: {} });
+  // Eski sürümden kalan kayıtta eksik alan varsa başlangıç değeri tamamlar.
+  function load(id) {
+    return { ...structuredClone(sys.initial), parts: noParts(), locks: noLocks(), ...(read().states || {})[id] };
+  }
+  const saved = read();
+  let project = window.LAB_PROJECTS.find((p) => p.id === saved.project) || window.LAB_PROJECTS[0];
+  let sys = window.LAB_SYSTEMS[project.system];
+  let state = load(project.id), SHADOWS = sys.shadows;
+  let mode = saved.mode === 'dark' ? 'dark' : 'light', tab = 'theme', open = null, picking = false;
+  let past = [], future = [], lastKey = '', vals = {}, feeds = {}; // feeds: parça rengini o an besleyen değişken
+
+  const MODES = ['light', 'dark'];
+  // Renk değeri ya hex'tir ya da sistemin değişken adı: ham palet ("gray/50") veya token ("bg/subtle", sadece parçalarda). Ad, bağı korur.
+  const primitives = () => (sys.all ? sys.all(state) : sys.primitives || {}), varOf = () => sys.varOf || {};
+  const withLocks = (t) => { for (const [n, v] of Object.entries(state.locks.vars)) for (const m of MODES) t[m][n] = v[m]; return t; };
+  const rawTheme = () => withLocks((sys.raw || sys.build)(state));
+  const theme = () => { const t = withLocks(sys.build(state)); for (const m of MODES) for (const n in state.locks.vars) t[m][n] = primitives()[t[m][n]] || t[m][n]; return t; };
+  const hexOf = (v, m) => primitives()[v] || (v in varOf() ? theme()[m][varOf()[v]] : v);
+  const cssOf = (v) => primitives()[v] || (v in varOf() ? `var(--${varOf()[v]})` : v);
+  // Yazılan metin → saklanacak değer. # işareti unutulabilir; tanınmayan metin null döner.
+  function parse(text, t) {
+    const v = text.trim(), hex = /^([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(v) ? `#${v}` : v;
+    if (v in (sys.primitives || {}) || (t.startsWith('part:') && v in varOf())) return v;
+    return hex && valid(hex) ? toHex(hex) : null;
+  }
+  const themeOnly = ({ parts, locks, ...s }) => JSON.stringify(s);
+  const anyPart = () => Object.values(state.parts).some((o) => Object.keys(o).length);
+  const anyLock = () => state.locks.theme.length + Object.keys(state.locks.vars).length + Object.keys(state.locks.parts).length > 0;
+  const keepSizes = (n, test) => { for (const k in state.sizes) if (test(k)) n.sizes[k] = state.sizes[k]; };
+  // Random, hazır tema ve Reset buradan geçer: kilitli bölümlerin ve renklerin ayarı eski halinde kalır.
+  function keepLocked(next) {
+    const n = { ...structuredClone(next), parts: state.parts, locks: state.locks };
+    const at = (o, path) => path.reduce((x, k) => x[k], o);
+    for (const m of MODES) {
+      for (const g of sys.controls(state, m)) if (state.locks.theme.includes(g.title)) { for (const { path } of g.items) at(n, path.slice(0, -1))[path.at(-1)] = at(state, path); if (g.sizes) keepSizes(n, (k) => k.startsWith(g.sizes)); }
+      for (const k of Object.keys(state.locks.vars)) if (k in state.overrides[m]) n.overrides[m][k] = state.overrides[m][k];
+    }
+    keepSizes(n, (k) => k.split('.')[0] in state.locks.vars);
+    return n;
+  }
+  const anyTheme = () => themeOnly(state) !== JSON.stringify(sys.initial);
+
+  // ---------- Parçalar ----------
+  const groups = () => window.LAB_PARTS[project.id] || [];
+  const listed = () => groups().flatMap((g) => g[1]);
+  const split = (key) => { const i = key.lastIndexOf('.'); return [key.slice(0, i), key.slice(i + 1)]; };
+  // Tek bir buton (sayfadan seçilen): adı kopru.js'in yazdığı data-lab-key'dir.
+  const single = (id) => { const name = id.slice(4); return { id, name, single: true, ring: ':focus-visible', sel: `.tds-button[data-lab-key=${JSON.stringify(name)}]`, edge: sys.edge && '', props: [['bg', 'Background'], ['hover', 'Hover'], ['text', 'Text'], ['border', 'Border'], ['width', 'Border width'], ['radius', 'Radius'], ['shadow', 'Shadow']] }; };
+  const partOf = (id) => listed().find((p) => p.id === id) || (id.startsWith('btn:') ? single(id) : null);
+  const keysOf = (id) => [...new Set(Object.values(state.parts).flatMap(Object.keys))].filter((k) => split(k)[0] === id);
+  const singles = () => [...new Set([...Object.values(state.parts).flatMap(Object.keys).map((k) => split(k)[0]), ...Object.keys(state.locks.parts)].filter((id) => id.startsWith('btn:')))];
+  // Bir modun parça renkleri: elle verilenler + kilitli parçaların donmuş renkleri.
+  const partSet = (m) => Object.assign({}, state.parts[m], ...Object.values(state.locks.parts).map((l) => l[m]));
+  const kind = (prop) => prop.split('-')[0], isColor = (prop) => !['radius', 'width', 'shadow', 'sx', 'sy'].includes(kind(prop));
+  // Parçanın gölgesi: seçilen (ya da kendi) gölge, konumu değiştiyse yeni x, y ile.
+  const plain = (css) => css.replace(/var\(--([\w-]+)\)/, (_, n) => theme()[mode][n]);
+  function shadowOf(part, ctx) {
+    const css = SHADOWS[ctx[`${part.id}.shadow`] || part.shadow || 'none'][1], x = ctx[`${part.id}.sx`], y = ctx[`${part.id}.sy`];
+    if (css === 'none' || (x == null && y == null)) return css;
+    const [ox, oy] = window.LAB_KIT.offset(plain(css));
+    return window.LAB_KIT.moveShadow(plain(css), x ?? ox, y ?? oy);
+  }
+  // Çizgisi iç gölge olan parça (edge): çizgi ve gölge tek box-shadow'da birleşir, biri değişince diğeri kaybolmaz.
+  function box(part, sel, ctx) {
+    const own = ctx[`${part.id}.border`], sh = shadowOf(part, ctx), w = ctx[`${part.id}.width`], size = w == null ? 'var(--border-width-default, 1px)' : `${w}px`;
+    const join = (edge) => `box-shadow: ${[edge && `inset 0 0 0 ${size} ${edge}`, sh !== 'none' && sh].filter(Boolean).join(', ') || 'none'} !important;`;
+    return `${sel} { ${join(own ? cssOf(own) : part.edge)} }\n` + (part.single && !own ? `${sel}[data-variant="secondary"] { ${join(sys.edge)} }\n` : '');
+  }
+  function rule(part, prop, stored, ctx, prefix) {
+    const value = isColor(prop) ? cssOf(stored) : stored;
+    const at = part.props.find((p) => p[0] === (['sx', 'sy'].includes(prop) ? 'shadow' : prop)); if (!at) return '';
+    const own = at[2];
+    const sel = `${prefix}:is(${own || part.sel})`, live = ':hover:not(:disabled)';
+    const css = (s, d) => `${s} { ${d} !important; }\n`;
+    if (part.edge != null && ['border', 'width', 'shadow', 'sx', 'sy'].includes(kind(prop))) return box(part, sel + (part.ring ? `:not(${part.ring})` : ''), ctx);
+    switch (kind(prop)) {
+      // Butonun zemini değişince hover'ı eski renge dönmesin: ayrı hover verilmediyse zeminden türetilir.
+      case 'bg': return css(sel, `background: ${value}`) + ((part.style || part.single) && !ctx[`${part.id}.hover`] ? css(sel + live, `background: color-mix(in srgb, ${value} 88%, var(${sys.ink || '--foreground'}))`) : '');
+      case 'hover': return css(sel + live, `background: ${value}`);
+      case 'text': return css(sel, `color: ${value}`);
+      case 'border': return css(sel, `border-color: ${value}`);
+      case 'line': return css(sel, `box-shadow: inset 0 -1px 0 ${value}`);
+      case 'radius': return css(sel, `border-radius: ${value}px`);
+      case 'width': return css(sel, `border-width: ${value}px`);
+      case 'shadow': case 'sx': case 'sy': return css(sel + (part.ring ? `:not(${part.ring})` : ''), `box-shadow: ${shadowOf(part, ctx)}`);
+    }
+    return '';
+  }
+  // skipSingles: dışa aktarırken tek butonlar ayrı yazılır, burada atlanır.
+  // ctx: dışa aktarırken aynı parçanın başka blokta duran ayarları (ortak gölge gibi).
+  function partCss(set, prefix = '', skipSingles, ctx = set) {
+    return [...new Set([...listed(), ...(skipSingles ? [] : singles().map(single))].flatMap((p) => [...p.props.map(([prop]) => prop), 'sx', 'sy'].map((prop) => (`${p.id}.${prop}` in set ? rule(p, prop, set[`${p.id}.${prop}`], ctx, prefix) : ''))))].join('');
+  }
+  const buttonTypes = () => Object.fromEntries(Object.entries(state.parts.all).filter(([k]) => k.endsWith('.type')).map(([k, v]) => [split(k)[0].slice(4), v]));
+
+  // ---------- Önizleme ile konuşma ----------
+  const post = (type, data) => view.contentWindow.postMessage({ type: `theme-lab:${type}`, ...data }, '*');
+  const look = (m) => ({ mode: m, vars: theme()[m], css: partCss({ ...state.parts.all, ...partSet(m) }), buttons: buttonTypes() });
+  const send = () => post('apply', look(mode));
+  const peek = (on) => (on ? post('apply', { peek: true, mode, vars: sys.build(sys.initial)[mode] }) : send());
+  // Elle değiştirilmemiş ayarın o anki gerçek rengi sayfadan okunur.
+  const CSS_OF = { bg: 'backgroundColor', text: 'color', border: 'borderTopColor', line: 'edge' }; // edge: iç gölgeyle çizilen çizginin rengi
+  const measures = (p) => p.props.filter(([prop]) => ['radius', 'width'].includes(kind(prop))).map(([prop, , own]) => ({ key: `${p.id}.${prop}`, sel: own || p.sel, css: kind(prop) === 'width' && p.edge != null ? 'edge-width' : kind(prop) }));
+  const readable = (p) => p.props.filter(([prop]) => CSS_OF[kind(prop)]).map(([prop, , own]) => ({ key: `${p.id}.${prop}`, sel: own || p.sel, css: p.edge != null && kind(prop) === 'border' ? 'edge' : CSS_OF[kind(prop)] }));
+  function watch() {
+    const parts = tab !== 'components' ? [] : open ? [partOf(open)] : listed();
+    const items = parts.flatMap(readable);
+    if (open && parts.length) items.push(...measures(parts[0]), ...parts[0].props.filter(([k]) => k === 'hover').map(([k]) => ({ key: `${open}.${k}`, sel: parts[0].sel, css: 'hover' }))); // ölçüler sadece açık parçada gerekir
+    if (open && partOf(open).single && tab === 'components') items.push({ key: `${open}.type`, sel: partOf(open).sel, css: 'type' });
+    post('watch', { items });
+  }
+  function setPick(on) {
+    picking = on; post('pick', { parts: on ? listed().filter((p) => p.pick !== false).map(({ id, name, sel }) => ({ id, name, sel })) : null });
+    if (on) view.contentWindow.focus();
+    drawTop();
+  }
+
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify({ project: project.id, mode, states: { ...read().states, [project.id]: state } })); } catch { /* hafıza kapalı */ } }
+  // key: aynı kontrolü sürüklerken her adım ayrı geri alma olmasın.
+  function commit(next, key = '') {
+    if (!key || key !== lastKey) past.push(state);
+    lastKey = key; future = []; state = next;
+    send(); persist();
+  }
+  const set = (path, value) => { const n = structuredClone(state); path.slice(0, -1).reduce((o, k) => o[k], n)[path.at(-1)] = value; return n; };
+  function travel(from, to) { if (!from.length) return; to.push(state); state = from.pop(); lastKey = ''; send(); persist(); draw(); }
+  function setMode(m) { mode = m; document.documentElement.dataset.theme = m; lastKey = ''; send(); persist(); draw(); }
+  function go(t, part = null) { tab = t; open = part; vals = {}; feeds = {}; draw(); $('#panel').scrollTop = 0; watch(); }
+
+  // Renk hedefi: "var:card" (tema değişkeni), "part:card-header.bg" (parça ayarı) ya da "custom:base" (elle verilen taban / ana renk).
+  const target = (t) => { const i = t.indexOf(':'); return [t.slice(0, i), t.slice(i + 1)]; };
+  const own = (t) => { const [k, n] = target(t); return k === 'var' ? rawTheme()[mode][n] : k === 'custom' ? state.custom[n] : state.parts[mode][n]; };
+  const shown = (t) => (own(t) && hexOf(own(t), mode)) || (vals[target(t)[1]] ? toHex(vals[target(t)[1]]) : '');
+  const tokenOf = (n) => (sys.varOf ? Object.keys(sys.varOf).find((k) => sys.varOf[k] === n) : n);
+  // Dokunulmamış parça renginde hex yerine onu besleyen değişkenin adı yazar.
+  const feed = (t) => (t.startsWith('part:') && !own(t) && feeds[target(t)[1]]) || '';
+  const hint = (t) => { if (feed(t)) return tokenOf(feed(t)); const c = shown(t); return !c ? (t.startsWith('custom:') ? '#' : 'Default') : c.length === 9 && c.endsWith('00') ? 'None' : c; };
+  const edited = (t) => { const [k, n] = target(t); if (k === 'custom') return !!state.custom[n]; return n in (k === 'var' ? state.overrides : state.parts)[mode]; };
+  const write = (t, value, key) => { const [k, n] = target(t); if (k === 'custom') return writeCustom(n, hexOf(value, mode).slice(0, 7), key); commit(set([k === 'var' ? 'overrides' : 'parts', mode, n], value), key); };
+  // Elle verilen renk seçili palet olur; ana renkte ton sıfırlanır ki verilen renk aynen görünsün.
+  function writeCustom(n, hex, key) { const s = structuredClone(state); s.custom[n] = hex; s[n] = `custom-${n}`; if (n === 'primary') for (const m of MODES) delete s[m].primary; commit(s, key); }
+  const clear = (s, t) => { const [k, n] = target(t); if (k !== 'custom') delete (k === 'var' ? s.overrides : s.parts)[mode][n]; else { s.custom[n] = null; if (s[n] === `custom-${n}`) s[n] = sys.initial[n]; } };
+
+  // Sayı hedefi: "size:rounded-md", "size:shadow-lg.x" (token) ya da "part:card.radius", "part:card.sx" (parça; iki modda ortak).
+  const store = (s, k) => (k === 'size' ? s.sizes : s.parts.all);
+  const ownNum = (t) => { const [k, n] = target(t); return store(state, k)[n]; };
+  function nowNum(t) {
+    const [k, n] = target(t);
+    if (k === 'size') { const [name, axis] = n.split('.'), v = theme()[mode][name]; return axis ? window.LAB_KIT.offset(v)[axis === 'x' ? 0 : 1] : parseFloat(v); }
+    const [id, prop] = split(n);
+    if (ownNum(t) != null) return ownNum(t);
+    if (prop === 'sx' || prop === 'sy') { const css = shadowOf(partOf(id), { ...state.parts.all, [`${id}.shadow`]: shadowName(id) }); return css === 'none' ? '' : window.LAB_KIT.offset(plain(css))[prop === 'sx' ? 0 : 1]; }
+    const v = parseFloat(vals[n]); return Number.isNaN(v) ? '' : Math.min(9999, v);
+  }
+  function writeNum(t, value) {
+    const [k, n] = target(t), s = structuredClone(state), [id, prop] = split(n);
+    store(s, k)[n] = value;
+    if (prop === 'sx' || prop === 'sy') s.parts.all[`${id}.shadow`] = shadowName(id); // konum, o an görünen gölgeye aittir
+    commit(s, t);
+  }
+  const clearNum = (s, t) => { const [k, n] = target(t), o = store(s, k); for (const key in o) if (key === n || key.startsWith(`${n}.`)) delete o[key]; };
+  const shadowName = (id) => { const p = partOf(id), now = state.parts.all; return now[`${id}.shadow`] || p.shadow || ((now[`${id}.type`] || vals[`${id}.type`]) === 'secondary' && !sys.edge ? 'xs' : 'none'); };
+  const erase = (fn) => { const n = structuredClone(state); fn(n); commit(n); draw(); };
+
+  // Kilit: bölüm "theme:Surfaces", renk "var:card", parça "part:card-header". Parçanın iki moddaki gerçek rengi önce sayfadan okunur (snapped).
+  function toggleLock(key) {
+    const [k, n] = target(key), l = structuredClone(state.locks);
+    if (k === 'theme') l.theme = l.theme.includes(n) ? l.theme.filter((x) => x !== n) : [...l.theme, n];
+    // Özel paletin rengi hex olarak dondurulur: palet sonradan değişse de kilit değişmez.
+    else if (k === 'var') { if (l.vars[n]) delete l.vars[n]; else l.vars[n] = Object.fromEntries(MODES.map((m) => { const v = rawTheme()[m][n]; return [m, v.startsWith('custom-') ? hexOf(v, m) : v]; })); }
+    else if (l.parts[n]) delete l.parts[n];
+    else return post('snap', { id: n, items: [...readable(partOf(n)), ...measures(partOf(n))], looks: MODES.map(look) });
+    commit(set(['locks'], l)); draw();
+  }
+  function snapped({ id, values }) {
+    const p = partOf(id), lock = {};
+    for (const m of MODES) {
+      lock[m] = Object.fromEntries(Object.entries(values[m]).filter(([, v]) => v).map(([k, v]) => [k, isColor(split(k)[1]) ? toHex(v) : parseFloat(v)]));
+      for (const [k, v] of Object.entries(state.parts[m])) if (split(k)[0] === id) lock[m][k] = hexOf(v, m);
+    }
+    commit(set(['locks', 'parts', id], lock)); draw();
+  }
+  const locked = (key) => { const [k, n] = target(key); return k === 'theme' ? state.locks.theme.includes(n) : n in state.locks[k === 'var' ? 'vars' : 'parts']; };
+
+  // ---------- Çizim ----------
+  const dots = (cs) => `<span class="lab-dots">${cs.map((c) => `<i style="background:${E(c)}"></i>`).join('')}</span>`;
+  const themeDots = (s) => { const v = sys.build(s)[mode]; return dots(sys.swatches.map((k) => v[k])); };
+  const presetName = () => (sys.presets.find((p) => JSON.stringify(p.state) === themeOnly(state)) || { name: 'Custom' }).name;
+  const icon = (svg, label, act, off) => `<button type="button" class="lab-icon" data-do="${act}" aria-label="${label}" title="${label}"${off ? ' disabled' : ''}>${svg}</button>`;
+  const resetBtn = (attr, label) => `<button type="button" class="lab-icon sm" ${attr} aria-label="Reset ${E(label)}" title="Reset">${TDS.icon('ArrowCounterClockwise', 14)}</button>`;
+
+  const lockBtn = (key, name) => { const on = locked(key); return `<button type="button" class="lab-icon sm lab-lock" data-lock="${E(key)}" aria-pressed="${on}" aria-label="Lock ${E(name)}" title="${on ? 'Unlock' : 'Lock'}">${TDS.icon('LockSimple', 14)}</button>`; };
+
+  function drawTop() {
+    const seg = (m, svg, text) => `<button type="button" data-mode="${m}" aria-pressed="${mode === m}">${svg}${text}</button>`;
+    $('#top').innerHTML = `<div><span class="lab-title">Theme Lab</span>`
+      + (window.LAB_PROJECTS.length > 1 ? `<button type="button" class="lab-btn" data-open="projects"><span>${E(project.name)}</span>${TDS.icon('CaretDown', 16)}</button>` : `<span class="lab-sub">${E(project.name)}</span>`)
+      + `</div><div><div class="lab-seg" role="group" aria-label="Mode">${seg('light', TDS.icon('Sun', 16), 'Light')}${seg('dark', TDS.icon('Moon', 16), 'Dark')}</div>`
+      + `<button type="button" class="lab-btn" data-do="pick" aria-pressed="${picking}" title="Click a part of the page to edit it">${TDS.icon('CursorClick', 16)}Select</button></div>`
+      + `<div>${icon(TDS.icon('ArrowCounterClockwise', 16), 'Undo', 'undo', !past.length)}${icon(TDS.icon('ArrowClockwise', 16), 'Redo', 'redo', !future.length)}<span class="lab-sep"></span>`
+      + `<button type="button" class="lab-btn" data-hold aria-label="Compare" title="Hold to see the original"${anyTheme() || anyPart() ? '' : ' disabled'}>${TDS.icon('Eye', 16)}<span class="w">Compare</span></button>`
+      + `<button type="button" class="lab-btn" data-open="reset"${anyTheme() || anyPart() || anyLock() ? '' : ' disabled'}>Reset</button>${icon(TDS.icon('ArrowsOut', 16), 'Full screen', 'full')}`
+      + `<button type="button" class="lab-btn lab-primary" data-do="export">Export</button></div>`;
+  }
+  const controls = () => sys.controls(state, mode).flatMap((g) => g.items);
+  function item(c, id) {
+    if (c.type === 'custom') return row(`custom:${c.name}`, c.label);
+    const cap = `<div class="lab-cap"><span>${E(c.label)}</span><output>${E(c.text || c.options.find((o) => o.value === c.value).label)}</output></div>`;
+    const cell = (o, color) => `<button type="button" data-id="${id}" data-value="${E(o.value)}" aria-label="${E(`${c.label} ${o.label}`)}" title="${E(o.label)}" aria-pressed="${o.value === c.value}" style="background:${E(color)}"></button>`;
+    if (c.type === 'palette') { const o = c.options.find((x) => x.value === c.value); return `<button type="button" class="lab-select" data-open="palette" data-id="${id}" aria-label="${E(c.label)}: ${E(o.label)}"><span class="t">${E(o.label)}</span>${dots(o.colors)}${TDS.icon('CaretDown', 16)}</button>`; }
+    if (c.type === 'hues') {
+      const grid = (os) => `<div class="lab-hues">${os.map((o) => cell(o, o.dot || o.colors[2])).join('')}</div>`, more = c.options.filter((o) => o.outside);
+      return `<div class="lab-huesets" role="group" aria-label="${E(c.label)}">${grid(c.options.filter((o) => !o.outside))}${more.length ? `<h3>Not in system</h3>${grid(more)}` : ''}</div>`;
+    }
+    if (c.type === 'shade') return `<div class="lab-shade" role="group" aria-label="${E(c.label)}">${cap}<div>${c.options.map((o) => cell(o, o.color)).join('')}</div></div>`;
+    return `<label class="lab-range">${cap}<input type="range" data-id="${id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"></label>`;
+  }
+  // Seçilen palet Figma'da yoksa bölümün altında söylenir.
+  const NEW = 'Not a primitive in Figma', isNew = (v) => !!sys.isOutside && sys.isOutside(v);
+  const note = (items) => (items.some((c) => c.options?.find((o) => o.value === c.value)?.outside) ? `<p class="lab-note">${TDS.icon('Warning', 14)}${NEW}</p>` : '');
+  // Sayı satırı. fields: [[hedef, harf]]; gölgede X ve Y yan yanadır.
+  function numRow(name, text, fields, lock) {
+    const off = lock && locked(lock) ? ' disabled' : '', has = fields.some(([t]) => ownNum(t) != null);
+    const field = ([t, letter]) => { const signed = /\.(x|y|sx|sy)$/.test(t); return `<label class="lab-num"><span>${letter || 'px'}</span><input type="number" data-num="${E(t)}" min="${signed ? -99 : 0}" max="${signed ? 99 : 9999}" value="${ownNum(t) ?? (t.startsWith('size:') ? nowNum(t) : '')}" placeholder="${nowNum(t)}" aria-label="${E(`${text} ${letter || ''}`.trim())}"${off}></label>`; };
+    return `<div class="lab-prop" data-row="${E(name)}"><span class="t">${E(text)}</span><div class="lab-nums">${fields.map(field).join('')}</div><span>${has && !off ? resetBtn(`data-resetnum="${E(fields.map(([t]) => t).join())}"`, text) : ''}${lock ? lockBtn(lock, text) : ''}</span></div>`;
+  }
+  const nice = (n) => { if (sys.label) return sys.label(n); const t = n.replace(/-/g, ' '); return t[0].toUpperCase() + t.slice(1); };
+  // Renk satırı. Elle verilmemiş parça rengi soluk yazılır (placeholder): sayfadaki gerçek renk.
+  function row(t, text) {
+    const isVar = t.startsWith('var:'), off = isVar && locked(t) ? ' disabled' : '';
+    const v = own(t) || '', id = `f-${t.replace(/[^a-z0-9]/gi, '-')}`;
+    return `<div class="lab-prop" data-row="${E(t)}"><label for="${E(id)}" title="${E(text)}">${E(text)}</label><div class="lab-hex"><button type="button" class="lab-swatch" style="--c:${E(shown(t) || 'transparent')}" data-open="color" data-target="${E(t)}" aria-label="Pick ${E(text)}"${off}></button><input id="${E(id)}" type="text" data-target="${E(t)}" value="${E(v)}" title="${E(v || hint(t))}" placeholder="${E(hint(t))}" spellcheck="false" autocomplete="off"${off}>${isNew(v) ? `<span class="lab-new" role="img" aria-label="${NEW}" title="${NEW}">${TDS.icon('Warning', 14)}</span>` : ''}</div><span>${edited(t) && !off ? resetBtn(`data-reset="${E(t)}"`, text) : ''}${isVar ? lockBtn(t, text) : ''}</span></div>`;
+  }
+  function detail(p) {
+    const has = keysOf(p.id).length, now = state.parts.all, type = now[`${p.id}.type`] || vals[`${p.id}.type`];
+    const nums = p.props.filter(([k]) => ['radius', 'width'].includes(kind(k)) && !(p.single && k === 'width' && type !== 'secondary'));
+    const colors = p.props.filter(([k]) => isColor(k) && !(p.single && k === 'border' && type !== 'secondary')); // sadece Secondary'nin çizgisi var
+    const sh = p.props.find(([k]) => k === 'shadow'), shNow = shadowName(p.id);
+    return `<div class="lab-head"><button type="button" class="lab-icon sm" data-back aria-label="All components" title="All components">${TDS.icon('CaretLeft', 16)}</button><h2>${E(p.name)}</h2>${has && !locked(`part:${p.id}`) ? `<button type="button" class="lab-link" data-resetpart="${E(p.id)}">Reset</button>` : ''}${lockBtn(`part:${p.id}`, p.name)}</div><fieldset${locked(`part:${p.id}`) ? ' disabled' : ''}>`
+      + (p.single ? `<section class="lab-group"><h2>Type</h2><div class="lab-types" role="group" aria-label="Type">${Object.entries(TYPES).map(([k, t]) => `<button type="button" data-type="${k}" aria-pressed="${k === type}">${t}</button>`).join('')}</div>${listed().some((x) => x.id === `button-${type}`) ? `<button type="button" class="lab-link" data-part="button-${type}">Edit all ${TYPES[type]} buttons${TDS.icon('CaretRight', 14)}</button>` : ''}</section>` : '')
+      + `<section class="lab-group"><h2>Colors</h2>${colors.map(([k, text]) => row(`part:${p.id}.${k}`, text)).join('')}</section>`
+      + (nums.length ? `<section class="lab-group"><h2>Shape</h2>${nums.map(([k, text]) => numRow(`part:${p.id}.${k}`, text, [[`part:${p.id}.${k}`]])).join('')}</section>` : '')
+      + (sh ? `<section class="lab-group"><h2>${E(sh[1])}</h2><div class="lab-shadows" role="group" aria-label="${E(sh[1])}">${Object.entries(SHADOWS).map(([k, [t, css]]) => `<button type="button" data-shadow="${k}" aria-pressed="${k === shNow}"><i style="box-shadow:${plain(css)}"></i>${t}</button>`).join('')}</div>${shNow === 'none' ? '' : numRow(`part:${p.id}.shadow`, 'Position', [[`part:${p.id}.sx`, 'X'], [`part:${p.id}.sy`, 'Y']])}</section>` : '') + '</fieldset>';
+  }
+  function list() {
+    const line = (p) => { const c = p.props.find(([k]) => CSS_OF[kind(k)]), t = c && `part:${p.id}.${c[0]}`; return `<button type="button" class="lab-item" data-part="${E(p.id)}"${p.single || vals[t && target(t)[1]] ? '' : ' data-off'}>${p.single ? TDS.icon('CursorClick', 16) : `<span class="lab-swatch" data-of="${E(t)}" style="--c:${E(shown(t) || 'transparent')}"></span>`}<span class="t">${E(p.name)}</span>${p.hint ? `<span class="h">${E(p.hint)}</span>` : ''}${keysOf(p.id).length ? '<i class="lab-edited" role="img" aria-label="Edited"></i>' : ''}${locked(`part:${p.id}`) ? TDS.icon('LockSimple', 14) : ''}${TDS.icon('CaretRight', 14)}</button>`; };
+    return groups().map(([title, ps]) => `<section class="lab-list"><h2>${E(title)}</h2>${ps.map(line).join('')}${title === 'Buttons' ? singles().map((id) => line(single(id))).join('') + `<button type="button" class="lab-item" data-do="pick">${TDS.icon('Plus', 16)}<span class="t">Pick a single button</span></button>` : ''}</section>`).join('');
+  }
+  function drawPanel() {
+    document.querySelectorAll('[data-tab]').forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); if (b.dataset.tab === 'colors') b.textContent = sys.tab || 'Colors'; });
+    let id = 0;
+    $('#panel').innerHTML = tab === 'theme'
+      ? `<section class="lab-group"><h2>Theme</h2><div class="lab-line"><button type="button" class="lab-select" data-open="presets" aria-label="Theme: ${E(presetName())}"><span class="t">${E(presetName())}</span>${dots(sys.swatches.map((k) => theme()[mode][k]))}${TDS.icon('CaretDown', 16)}</button><button type="button" class="lab-btn" style="height:36px" data-do="random">${TDS.icon('Shuffle', 16)}Random</button></div></section>`
+        + sys.controls(state, mode).map((g) => `<section class="lab-group"><h2>${E(g.title)}${lockBtn(`theme:${g.title}`, g.title)}</h2><fieldset${locked(`theme:${g.title}`) ? ' disabled' : ''}>${g.items.map((c) => item(c, id++)).join('')}${note(g.items)}</fieldset></section>`).join('')
+      : tab === 'colors' ? sys.groups.map(([title, names]) => `<section class="lab-group"><h2>${E(title)}</h2>${names.map((n) => row(`var:${n}`, nice(n))).join('')}</section>`).join('')
+          + (sys.sizes || []).map(([title, names]) => `<section class="lab-group"><h2>${E(title)}</h2>${names.map((n) => numRow(`size:${n}`, n, n.startsWith('shadow-') ? [[`size:${n}.x`, 'X'], [`size:${n}.y`, 'Y']] : [[`size:${n}`]], `var:${n}`)).join('')}</section>`).join('')
+        : open ? detail(partOf(open)) : list();
+  }
+  // Çizim odağı ve kaydırmayı korur: aynı kontrol art arda klavyeyle kullanılabilir.
+  function draw() {
+    const a = document.activeElement, d = a && a.dataset, top = $('#panel').scrollTop;
+    const sel = d && Object.keys(d).length ? `${a.tagName.toLowerCase()}${Object.entries(d).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('')}` : '';
+    drawTop(); drawPanel(); $('#panel').scrollTop = top;
+    if (sel) $(sel)?.focus({ preventScroll: true });
+  }
+  // Sayfadan gelen gerçek renkler: yazma veya renk seçme sürerken panel yeniden çizilmez, sadece kutular tazelenir.
+  function fresh(v) {
+    const typeCame = open && !vals[`${open}.type`] && v[`${open}.type`];
+    vals = v;
+    if (typeCame) return draw();
+    document.querySelectorAll('[data-num^="part:"]').forEach((el) => { el.placeholder = nowNum(el.dataset.num); });
+    document.querySelectorAll('[data-target^="part:"], [data-of]').forEach((el) => {
+      const c = shown(el.dataset.target || el.dataset.of);
+      if (el.tagName === 'INPUT') { el.placeholder = hint(el.dataset.target); if (!el.value) el.title = el.placeholder; } else el.style.setProperty('--c', c || 'transparent');
+      if (el.dataset.of) el.parentElement.toggleAttribute('data-off', !vals[target(el.dataset.of)[1]]);
+    });
+  }
+
+  // ---------- Açılır pencere ----------
+  let popFor = null;
+  // Renk penceresindeki alanlar seçili değere uyar; yazılan alana dokunulmaz.
+  function syncPop(typing) {
+    const t = popFor.dataset.target, hex = shown(t), alpha = hex ? Math.round((parseInt(hex.slice(7) || 'ff', 16) / 255) * 100) : 100;
+    const put = (el, v) => { if (el !== typing) el.value = v; };
+    put(pop.querySelector('[type="color"]'), hex.slice(0, 7) || '#ffffff');
+    put(pop.querySelector('[data-hex]'), own(t) || (feed(t) ? tokenOf(feed(t)) : hex));
+    pop.querySelectorAll('[data-alpha]').forEach((el) => put(el, alpha));
+    pop.querySelectorAll('[data-color]').forEach((x) => x.setAttribute('aria-pressed', String(feed(t) ? x.dataset.token === feed(t) : x.dataset.color === (own(t) || hex))));
+  }
+  function openPop(btn) {
+    const what = btn.dataset.open;
+    const opt = (attr, text, colors, on, off) => `<button type="button" class="lab-opt" ${attr}${off ? ' disabled' : ''}><span class="t">${E(text)}</span>${colors}${on == null ? '' : `<span style="width:16px;display:flex">${on ? TDS.icon('Check', 16) : ''}</span>`}</button>`;
+    popFor = btn;
+    if (what === 'presets') pop.innerHTML = sys.presets.map((p, i) => opt(`data-preset="${i}"`, p.name, themeDots(p.state), p.name === presetName())).join('');
+    if (what === 'projects') pop.innerHTML = window.LAB_PROJECTS.map((p) => opt(`data-project="${E(p.id)}"`, p.name, '', p === project)).join('');
+    if (what === 'reset') pop.innerHTML = opt('data-resetall="theme"', 'Reset theme and colors', '', null, !anyTheme()) + opt('data-resetall="parts"', 'Reset components', '', null, !anyPart()) + opt('data-resetall="all"', 'Reset everything', '', null);
+    if (what === 'palette') { const c = controls()[btn.dataset.id]; const some = (os) => os.map((o) => opt(`data-id="${btn.dataset.id}" data-value="${o.value}"`, o.label, dots(o.colors), o.value === c.value)).join(''), more = c.options.filter((o) => o.outside); pop.innerHTML = some(c.options.filter((o) => !o.outside)) + (more.length ? `<h3>Not in system</h3>${some(more)}` : ''); }
+    if (what === 'color') {
+      const t = btn.dataset.target, isPart = target(t)[0] === 'part', isCustom = target(t)[0] === 'custom';
+      const token = (n) => (sys.varOf ? tokenOf(n) : '');
+      const vars = isPart ? Object.entries(theme()[mode]).filter(([, c]) => valid(c)).map(([n, c]) => { const name = token(n) || nice(n); return `<button type="button" class="lab-opt" data-token="${E(n)}" data-color="${E(token(n) || c)}" data-name="${E(name.toLowerCase())}"><span class="lab-swatch" style="--c:${E(c)}"></span><span class="t">${E(name)}</span>${TDS.icon('Check', 16)}</button>`; }).join('') : '';
+      const ramp = ([p, steps]) => `<div class="lab-ramp"><span>${E(p)}</span><div>${Object.entries(steps).map(([step, c]) => { const name = p === 'base' ? step : `${p}/${step}`; return `<button type="button" style="background:${E(c)}" data-color="${E(sys.primitives ? name : c)}" data-name="${E(name)}" aria-label="${E(name)}" title="${E(name)}"></button>`; }).join('')}</div></div>`;
+      pop.innerHTML = `<div class="lab-custom"><div><input type="color" aria-label="Color picker"><input type="text" data-hex aria-label="Color value" spellcheck="false" autocomplete="off"></div>${isCustom ? '' : '<label>Opacity<input type="range" data-alpha min="0" max="100"><input type="number" data-alpha min="0" max="100" aria-label="Opacity percent">%</label>'}</div>`
+        + (isCustom ? '' : `<input type="search" class="lab-find" data-find placeholder="Search variables" aria-label="Search variables"><div class="lab-vars"><h3>Palette</h3>${Object.entries(sys.palettes).map(ramp).join('')}${sys.outside ? `<h3>Not in system</h3>${Object.entries(sys.outside).map(ramp).join('')}` : ''}${vars && `<h3>Tokens</h3>${vars}`}</div>`);
+      syncPop();
+    }
+    pop.style.minWidth = what === 'palette' || what === 'presets' ? `${btn.offsetWidth}px` : '220px';
+    pop.showPopover();
+    const r = btn.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
+    pop.style.top = `${Math.max(8, Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
+    pop.style.left = `${Math.max(8, Math.min(what === 'reset' ? r.right - w : r.left, innerWidth - w - 8))}px`;
+    const on = pop.querySelector('[aria-pressed="true"]'); on?.scrollIntoView({ block: what === 'color' ? 'center' : 'nearest' }); (on || pop.querySelector('button:enabled') || pop.querySelector('[data-hex]')).focus();
+  }
+  // Renk penceresi açıkken panel yenilenir ama pencere ve odağı yerinde kalır.
+  function drawKeep() { const top = $('#panel').scrollTop, t = popFor.dataset.target; drawTop(); drawPanel(); $('#panel').scrollTop = top; popFor = $(`[data-open="color"][data-target="${CSS.escape(t)}"]`); }
+
+  // ---------- Dışa aktarma ----------
+  function exportCss() {
+    const { all } = state.parts, light = partSet('light'), dark = partSet('dark'), scope = sys.scope || { light: ':root:not(.dark) ', dark: '.dark ' };
+    const own = singles().map((id) => { const say = (o, tag) => Object.entries(o).filter(([k]) => split(k)[0] === id).map(([k, v]) => `${split(k)[1]} ${v}${tag}`); return `   ${id.slice(4)}: ${[...say(all, ''), ...say(light, ' (light)'), ...say(dark, ' (dark)')].join(', ')}`; });
+    const css = partCss(all, '', true) + partCss(light, scope.light, true, { ...all, ...light }) + partCss(dark, scope.dark, true, { ...all, ...dark });
+    return sys.css(rawTheme(), state) + (css ? `\n/* Components */\n${css}` : '') + (own.length ? `\n/* Single buttons\n${own.join('\n')} */\n` : '');
+  }
+
+  // Figma JSON'u (DTCG): "bg/base" adı iç içe gruplara açılır. alias: başka koleksiyondaki değişkene adıyla bağ.
+  function toJson(tokens) {
+    const tree = {}, px = (value) => ({ value, unit: 'px' });
+    const color = (c) => { const h = toHex(c), n = (i) => parseInt(h.slice(i, i + 2) || 'ff', 16) / 255; return { colorSpace: 'srgb', components: [n(1), n(3), n(5)].map((x) => Number(x.toFixed(4))), alpha: Number(n(7).toFixed(2)), hex: h.slice(0, 7) }; };
+    const shadow = (css) => css.split(/,\s*(?![^(]*\))/).map((l) => { const [, x, y, blur, spread, c] = l.match(/^(\S+) (\S+) (\S+) (\S+) (.*)$/); return { color: color(c), offsetX: px(parseFloat(x)), offsetY: px(parseFloat(y)), blur: px(parseFloat(blur)), spread: px(parseFloat(spread)), inset: false }; });
+    for (const t of tokens) {
+      const keys = t.name.split('/'), last = keys.pop();
+      keys.reduce((o, k) => (o[k] ||= {}), tree)[last] = t.color ? { $type: 'color', $value: color(t.color), ...(t.alias && { $extensions: { 'com.figma.aliasData': t.alias } }) }
+        : t.shadow ? { $type: 'shadow', $value: shadow(t.shadow) } : { $type: 'dimension', $value: px(t.px) };
+    }
+    return JSON.stringify(tree, null, 2);
+  }
+  let out = { kind: 'css', file: 0 };
+  const outputs = () => (out.kind === 'css' ? [{ label: 'CSS', file: 'theme.css', text: exportCss() }] : sys.figma(rawTheme(), state).map((f) => ({ ...f, text: toJson(f.tokens) })));
+  function drawExport() {
+    const files = outputs(), f = files[out.file], tab = (attr, on, text) => `<button type="button" ${attr} aria-pressed="${on}">${text}</button>`, off = f ? '' : ' disabled';
+    $('#export').innerHTML = `<h2 id="export-title">Export theme</h2><div class="lab-outs"><div class="lab-seg" role="group" aria-label="Format">${tab('data-out="css"', out.kind === 'css', 'CSS')}${tab('data-out="figma"', out.kind === 'figma', 'Figma JSON')}</div></div>`
+      + (files.length > 1 ? `<div class="lab-files" role="group" aria-label="File">${files.map((x, i) => tab(`data-file="${i}"`, i === out.file, E(x.label))).join('')}</div>` : '')
+      + `<textarea readonly aria-label="${f ? E(f.file) : 'Empty'}">${E(f ? f.text : 'No token changes')}</textarea><div class="lab-dialog-foot"><button type="button" class="lab-btn" data-do="close">Close</button><button type="button" class="lab-btn" data-do="download"${off}>Download</button><button type="button" class="lab-btn lab-primary" data-do="copy"${off}>Copy</button></div>`;
+  }
+
+  const DO = {
+    // Hazır tema ve Random sadece temayı değiştirir, parçalarda yapılanlar kalır.
+    random() { commit(keepLocked(sys.random(state))); draw(); },
+    undo: () => travel(past, future), redo: () => travel(future, past),
+    pick: () => setPick(!picking),
+    full: () => $('.lab-stage').requestFullscreen(),
+    export() { out = { kind: 'css', file: 0 }; drawExport(); $('#export').showModal(); },
+    download() {
+      const { file, text } = outputs()[out.file], a = Object.assign(document.createElement('a'), { download: file, href: URL.createObjectURL(new Blob([text], { type: file.endsWith('.json') ? 'application/json' : 'text/css' })) });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    },
+    close: () => $('#export').close(),
+    async copy(btn) {
+      const t = $('#export textarea');
+      try { await navigator.clipboard.writeText(t.value); btn.textContent = 'Copied'; } catch { t.select(); btn.textContent = document.execCommand('copy') ? 'Copied' : 'Press ⌘C'; }
+    },
+  };
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.do) DO[d.do](b);
+    else if (d.out) { out = { kind: d.out, file: 0 }; drawExport(); $(`[data-out="${d.out}"]`).focus(); }
+    else if (d.file) { out.file = Number(d.file); drawExport(); $(`[data-file="${d.file}"]`).focus(); }
+    else if (d.tab) go(d.tab);
+    else if (d.mode) { if (d.mode !== mode) setMode(d.mode); }
+    else if (d.part) go('components', d.part);
+    else if ('back' in d) { const id = open; go('components'); const el = $(`[data-part="${CSS.escape(id)}"]`); el?.scrollIntoView({ block: 'center' }); el?.focus({ preventScroll: true }); }
+    else if (d.open) openPop(b);
+    else if (d.type) { commit(set(['parts', 'all', `${open}.type`], d.type)); draw(); }
+    else if (d.shadow) { commit(set(['parts', 'all', `${open}.shadow`], d.shadow)); draw(); }
+    else if (d.lock) toggleLock(d.lock);
+    else if (d.reset) erase((s) => clear(s, d.reset));
+    else if (d.resetnum) erase((s) => d.resetnum.split(',').forEach((t) => clearNum(s, t)));
+    else if (d.resetpart) erase((s) => { for (const o of Object.values(s.parts)) for (const k in o) if (split(k)[0] === d.resetpart) delete o[k]; });
+    else if (d.resetall) { pop.hidePopover(); erase((s) => {
+      // "Reset everything" kilitleri de açar; diğer ikisi kilitlilere dokunmaz.
+      if (d.resetall === 'all') Object.assign(s, structuredClone(sys.initial), { parts: noParts(), locks: noLocks() });
+      else if (d.resetall === 'theme') Object.assign(s, keepLocked(sys.initial));
+      else for (const o of Object.values(s.parts)) for (const k in o) if (!s.locks.parts[split(k)[0]]) delete o[k];
+    }); }
+    else if (d.preset) { commit(keepLocked(sys.presets[d.preset].state)); pop.hidePopover(); draw(); }
+    else if (d.project) { pop.hidePopover(); project = window.LAB_PROJECTS.find((p) => p.id === d.project); sys = window.LAB_SYSTEMS[project.system]; SHADOWS = sys.shadows; state = load(project.id); past = []; future = []; view.src = project.src; persist(); go('theme'); }
+    else if (d.value) { const c = controls()[d.id]; commit(set(c.path, typeof c.value === 'number' ? Number(d.value) : d.value)); if (pop.matches(':popover-open')) pop.hidePopover(); draw(); }
+    else if (d.color) { write(popFor.dataset.target, d.color); drawKeep(); syncPop(); }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if ('find' in t.dataset) {
+      const q = t.value.trim().toLowerCase();
+      pop.querySelectorAll('[data-name]').forEach((b) => { b.hidden = !b.dataset.name.includes(q); });
+      pop.querySelectorAll('.lab-ramp').forEach((r) => { r.hidden = !r.querySelector('button:not([hidden])'); });
+    } else if ('hex' in t.dataset) {
+      const to = popFor.dataset.target, v = parse(t.value, to);
+      t.setAttribute('aria-invalid', String(!!t.value.trim() && !v));
+      if (v) { write(to, v, `${mode}:${to}`); drawKeep(); syncPop(t); }
+    } else if ('alpha' in t.dataset) {
+      // Opaklık değişince renk palete bağlı kalamaz, elle girilmiş hex olur; %100'de rengin kendisi yazılır.
+      if (t.value === '') return;
+      const to = popFor.dataset.target, a = Math.round(Math.min(100, Math.max(0, Number(t.value))) * 255 / 100);
+      write(to, (shown(to).slice(0, 7) || '#ffffff') + (a === 255 ? '' : a.toString(16).padStart(2, '0')), `${mode}:${to}`); drawKeep(); syncPop(t);
+    } else if (t.dataset.num) {
+      if (t.value === '' || Number.isNaN(Number(t.value))) return;
+      writeNum(t.dataset.num, Math.min(Number(t.max), Math.max(Number(t.min), Number(t.value)))); drawTop();
+    } else if (t.type === 'range') {
+      const c = controls()[t.dataset.id]; commit(set(c.path, Number(t.value)), c.path.join());
+      t.parentElement.querySelector('output').textContent = controls()[t.dataset.id].text; drawTop();
+    } else if (t.type === 'color') {
+      const to = popFor.dataset.target, a = shown(to).slice(7);
+      write(to, t.value + (a === '00' ? '' : a), `${mode}:${to}`); drawKeep(); syncPop(t); // saydam yerden seçilen renk görünür başlasın
+    } else if (t.dataset.target) {
+      const to = t.dataset.target, v = parse(t.value, to);
+      t.setAttribute('aria-invalid', String(!!t.value.trim() && !v));
+      if (v) { write(to, v, `${mode}:${to}`); t.previousElementSibling.style.setProperty('--c', hexOf(v, mode)); drawTop(); }
+    }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target; if (pop.contains(t)) { lastKey = ''; return; }
+    if (!t.dataset.target && !t.dataset.num && t.type !== 'range') return;
+    lastKey = '';
+    if (t.dataset.num && !t.value) return erase((s) => clearNum(s, t.dataset.num));
+    if (t.dataset.target && !t.value.trim() && edited(t.dataset.target)) return erase((s) => clear(s, t.dataset.target)); // boşaltmak = sıfırlamak
+    draw();
+  });
+
+  // Üstüne gelinen renk veya parça sayfada çerçevelenir.
+  let hoverT, hovered = null;
+  function hover(el) {
+    const key = el && (el.dataset.row || el.dataset.part); if (key === hovered) return;
+    hovered = key; clearTimeout(hoverT);
+    if (!key) return post('mark', {});
+    hoverT = setTimeout(() => {
+      if (el.dataset.part) return post('mark', { sel: partOf(key)?.sel });
+      const [k, n] = target(key); if (k === 'custom') return post('mark', {}); if (k !== 'part') return post('mark', { name: n, value: k === 'size' && (n.startsWith('shadow-') ? '0 0 0 9px #01fe02' : '37px') });
+      const p = partOf(split(n)[0]), q = p.props.find((x) => x[0] === split(n)[1]); post('mark', { sel: (q && q[2]) || p.sel });
+    }, 180);
+  }
+  $('#panel').addEventListener('mouseover', (e) => hover(pop.matches(':popover-open') ? null : e.target.closest('[data-row], [data-part]')));
+  $('#panel').addEventListener('mouseleave', () => hover(null));
+  $('#panel').addEventListener('click', () => { hovered = null; clearTimeout(hoverT); post('mark', {}); }, true); // seçerken çerçeve rengi kapatmasın
+
+  // Compare: basılı tutulduğu sürece başlangıç teması görünür.
+  let holding = false;
+  const hold = (on) => { if (on !== holding) { holding = on; peek(on); } };
+  document.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-hold]')) hold(true); });
+  for (const t of ['pointerup', 'pointercancel']) window.addEventListener(t, () => hold(false));
+  window.addEventListener('blur', () => hold(false));
+  document.addEventListener('keydown', (e) => {
+    if ([' ', 'Enter'].includes(e.key) && e.target.closest?.('[data-hold]')) hold(true);
+    if (e.key === 'Escape' && picking) setPick(false);
+  });
+  document.addEventListener('keyup', () => hold(false));
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== view.contentWindow || !e.data) return;
+    const d = e.data;
+    if (d.type === 'theme-lab:ready') { picking = false; send(); watch(); drawTop(); }
+    if (d.type === 'theme-lab:mode' && ['light', 'dark'].includes(d.mode)) setMode(d.mode);
+    if (d.type === 'theme-lab:values' && tab === 'components') { feeds = d.feeds; fresh(d.values); }
+    if (d.type === 'theme-lab:snapped') snapped(d);
+    if (d.type === 'theme-lab:picked') {
+      picking = false;
+      const id = d.button ? `btn:${d.button}` : d.id;
+      if (id && partOf(id)) { go('components', id); post('mark', { sel: partOf(id).sel, label: partOf(id).name, flash: true }); } else drawTop();
+    }
+  });
+
+  document.documentElement.dataset.theme = mode;
+  draw();
+  view.src = project.src;
+})();
+
+</script>
+</body>
+</html>

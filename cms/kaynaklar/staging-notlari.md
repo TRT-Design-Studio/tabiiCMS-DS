@@ -44,6 +44,6 @@ Tipi olan modüllerde Create sayfası boş bir formun üstünde bir pencere (mod
 | Series | Master, Languages, Country Based Changes, Episodes, Trailers, Publish Management |
 | Movie | Master, Languages, Country Based Changes, Videos, Trailers, Publish Management |
 | Game *(test)* | Master, Languages, Country Based Changes, Videos, ScreenShots, Publish Management |
-| Live Event | (Figma'ya göre) Master, Languages, Country Based Changes, Publish Management. Staging'de bakılmadı |
+| Live Event | Master, Languages, Country Based Changes, Publish Management (2026-12-29'da staging'de doğrulandı) |
 
 Ayrıntılar: [moduller/show.md](../moduller/show.md).

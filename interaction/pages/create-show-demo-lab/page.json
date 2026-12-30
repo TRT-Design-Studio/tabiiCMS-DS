@@ -1,0 +1,5 @@
+{
+  "title": "Create Show demo · Theme Lab",
+  "from": "create-show-demo",
+  "lab": ["ortak.js", "paletler.js", "tabii.js"]
+}

@@ -3,6 +3,10 @@
 body { overflow: auto; background: var(--bg-surface); }
 #app { height: auto; min-height: 100vh; }
 .ds-app { display: flex; min-height: 100vh; }
+[data-theme="dark"] { color-scheme: dark; } /* kaydırma çubukları da koyulaşsın */
+/* Logo iki temada da görünsün: Light'ta aynı renk, Dark'ta tersi */
+.ds-sb path[fill="#171717"] { fill: var(--bg-inverse); }
+.ds-sb path[fill="#FAFAFA"] { fill: var(--text-inverse); }
 
 
 /* Main */
@@ -36,7 +40,7 @@ body { overflow: auto; background: var(--bg-surface); }
 .ds-form { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: var(--spacing-5); align-items: start; }
 .ds-form.one { grid-template-columns: minmax(0, 1fr); }
 /* Sol panel: başlıksız kart. Gövde kayar; Master'da ilerleme kartın footer'ında. Yapışkan başlığın altında durur. */
-.ds-panel { position: sticky; top: calc(56px + var(--ds-shead, 0px) + var(--spacing-6)); display: flex; flex-direction: column; background: var(--bg-base); border: 1px solid var(--border-default); border-radius: var(--rounded-xl); overflow: hidden; }
+.ds-panel { position: sticky; top: calc(var(--ds-top, 56px) + var(--ds-shead, 0px) + var(--spacing-6)); display: flex; flex-direction: column; background: var(--bg-base); border: 1px solid var(--border-default); border-radius: var(--rounded-xl); overflow: hidden; }
 .ds-panel-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-4); scrollbar-width: thin; }
 .ds-panel-title { font: var(--text-sm-medium); color: var(--text-primary); }
 /* Satırlar içeriklerine sarılır (dikine hug); sıkışmazlar. Ülke listesi kalan yeri alıp kayar. */
@@ -120,7 +124,7 @@ body { overflow: auto; background: var(--bg-surface); }
 /* Content Sidebar */
 /* Yorumlar: sağ altta duran panel. Üstü ana sekmelerin 24 px altı, sağı ve altı 24 px; başlıktaki düğmeler açıkta kalır */
 .ds-comments-btn { display: inline-flex; }
-.ds-comments { position: fixed; top: calc(56px + var(--ds-shead, 0px) + var(--spacing-6)); right: var(--spacing-6); bottom: var(--spacing-6); z-index: 40; width: min(360px, calc(100vw - var(--spacing-6) * 2)); display: flex; flex-direction: column; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--rounded-xl); box-shadow: var(--shadow-lg); overflow: hidden; opacity: 0; transform: translateY(var(--spacing-4)); transition: transform 200ms var(--tds-motion-easing), opacity 200ms var(--tds-motion-easing); }
+.ds-comments { position: fixed; top: calc(var(--ds-top, 56px) + var(--ds-shead, 0px) + var(--spacing-6)); right: var(--spacing-6); bottom: var(--spacing-6); z-index: 40; width: min(360px, calc(100vw - var(--spacing-6) * 2)); display: flex; flex-direction: column; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--rounded-xl); box-shadow: var(--shadow-lg); overflow: hidden; opacity: 0; transform: translateY(var(--spacing-4)); transition: transform 200ms var(--tds-motion-easing), opacity 200ms var(--tds-motion-easing); }
 .ds-comments[data-open] { opacity: 1; transform: none; }
 .ds-comments-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-3) var(--spacing-3) var(--spacing-3) var(--spacing-4); border-bottom: 1px solid var(--border-default); }
 .ds-comments-head h2 { margin: 0; font: var(--text-sm-semibold); color: var(--text-primary); }
@@ -291,7 +295,7 @@ body:has(.ds-comments[data-open]) .ds-toasts { right: calc(360px + var(--spacing
 
 /* Create Show: başlık ve sekmeler yapışkan; sayfa altında kayar */
 .ds-content.ds-show { padding: 0; gap: 0; }
-.ds-shead { position: sticky; top: 56px; z-index: 4; display: flex; flex-direction: column; gap: var(--spacing-6); padding: var(--spacing-6) 0 0; background: var(--bg-surface); }
+.ds-shead { position: sticky; top: var(--ds-top, 56px); z-index: 4; display: flex; flex-direction: column; gap: var(--spacing-6); padding: var(--spacing-6) 0 0; background: var(--bg-surface); }
 .ds-shead .ds-ph { padding: 0 var(--spacing-6); }
 .ds-tabs-row { margin: 0 var(--spacing-6); border-bottom: 1px solid var(--border-default); }
 .ds-tabs-row .tds-tabs { box-shadow: none; border-bottom: 0; }
@@ -359,3 +363,25 @@ button.ds-qs-row:focus-visible { outline: 2px solid var(--border-focus); outline
 
 /* Seçili olmayan çizgili sekmeler text/secondary (komponentte tertiary). Hover, seçili ve kilitli halleri aynı kalır */
 .tds-tab-underline:not([aria-selected="true"]):not(:disabled):not(:hover) { color: var(--text-secondary); }
+
+/* Bölüm / fragman paneli: sağdan açılır, tam yükseklik; solda Sidebar'ın dar hali kadar boşluk kalır, arka plan karartılır */
+.ds-drawer { --ds-top: 0px; position: fixed; inset: 0; z-index: 45; overflow: hidden; transition: background-color 300ms var(--tds-motion-easing); }
+.ds-drawer[data-open] { background: var(--bg-overlay); }
+.ds-drawer-box { position: absolute; inset: 0 0 0 30%; overflow: auto; background: var(--bg-surface); box-shadow: var(--shadow-xl); outline: none; transform: translateX(100%); transition: transform 300ms var(--tds-motion-easing); }
+.ds-drawer[data-open] .ds-drawer-box { transform: none; }
+body:has(.ds-drawer[data-open]) { overflow: hidden; }
+.ds-ph-of { align-self: center; font: var(--text-xs-regular); color: var(--text-tertiary); }
+@media (max-width: 860px) { .ds-drawer-box { left: 0; } }
+
+/* MAM: seçilen video ve seçme penceresi */
+.ds-mam { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); aspect-ratio: 16 / 9; border: 1px dashed var(--border-default); border-radius: var(--rounded-lg); color: var(--text-tertiary); overflow: hidden; }
+.ds-mam[data-full] { aspect-ratio: auto; align-items: stretch; gap: 0; border-style: solid; }
+.ds-mam-img .tds-image { display: block; width: 100%; }
+.ds-mam-row { display: flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-3); }
+.ds-mam-row b, .ds-mam-row .ds-qs-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-mam-row > .tds-button { flex: none; }
+.ds-mam-box { width: min(760px, calc(100vw - 32px)); }
+.ds-mam-box .ds-table { grid-template-columns: minmax(220px, 1fr) repeat(4, max-content); }
+
+/* Main Image'ı olmayan bölüm: tabloda boş gri kutu */
+.tds-table-cell-image[src^="data:image/gif"] { background: var(--bg-disabled); }
